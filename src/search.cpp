@@ -191,13 +191,9 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
 
     // ── Null move pruning ─────────────────────────────────────────────────────
     if (!inNullMove && !inCheck && depth >= 3) {
-        Piece myN = (us==WHITE)?WN:BN, myB=(us==WHITE)?WB:BB;
-        Piece myR = (us==WHITE)?WR:BR, myQ=(us==WHITE)?WQ:BQ;
-        bool hasNonPawn = false;
-        for (int sq = 0; sq < 64 && !hasNonPawn; ++sq) {
-            Piece p = board.squares[sq];
-            if (p==myN||p==myB||p==myR||p==myQ) hasNonPawn = true;
-        }
+        int b0 = (us == WHITE) ? WN : BN;   // knight, bishop, rook, queen follow
+        bool hasNonPawn = (board.bb[b0] | board.bb[b0 + 1] |
+                           board.bb[b0 + 2] | board.bb[b0 + 3]) != 0;
         if (hasNonPawn) {
             board.whiteToMove  = !board.whiteToMove;
             board.zobristHash ^= Zobrist::sideKey;

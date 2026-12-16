@@ -1,301 +1,317 @@
+// Bitboard move generation.
+//
+// Every piece type has a 64-bit mask per square of the squares it attacks.
+// Knights, kings and pawns use plain lookup tables. Bishops, rooks and queens
+// use "magic bitboards": the blockers on a piece's rays are multiplied by a
+// magic number, and the top bits of the product index a table holding the
+// attack set for exactly that blocker pattern.
+//
+// Legality is checked without making the move: a move is legal unless, with
+// the piece moved, an enemy piece attacks our king.
 #include "movegen.h"
-#include <algorithm>
 #include <cstdlib>
 
-// ── Square-attacked check ─────────────────────────────────────────────────────
-bool isSquareAttacked(const Board& board, int square, Color byColor) {
-    // Pawns
-    if (byColor == WHITE) {
-        // White pawns attack diagonally upward: sq attacked from sq-9 (left) or sq-7 (right)
-        int r = rankOf(square), f = fileOf(square);
-        if (r > 0 && f > 0 && board.squares[square - 9] == WP) return true;
-        if (r > 0 && f < 7 && board.squares[square - 7] == WP) return true;
+namespace {
+
+inline int popLsb(uint64_t& b) {
+    int sq = __builtin_ctzll(b);
+    b &= b - 1;
+    return sq;
+}
+inline uint64_t bit(int sq) { return 1ULL << sq; }
+
+uint64_t KNIGHT_ATT[64], KING_ATT[64], PAWN_ATT[2][64];
+
+struct Magic {
+    uint64_t  mask;     // relevant blocker squares (ray squares, edges excluded)
+    uint64_t  magic;
+    uint64_t* table;
+    int       shift;
+    uint64_t attacks(uint64_t occ) const {
+        return table[((occ & mask) * magic) >> shift];
+    }
+};
+Magic ROOK_M[64], BISHOP_M[64];
+uint64_t ROOK_TABLE[102400], BISHOP_TABLE[5248];
+
+const int ROOK_DIRS[4][2]   = {{1,0},{-1,0},{0,1},{0,-1}};
+const int BISHOP_DIRS[4][2] = {{1,1},{1,-1},{-1,1},{-1,-1}};
+
+// Attacks from sq along dirs, stopping at (and including) the first blocker.
+uint64_t slidingAttacks(int sq, uint64_t occ, const int dirs[4][2]) {
+    uint64_t att = 0;
+    int r0 = sq >> 3, f0 = sq & 7;
+    for (int d = 0; d < 4; ++d) {
+        int r = r0 + dirs[d][0], f = f0 + dirs[d][1];
+        while (r >= 0 && r < 8 && f >= 0 && f < 8) {
+            att |= bit(r * 8 + f);
+            if (occ & bit(r * 8 + f)) break;
+            r += dirs[d][0]; f += dirs[d][1];
+        }
+    }
+    return att;
+}
+
+// Blocker mask: the ray squares, minus the last square of each ray (a piece
+// there can't block anything further).
+uint64_t relevantMask(int sq, const int dirs[4][2]) {
+    uint64_t m = 0;
+    int r0 = sq >> 3, f0 = sq & 7;
+    for (int d = 0; d < 4; ++d) {
+        int r = r0 + dirs[d][0], f = f0 + dirs[d][1];
+        while (r + dirs[d][0] >= 0 && r + dirs[d][0] < 8 &&
+               f + dirs[d][1] >= 0 && f + dirs[d][1] < 8 &&
+               r >= 0 && r < 8 && f >= 0 && f < 8) {
+            m |= bit(r * 8 + f);
+            r += dirs[d][0]; f += dirs[d][1];
+        }
+    }
+    return m;
+}
+
+uint64_t rngState = 0x9E3779B97F4A7C15ULL;
+uint64_t rng() {  // xorshift64*
+    rngState ^= rngState >> 12; rngState ^= rngState << 25; rngState ^= rngState >> 27;
+    return rngState * 2685821657736338717ULL;
+}
+
+// Find a magic for every square by trial (takes a few milliseconds at startup).
+void initMagics(Magic* M, uint64_t* table, const int dirs[4][2]) {
+    uint64_t occs[4096], atts[4096];
+    uint64_t* next = table;
+    for (int sq = 0; sq < 64; ++sq) {
+        Magic& m = M[sq];
+        m.mask  = relevantMask(sq, dirs);
+        int bits = __builtin_popcountll(m.mask);
+        m.shift = 64 - bits;
+        m.table = next;
+        int n = 1 << bits;
+        // Enumerate every subset of the mask (Carry-Rippler trick).
+        uint64_t sub = 0; int k = 0;
+        do {
+            occs[k] = sub;
+            atts[k] = slidingAttacks(sq, sub, dirs);
+            ++k;
+            sub = (sub - m.mask) & m.mask;
+        } while (sub);
+
+        static uint64_t used[4096];
+        for (;;) {
+            uint64_t magic = rng() & rng() & rng();  // sparse candidates work best
+            if (__builtin_popcountll((m.mask * magic) >> 56) < 6) continue;
+            for (int i = 0; i < n; ++i) used[i] = 0;
+            bool ok = true;
+            for (int i = 0; i < n && ok; ++i) {
+                uint64_t idx = ((occs[i] & m.mask) * magic) >> m.shift;
+                // A slider always attacks at least one square, so 0 means "unused".
+                if (used[idx] == 0) used[idx] = atts[i];
+                else if (used[idx] != atts[i]) ok = false;
+            }
+            if (!ok) continue;
+            m.magic = magic;
+            for (int i = 0; i < n; ++i) m.table[i] = used[i];
+            break;
+        }
+        next += n;
+    }
+}
+
+struct Init {
+    Init() {
+        for (int sq = 0; sq < 64; ++sq) {
+            int r = sq >> 3, f = sq & 7;
+            static const int kn[8][2] = {{1,2},{2,1},{2,-1},{1,-2},{-1,-2},{-2,-1},{-2,1},{-1,2}};
+            for (auto& d : kn) {
+                int r2 = r + d[0], f2 = f + d[1];
+                if (r2 >= 0 && r2 < 8 && f2 >= 0 && f2 < 8) KNIGHT_ATT[sq] |= bit(r2 * 8 + f2);
+            }
+            for (int dr = -1; dr <= 1; ++dr)
+                for (int df = -1; df <= 1; ++df) {
+                    if (!dr && !df) continue;
+                    int r2 = r + dr, f2 = f + df;
+                    if (r2 >= 0 && r2 < 8 && f2 >= 0 && f2 < 8) KING_ATT[sq] |= bit(r2 * 8 + f2);
+                }
+            // PAWN_ATT[c][sq]: squares a pawn of colour c on sq attacks
+            if (r < 7) {
+                if (f > 0) PAWN_ATT[WHITE][sq] |= bit(sq + 7);
+                if (f < 7) PAWN_ATT[WHITE][sq] |= bit(sq + 9);
+            }
+            if (r > 0) {
+                if (f > 0) PAWN_ATT[BLACK][sq] |= bit(sq - 9);
+                if (f < 7) PAWN_ATT[BLACK][sq] |= bit(sq - 7);
+            }
+        }
+        initMagics(ROOK_M, ROOK_TABLE, ROOK_DIRS);
+        initMagics(BISHOP_M, BISHOP_TABLE, BISHOP_DIRS);
+    }
+} g_init;
+
+inline uint64_t rookAtt(int sq, uint64_t occ)   { return ROOK_M[sq].attacks(occ); }
+inline uint64_t bishopAtt(int sq, uint64_t occ) { return BISHOP_M[sq].attacks(occ); }
+
+// Pieces of colour 'by' attacking sq, given occupancy occ and piece sets
+// restricted by 'keep' (used to drop a piece that is being captured).
+inline uint64_t attackersBy(const Board& b, int sq, Color by, uint64_t occ, uint64_t keep) {
+    int base = (by == WHITE) ? WP : BP;   // WP..WK or BP..BK
+    uint64_t pawns   = b.bb[base]     & keep;
+    uint64_t knights = b.bb[base + 1] & keep;
+    uint64_t diag    = (b.bb[base + 2] | b.bb[base + 4]) & keep;
+    uint64_t orth    = (b.bb[base + 3] | b.bb[base + 4]) & keep;
+    uint64_t king    = b.bb[base + 5];
+    return (PAWN_ATT[by ^ 1][sq] & pawns) |
+           (KNIGHT_ATT[sq] & knights) |
+           (KING_ATT[sq] & king) |
+           (bishopAtt(sq, occ) & diag) |
+           (rookAtt(sq, occ) & orth);
+}
+
+inline int kingSquare(const Board& b, Color c) {
+    uint64_t k = b.bb[c == WHITE ? WK : BK];
+    return k ? __builtin_ctzll(k) : -1;
+}
+
+inline void addPromos(std::vector<Move>& mv, int from, int to, Color us) {
+    if (us == WHITE) {
+        mv.push_back({from, to, WQ, false, false}); mv.push_back({from, to, WR, false, false});
+        mv.push_back({from, to, WB, false, false}); mv.push_back({from, to, WN, false, false});
     } else {
-        int r = rankOf(square), f = fileOf(square);
-        if (r < 7 && f > 0 && board.squares[square + 7] == BP) return true;
-        if (r < 7 && f < 7 && board.squares[square + 9] == BP) return true;
+        mv.push_back({from, to, BQ, false, false}); mv.push_back({from, to, BR, false, false});
+        mv.push_back({from, to, BB, false, false}); mv.push_back({from, to, BN, false, false});
     }
-
-    // Knights
-    Piece knight = (byColor == WHITE) ? WN : BN;
-    static const int knightOff[8] = {-17,-15,-10,-6,6,10,15,17};
-    int r = rankOf(square), f = fileOf(square);
-    for (int off : knightOff) {
-        int sq2 = square + off;
-        if (sq2 < 0 || sq2 > 63) continue;
-        int r2 = rankOf(sq2), f2 = fileOf(sq2);
-        if (std::abs(r2 - r) + std::abs(f2 - f) != 3) continue;
-        if (std::abs(r2 - r) > 2 || std::abs(f2 - f) > 2) continue;
-        if (board.squares[sq2] == knight) return true;
-    }
-
-    // Bishops / Queens (diagonals)
-    Piece bishop = (byColor == WHITE) ? WB : BB;
-    Piece queen  = (byColor == WHITE) ? WQ : BQ;
-    static const int diagOff[4] = {-9, -7, 7, 9};
-    for (int off : diagOff) {
-        int sq2 = square;
-        for (;;) {
-            int prevF = fileOf(sq2);
-            sq2 += off;
-            if (sq2 < 0 || sq2 > 63) break;
-            int df = std::abs(fileOf(sq2) - prevF);
-            if (df != 1) break;  // wrapped around board edge
-            Piece p = board.squares[sq2];
-            if (p == bishop || p == queen) return true;
-            if (p != EMPTY) break;
-        }
-    }
-
-    // Rooks / Queens (cardinal)
-    Piece rook = (byColor == WHITE) ? WR : BR;
-    static const int cardOff[4] = {-8, -1, 1, 8};
-    for (int off : cardOff) {
-        int sq2 = square;
-        for (;;) {
-            int prevF = fileOf(sq2);
-            sq2 += off;
-            if (sq2 < 0 || sq2 > 63) break;
-            // Prevent file wrapping for horizontal moves
-            if (off == -1 || off == 1) {
-                if (std::abs(fileOf(sq2) - prevF) != 1) break;
-            }
-            Piece p = board.squares[sq2];
-            if (p == rook || p == queen) return true;
-            if (p != EMPTY) break;
-        }
-    }
-
-    // King
-    Piece king = (byColor == WHITE) ? WK : BK;
-    for (int dr = -1; dr <= 1; ++dr) {
-        for (int df2 = -1; df2 <= 1; ++df2) {
-            if (!dr && !df2) continue;
-            int r2 = rankOf(square) + dr;
-            int f2 = fileOf(square) + df2;
-            if (r2 < 0 || r2 > 7 || f2 < 0 || f2 > 7) continue;
-            if (board.squares[makeSquare(r2, f2)] == king) return true;
-        }
-    }
-
-    return false;
 }
 
-// ── isInCheck ─────────────────────────────────────────────────────────────────
+} // namespace
+
+// ── Public attack queries ─────────────────────────────────────────────────────
+bool isSquareAttacked(const Board& board, int square, Color byColor) {
+    return attackersBy(board, square, byColor, board.occ[2], ~0ULL) != 0;
+}
+
 bool isInCheck(Board& board, Color color) {
-    Piece king = (color == WHITE) ? WK : BK;
-    for (int sq = 0; sq < 64; ++sq) {
-        if (board.squares[sq] == king)
-            return isSquareAttacked(board, sq, opponent(color));
-    }
-    return false;
-}
-
-// ── Pseudo-legal move helpers ─────────────────────────────────────────────────
-
-static void addMove(std::vector<Move>& moves, int from, int to,
-                    Piece promo = EMPTY, bool castle = false, bool ep = false) {
-    moves.push_back({from, to, promo, castle, ep});
-}
-
-static void generatePawnMoves(const Board& board, std::vector<Move>& moves, Color us) {
-    int dir       = (us == WHITE) ? 8  : -8;
-    int startRank = (us == WHITE) ? 1  : 6;
-    int promoRank = (us == WHITE) ? 6  : 1;  // rank BEFORE promotion
-    Piece myPawn  = (us == WHITE) ? WP : BP;
-
-    for (int sq = 0; sq < 64; ++sq) {
-        if (board.squares[sq] != myPawn) continue;
-        int r = rankOf(sq), f = fileOf(sq);
-
-        // Single push
-        int fwd = sq + dir;
-        if (fwd >= 0 && fwd < 64 && board.squares[fwd] == EMPTY) {
-            if (r == promoRank) {
-                // Promotion
-                for (Piece p : {(us==WHITE?WQ:BQ),(us==WHITE?WR:BR),
-                                 (us==WHITE?WB:BB),(us==WHITE?WN:BN)})
-                    addMove(moves, sq, fwd, p);
-            } else {
-                addMove(moves, sq, fwd);
-                // Double push
-                if (r == startRank) {
-                    int dbl = sq + 2 * dir;
-                    if (board.squares[dbl] == EMPTY)
-                        addMove(moves, sq, dbl);
-                }
-            }
-        }
-
-        // Captures
-        for (int df : {-1, 1}) {
-            int f2 = f + df;
-            if (f2 < 0 || f2 > 7) continue;
-            int capSq = sq + dir + df;
-            if (capSq < 0 || capSq > 63) continue;
-
-            bool isEP = (capSq == board.enPassantSquare);
-            bool isCapture = (!isEmpty(board.squares[capSq]) &&
-                              pieceColor(board.squares[capSq]) != us);
-
-            if (isEP) {
-                addMove(moves, sq, capSq, EMPTY, false, true);
-            } else if (isCapture) {
-                if (r == promoRank) {
-                    for (Piece p : {(us==WHITE?WQ:BQ),(us==WHITE?WR:BR),
-                                     (us==WHITE?WB:BB),(us==WHITE?WN:BN)})
-                        addMove(moves, sq, capSq, p);
-                } else {
-                    addMove(moves, sq, capSq);
-                }
-            }
-        }
-    }
-}
-
-static void generateKnightMoves(const Board& board, std::vector<Move>& moves, Color us) {
-    Piece myKnight = (us == WHITE) ? WN : BN;
-    static const int offsets[8] = {-17,-15,-10,-6,6,10,15,17};
-
-    for (int sq = 0; sq < 64; ++sq) {
-        if (board.squares[sq] != myKnight) continue;
-        int r = rankOf(sq), f = fileOf(sq);
-        for (int off : offsets) {
-            int sq2 = sq + off;
-            if (sq2 < 0 || sq2 > 63) continue;
-            int dr = std::abs(rankOf(sq2) - r);
-            int df = std::abs(fileOf(sq2) - f);
-            if ((dr == 2 && df == 1) || (dr == 1 && df == 2)) {
-                Piece target = board.squares[sq2];
-                if (target == EMPTY || pieceColor(target) != us)
-                    addMove(moves, sq, sq2);
-            }
-        }
-    }
-}
-
-static void generateSlidingMoves(const Board& board, std::vector<Move>& moves,
-                                  Color us, Piece piece, const int* offsets, int nOff) {
-    for (int sq = 0; sq < 64; ++sq) {
-        if (board.squares[sq] != piece) continue;
-        for (int i = 0; i < nOff; ++i) {
-            int off = offsets[i];
-            int sq2 = sq;
-            for (;;) {
-                int prevF = fileOf(sq2);
-                sq2 += off;
-                if (sq2 < 0 || sq2 > 63) break;
-                // Prevent wrap-around on horizontal rays
-                if (off == 1 || off == -1) {
-                    if (std::abs(fileOf(sq2) - prevF) != 1) break;
-                }
-                // Prevent wrap-around on diagonal rays
-                if (off == 7 || off == -7 || off == 9 || off == -9) {
-                    if (std::abs(fileOf(sq2) - prevF) != 1) break;
-                }
-                Piece target = board.squares[sq2];
-                if (target == EMPTY) {
-                    addMove(moves, sq, sq2);
-                } else {
-                    if (pieceColor(target) != us)
-                        addMove(moves, sq, sq2);
-                    break;
-                }
-            }
-        }
-    }
-}
-
-static void generateBishopMoves(const Board& board, std::vector<Move>& moves, Color us) {
-    Piece myBishop = (us == WHITE) ? WB : BB;
-    static const int diag[4] = {-9, -7, 7, 9};
-    generateSlidingMoves(board, moves, us, myBishop, diag, 4);
-}
-
-static void generateRookMoves(const Board& board, std::vector<Move>& moves, Color us) {
-    Piece myRook = (us == WHITE) ? WR : BR;
-    static const int card[4] = {-8, -1, 1, 8};
-    generateSlidingMoves(board, moves, us, myRook, card, 4);
-}
-
-static void generateQueenMoves(const Board& board, std::vector<Move>& moves, Color us) {
-    Piece myQueen = (us == WHITE) ? WQ : BQ;
-    static const int all[8] = {-9,-8,-7,-1,1,7,8,9};
-    generateSlidingMoves(board, moves, us, myQueen, all, 8);
-}
-
-static void generateKingMoves(const Board& board, std::vector<Move>& moves, Color us) {
-    Piece myKing = (us == WHITE) ? WK : BK;
-    for (int sq = 0; sq < 64; ++sq) {
-        if (board.squares[sq] != myKing) continue;
-        int r = rankOf(sq), f = fileOf(sq);
-        for (int dr = -1; dr <= 1; ++dr) {
-            for (int df = -1; df <= 1; ++df) {
-                if (!dr && !df) continue;
-                int r2 = r + dr, f2 = f + df;
-                if (r2 < 0 || r2 > 7 || f2 < 0 || f2 > 7) continue;
-                int sq2 = makeSquare(r2, f2);
-                Piece target = board.squares[sq2];
-                if (target == EMPTY || pieceColor(target) != us)
-                    addMove(moves, sq, sq2);
-            }
-        }
-
-        // Castling
-        Color opp = opponent(us);
-        if (us == WHITE && sq == E1) {
-            // Kingside
-            if (board.castlingRights[CR_WK] &&
-                board.squares[F1] == EMPTY && board.squares[G1] == EMPTY &&
-                !isSquareAttacked(board, E1, opp) &&
-                !isSquareAttacked(board, F1, opp) &&
-                !isSquareAttacked(board, G1, opp))
-                addMove(moves, E1, G1, EMPTY, true);
-            // Queenside
-            if (board.castlingRights[CR_WQ] &&
-                board.squares[D1] == EMPTY && board.squares[C1] == EMPTY && board.squares[B1] == EMPTY &&
-                !isSquareAttacked(board, E1, opp) &&
-                !isSquareAttacked(board, D1, opp) &&
-                !isSquareAttacked(board, C1, opp))
-                addMove(moves, E1, C1, EMPTY, true);
-        } else if (us == BLACK && sq == E8) {
-            if (board.castlingRights[CR_BK] &&
-                board.squares[F8] == EMPTY && board.squares[G8] == EMPTY &&
-                !isSquareAttacked(board, E8, opp) &&
-                !isSquareAttacked(board, F8, opp) &&
-                !isSquareAttacked(board, G8, opp))
-                addMove(moves, E8, G8, EMPTY, true);
-            if (board.castlingRights[CR_BQ] &&
-                board.squares[D8] == EMPTY && board.squares[C8] == EMPTY && board.squares[B8] == EMPTY &&
-                !isSquareAttacked(board, E8, opp) &&
-                !isSquareAttacked(board, D8, opp) &&
-                !isSquareAttacked(board, C8, opp))
-                addMove(moves, E8, C8, EMPTY, true);
-        }
-    }
+    int k = kingSquare(board, color);
+    return k >= 0 && isSquareAttacked(board, k, opponent(color));
 }
 
 // ── generateMoves (legal) ─────────────────────────────────────────────────────
 std::vector<Move> generateMoves(Board& board) {
-    Color us = board.sideToMove();
-    std::vector<Move> pseudo;
-    pseudo.reserve(64);
+    std::vector<Move> moves;
+    moves.reserve(64);
 
-    generatePawnMoves(board, pseudo, us);
-    generateKnightMoves(board, pseudo, us);
-    generateBishopMoves(board, pseudo, us);
-    generateRookMoves(board, pseudo, us);
-    generateQueenMoves(board, pseudo, us);
-    generateKingMoves(board, pseudo, us);
+    const Color us = board.sideToMove(), them = opponent(us);
+    const int base = (us == WHITE) ? WP : BP;
+    const uint64_t own = board.occ[us], enemy = board.occ[them], all = board.occ[2];
+    const int ksq = kingSquare(board, us);
+    if (ksq < 0) return moves;
 
-    // Filter: keep only moves that don't leave our king in check
-    std::vector<Move> legal;
-    legal.reserve(pseudo.size());
-    for (const Move& m : pseudo) {
-        board.makeMove(m);
-        if (!isInCheck(board, us))
-            legal.push_back(m);
-        board.undoMove();
+    const uint64_t checkers = attackersBy(board, ksq, them, all, ~0ULL);
+    const int nCheckers = __builtin_popcountll(checkers);
+
+    // Squares that could be pinned: anything on a line from our king.
+    const uint64_t pinLines = rookAtt(ksq, 0) | bishopAtt(ksq, 0);
+
+    // With the piece on 'from' moved to 'to' (capturing on capSq, if any),
+    // is our king (on kAfter) attacked?
+    auto leavesKingSafe = [&](int from, int to, int capSq, int kAfter) {
+        uint64_t occ = all ^ bit(from);
+        uint64_t keep = ~0ULL;
+        if (capSq >= 0) { occ &= ~bit(capSq); keep = ~bit(capSq); }
+        occ |= bit(to);   // after removing the captured piece: to may equal capSq
+        return attackersBy(board, kAfter, them, occ, keep) == 0;
+    };
+
+    // Non-king moves: legal for free unless in check or the piece is on a
+    // line from the king (possible pin); otherwise do the full test.
+    auto push = [&](int from, int to, Piece promo, bool ep) {
+        bool needTest = nCheckers > 0 || ep || (pinLines & bit(from));
+        if (needTest) {
+            int capSq = ep ? (to + (us == WHITE ? -8 : 8))
+                           : ((enemy & bit(to)) ? to : -1);
+            if (!leavesKingSafe(from, to, capSq, ksq)) return;
+        }
+        moves.push_back({from, to, promo, false, ep});
+    };
+    auto pushPromoOrNormal = [&](int from, int to) {
+        int rank = to >> 3;
+        if (rank == 7 || rank == 0) {
+            size_t before = moves.size();
+            push(from, to, us == WHITE ? WQ : BQ, false);
+            if (moves.size() != before) {
+                moves.pop_back();
+                addPromos(moves, from, to, us);
+            }
+        } else {
+            push(from, to, EMPTY, false);
+        }
+    };
+
+    auto kingMoves = [&]() {
+        uint64_t t = KING_ATT[ksq] & ~own;
+        while (t) {
+            int to = popLsb(t);
+            if (leavesKingSafe(ksq, to, (enemy & bit(to)) ? to : -1, to))
+                moves.push_back({ksq, to, EMPTY, false, false});
+        }
+    };
+    if (nCheckers > 1) { kingMoves(); return moves; }  // double check: only the king can move
+
+    // ── Pawns ─────────────────────────────────────────────────────────────────
+    {
+        uint64_t pawns = board.bb[base];
+        const int fwd = (us == WHITE) ? 8 : -8;
+        const int startRank = (us == WHITE) ? 1 : 6;
+        while (pawns) {
+            int from = popLsb(pawns);
+            int one = from + fwd;
+            if (!(all & bit(one))) {
+                pushPromoOrNormal(from, one);
+                if ((from >> 3) == startRank && !(all & bit(one + fwd)))
+                    push(from, one + fwd, EMPTY, false);
+            }
+            uint64_t caps = PAWN_ATT[us][from] & enemy;
+            while (caps) pushPromoOrNormal(from, popLsb(caps));
+            if (board.enPassantSquare >= 0 && (PAWN_ATT[us][from] & bit(board.enPassantSquare)))
+                push(from, board.enPassantSquare, EMPTY, true);
+        }
     }
-    return legal;
+
+    // ── Knights, bishops, rooks, queens ───────────────────────────────────────
+    for (int pt = 1; pt <= 4; ++pt) {
+        uint64_t pcs = board.bb[base + pt];
+        while (pcs) {
+            int from = popLsb(pcs);
+            uint64_t t;
+            switch (pt) {
+                case 1:  t = KNIGHT_ATT[from]; break;
+                case 2:  t = bishopAtt(from, all); break;
+                case 3:  t = rookAtt(from, all); break;
+                default: t = bishopAtt(from, all) | rookAtt(from, all); break;
+            }
+            t &= ~own;
+            while (t) push(from, popLsb(t), EMPTY, false);
+        }
+    }
+
+    // ── King (last, matching the old generator's move order) ──────────────────
+    kingMoves();
+
+    // ── Castling ──────────────────────────────────────────────────────────────
+    if (nCheckers == 0) {
+        auto safe = [&](int sq) { return attackersBy(board, sq, them, all, ~0ULL) == 0; };
+        if (us == WHITE && ksq == E1) {
+            if (board.castlingRights[CR_WK] && board.squares[H1] == WR &&
+                !(all & (bit(F1) | bit(G1))) && safe(F1) && safe(G1))
+                moves.push_back({E1, G1, EMPTY, true, false});
+            if (board.castlingRights[CR_WQ] && board.squares[A1] == WR &&
+                !(all & (bit(B1) | bit(C1) | bit(D1))) && safe(D1) && safe(C1))
+                moves.push_back({E1, C1, EMPTY, true, false});
+        } else if (us == BLACK && ksq == E8) {
+            if (board.castlingRights[CR_BK] && board.squares[H8] == BR &&
+                !(all & (bit(F8) | bit(G8))) && safe(F8) && safe(G8))
+                moves.push_back({E8, G8, EMPTY, true, false});
+            if (board.castlingRights[CR_BQ] && board.squares[A8] == BR &&
+                !(all & (bit(B8) | bit(C8) | bit(D8))) && safe(D8) && safe(C8))
+                moves.push_back({E8, C8, EMPTY, true, false});
+        }
+    }
+    return moves;
 }

@@ -95,9 +95,7 @@ static int kingShield(const Board& board, bool white) {
     Piece myK = white ? WK : BK;
     Piece myP = white ? WP : BP;
     int kSq = -1;
-    for (int sq = 0; sq < 64; ++sq) {
-        if (board.squares[sq] == myK) { kSq = sq; break; }
-    }
+    if (board.bb[myK]) kSq = __builtin_ctzll(board.bb[myK]);
     if (kSq < 0) return 0;
 
     int kFile = fileOf(kSq);
@@ -145,10 +143,10 @@ int evaluate(const Board& board) {
         blackPawnRank[f] =  8;  // lowest black pawn rank (8 = none)
     }
 
-    // Single pass: material + PST + pawn/bishop counts
-    for (int sq = 0; sq < 64; ++sq) {
+    // Single pass over occupied squares: material + PST + pawn/bishop counts
+    for (uint64_t occ = board.occ[2]; occ; occ &= occ - 1) {
+        int sq = __builtin_ctzll(occ);
         Piece p = board.squares[sq];
-        if (p == EMPTY) continue;
 
         int val = PIECE_VALUE[p] + pstValue(p, sq);
         if (isWhitePiece(p)) {
@@ -217,9 +215,9 @@ int evaluate(const Board& board) {
     }
 
     // Rook on open / semi-open file
-    for (int sq = 0; sq < 64; ++sq) {
+    for (uint64_t rooks = board.bb[WR] | board.bb[BR]; rooks; rooks &= rooks - 1) {
+        int sq = __builtin_ctzll(rooks);
         Piece p = board.squares[sq];
-        if (p != WR && p != BR) continue;
         int f = fileOf(sq);
         bool noWP = (pawnFiles[WHITE][f] == 0);
         bool noBP = (pawnFiles[BLACK][f] == 0);
