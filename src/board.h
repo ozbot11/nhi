@@ -29,6 +29,20 @@ struct Board {
     int      fullMoveNumber;
     uint64_t zobristHash;         // incrementally maintained Zobrist hash
 
+    // Bitboards, kept in sync with squares[]: bit sq set = piece on sq.
+    uint64_t bb[13];              // per piece (bb[EMPTY] unused)
+    uint64_t occ[3];              // [WHITE], [BLACK], [2] = all pieces
+
+    // Put piece p on sq (EMPTY clears it), updating squares[] and bitboards.
+    inline void setSq(int sq, Piece p) {
+        uint64_t b = 1ULL << sq;
+        Piece old = squares[sq];
+        if (old != EMPTY) { bb[old] ^= b; occ[old >= BP] ^= b; occ[2] ^= b; }
+        if (p   != EMPTY) { bb[p]   ^= b; occ[p >= BP]   ^= b; occ[2] ^= b; }
+        squares[sq] = p;
+    }
+    void rebuildBitboards();
+
     std::vector<UndoInfo> history;
 
     // ── Setup ────────────────────────────────────────────────────────────────
