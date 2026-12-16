@@ -1,5 +1,7 @@
 #include "uci.h"
 #include "book.h"
+#include "nnue.h"
+#include "eval.h"
 #include "movegen.h"
 #include "search.h"
 #include "perft.h"
@@ -104,7 +106,7 @@ static void handleGo(Board& board, const std::string& line) {
     std::string token;
     ss >> token;  // "go"
 
-    int depth       = 6;
+    int depth       = -1;   // -1 = not given
     int movetime    = -1;
     int wtime       = -1, btime = -1;
     int winc        = 0,  binc  = 0;
@@ -136,6 +138,10 @@ static void handleGo(Board& board, const std::string& line) {
             timeLimit = myTime / 20 + myInc / 2;
         }
     }
+
+    // Depth: explicit "go depth N" wins. With a time limit, search as deep as
+    // time allows; with neither, fall back to a fixed depth of 6.
+    if (depth <= 0) depth = (timeLimit >= 0) ? 64 : 6;
 
     // Try book first, but skip if it would repeat or reverse a recent move
     Move best = bookProbe(board);
@@ -182,6 +188,12 @@ void uciLoop() {
     else
         std::cerr << "info string No book found, playing without book\n";
 
+    // Load NNUE network (look next to the executable); HCE is the fallback
+    if (nnueLoad("nn.bin"))
+        std::cerr << "info string NNUE loaded: nn.bin\n";
+    else
+        std::cerr << "info string No NNUE found, using handcrafted eval\n";
+
     std::string line;
     while (std::getline(std::cin, line)) {
         if (line.empty()) continue;
@@ -193,6 +205,7 @@ void uciLoop() {
         if (cmd == "uci") {
             std::cout << "id name MyEngine\n";
             std::cout << "id author Me\n";
+            std::cout << "option name UseNNUE type check default true\n";
             std::cout << "uciok\n";
         } else if (cmd == "isready") {
             std::cout << "readyok\n";
@@ -203,6 +216,15 @@ void uciLoop() {
             handlePosition(board, line);
         } else if (cmd == "go") {
             handleGo(board, line);
+        } else if (cmd == "setoption") {
+            // setoption name UseNNUE value true|false
+            std::string tok, name, value;
+            ss >> tok >> name >> tok >> value;
+            if (name == "UseNNUE") nnueSetEnabled(value == "true");
+        } else if (cmd == "eval") {
+            // Static evaluation of the current position (side to move's view)
+            std::cout << "eval " << evaluate(board)
+                      << (nnueLoaded() ? " (nnue)" : " (handcrafted)") << "\n";
         } else if (cmd == "display" || cmd == "d") {
             board.display();
         } else if (cmd == "perft") {

@@ -1,4 +1,5 @@
 #include "eval.h"
+#include "nnue.h"
 #include <algorithm>
 
 // ── Piece-Square Tables ───────────────────────────────────────────────────────
@@ -129,6 +130,8 @@ static int kingShield(const Board& board, bool white) {
 
 // ── evaluate ──────────────────────────────────────────────────────────────────
 int evaluate(const Board& board) {
+    if (nnueLoaded()) return nnueEvaluate(board);
+
     int score = 0;
 
     int whiteBishops = 0, blackBishops = 0;

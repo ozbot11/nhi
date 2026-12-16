@@ -13,6 +13,12 @@ if(MSVC)
     add_compile_options(/O2 /W3)
 else()
     add_compile_options(-O3 -Wall -Wextra)
+    # Use every instruction set this CPU has (AVX2/AVX-512 speed up the NNUE).
+    # Turn off with -DNATIVE=OFF to build a binary for other machines.
+    option(NATIVE "Optimise for the build machine's CPU" ON)
+    if(NATIVE)
+        add_compile_options(-march=native)
+    endif()
 endif()
 
 add_executable(chess_engine
@@ -26,6 +32,7 @@ add_executable(chess_engine
     src/tt.cpp
     src/zobrist.cpp
     src/book.cpp
+    src/nnue.cpp
 )
 
 target_include_directories(chess_engine PRIVATE src)

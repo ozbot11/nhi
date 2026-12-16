@@ -12,6 +12,11 @@ struct UndoInfo {
     int      enPassantSquare;
     int      halfMoveClock;
     uint64_t zobristHash;      // hash before this move; restored by undoMove
+
+    // Pieces this move took off / put on squares, for incremental NNUE updates
+    uint8_t  nnRemoved = 0, nnAdded = 0;
+    uint8_t  nnRemPiece[2], nnRemSq[2];
+    uint8_t  nnAddPiece[2], nnAddSq[2];
 };
 
 // ── Board ────────────────────────────────────────────────────────────────────

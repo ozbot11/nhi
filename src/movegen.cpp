@@ -1,5 +1,6 @@
 #include "movegen.h"
 #include <algorithm>
+#include <cstdlib>
 
 // ── Square-attacked check ─────────────────────────────────────────────────────
 bool isSquareAttacked(const Board& board, int square, Color byColor) {

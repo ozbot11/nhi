@@ -1,5 +1,6 @@
 #include "board.h"
 #include "zobrist.h"
+#include "nnue.h"
 #include <iostream>
 #include <sstream>
 #include <cassert>
@@ -79,6 +80,7 @@ void Board::loadFEN(const std::string& fen) {
     if (!full.empty()) fullMoveNumber = std::stoi(full);
 
     zobristHash = computeHash();
+    nnueResetAccumulators();
 }
 
 // ── toFEN ─────────────────────────────────────────────────────────────────────
@@ -142,6 +144,9 @@ void Board::makeMove(const Move& m) {
     for (int i = 0; i < 4; ++i) ui.castlingRights[i] = castlingRights[i];
 
     Piece moving = squares[m.from];
+    auto nnRem = [&](Piece p, int sq) { ui.nnRemPiece[ui.nnRemoved] = p; ui.nnRemSq[ui.nnRemoved++] = (uint8_t)sq; };
+    auto nnAdd = [&](Piece p, int sq) { ui.nnAddPiece[ui.nnAdded]   = p; ui.nnAddSq[ui.nnAdded++]   = (uint8_t)sq; };
+    nnRem(moving, m.from);
 
     // ── Hash: XOR out old EP and old castling rights ──────────────────────────
     if (enPassantSquare >= 0)
@@ -156,10 +161,12 @@ void Board::makeMove(const Move& m) {
     if (m.isEnPassant) {
         int capSq       = enPassantSquare + (whiteToMove ? -8 : 8);
         ui.captured     = squares[capSq];
+        nnRem(squares[capSq], capSq);
         zobristHash    ^= Zobrist::pieceKeys[squares[capSq]][capSq];
         squares[capSq]  = EMPTY;
     } else if (ui.captured != EMPTY) {
         // Hash: remove captured piece from destination
+        nnRem(ui.captured, m.to);
         zobristHash ^= Zobrist::pieceKeys[ui.captured][m.to];
     }
 
@@ -171,8 +178,10 @@ void Board::makeMove(const Move& m) {
     if (m.promotion != EMPTY) {
         squares[m.to]   = m.promotion;
         zobristHash    ^= Zobrist::pieceKeys[m.promotion][m.to];
+        nnAdd(m.promotion, m.to);
     } else {
         zobristHash ^= Zobrist::pieceKeys[moving][m.to];
+        nnAdd(moving, m.to);
     }
 
     // ── Castling: move the rook ───────────────────────────────────────────────
@@ -180,15 +189,19 @@ void Board::makeMove(const Move& m) {
         if (m.to == G1) {
             squares[F1] = WR; squares[H1] = EMPTY;
             zobristHash ^= Zobrist::pieceKeys[WR][H1] ^ Zobrist::pieceKeys[WR][F1];
+            nnRem(WR, H1); nnAdd(WR, F1);
         } else if (m.to == C1) {
             squares[D1] = WR; squares[A1] = EMPTY;
             zobristHash ^= Zobrist::pieceKeys[WR][A1] ^ Zobrist::pieceKeys[WR][D1];
+            nnRem(WR, A1); nnAdd(WR, D1);
         } else if (m.to == G8) {
             squares[F8] = BR; squares[H8] = EMPTY;
             zobristHash ^= Zobrist::pieceKeys[BR][H8] ^ Zobrist::pieceKeys[BR][F8];
+            nnRem(BR, H8); nnAdd(BR, F8);
         } else if (m.to == C8) {
             squares[D8] = BR; squares[A8] = EMPTY;
             zobristHash ^= Zobrist::pieceKeys[BR][A8] ^ Zobrist::pieceKeys[BR][D8];
+            nnRem(BR, A8); nnAdd(BR, D8);
         }
     }
 
@@ -229,6 +242,7 @@ void Board::makeMove(const Move& m) {
     whiteToMove  = !whiteToMove;
 
     history.push_back(ui);
+    nnueOnMakeMove(history.size());
 }
 
 // ── undoMove ──────────────────────────────────────────────────────────────────

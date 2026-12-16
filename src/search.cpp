@@ -3,6 +3,7 @@
 #include "eval.h"
 #include "tt.h"
 #include "zobrist.h"
+#include "uci.h"
 #include <algorithm>
 #include <chrono>
 #include <iostream>
@@ -40,6 +41,26 @@ static bool isTimesUp() {
     auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
         Clock::now() - g_startTime).count();
     return elapsed >= g_timeLimitMs;
+}
+
+// ── Node counter (reported in UCI info) ──────────────────────────────────────
+static uint64_t g_nodes = 0;
+
+// ── Mate score helpers ────────────────────────────────────────────────────────
+// Mate scores are stored as "mate in N plies from this node" in the TT, and as
+// "mate in N plies from the root" everywhere else, so they stay correct when a
+// position is reached at a different ply.
+static constexpr int MATE_BOUND = MATE_SCORE - 2 * MAX_PLY;
+
+static int scoreToTT(int s, int ply) {
+    if (s >=  MATE_BOUND) return s + ply;
+    if (s <= -MATE_BOUND) return s - ply;
+    return s;
+}
+static int scoreFromTT(int s, int ply) {
+    if (s >=  MATE_BOUND) return s - ply;
+    if (s <= -MATE_BOUND) return s + ply;
+    return s;
 }
 
 // ── Move ordering ─────────────────────────────────────────────────────────────
@@ -94,11 +115,15 @@ static void orderMoves(std::vector<Move>& moves, const Board& board,
 
 // ── Quiescence search ─────────────────────────────────────────────────────────
 static int quiescence(Board& board, int alpha, int beta) {
+    ++g_nodes;
     int standPat = evaluate(board);
     if (standPat >= beta) return beta;
     if (standPat > alpha) alpha = standPat;
 
     std::vector<Move> moves = generateMoves(board);
+    // Search the most promising captures first (MVV-LVA); without this the
+    // quiescence tree explodes.
+    orderMoves(moves, board, NULL_MOVE, -1);
     for (const Move& m : moves) {
         bool isCapture = board.squares[m.to] != EMPTY || m.isEnPassant;
         bool isPromo   = m.promotion != EMPTY;
@@ -118,6 +143,8 @@ static int quiescence(Board& board, int alpha, int beta) {
 // extLeft: remaining extension budget for this branch (prevents cascade)
 static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
                            bool inNullMove, int ply, int extLeft) {
+    ++g_nodes;
+
     // Hard ply cap
     if (ply >= MAX_PLY) return quiescence(board, alpha, beta);
 
@@ -148,7 +175,7 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
     if (tte) {
         ttMove = tte->bestMove;
         if ((int)tte->depth >= depth) {
-            int s = tte->score;
+            int s = scoreFromTT(tte->score, ply);
             if (tte->flag == TT_EXACT)      return s;
             if (tte->flag == TT_LOWERBOUND) { if (s > alpha) alpha = s; }
             if (tte->flag == TT_UPPERBOUND) { if (s < beta)  beta  = s; }
@@ -159,7 +186,7 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
     // ── Generate moves ────────────────────────────────────────────────────────
     std::vector<Move> moves = generateMoves(board);
     if (moves.empty()) {
-        return inCheck ? -MATE_SCORE - depth : 0;
+        return inCheck ? -MATE_SCORE + ply : 0;  // prefer shorter mates
     }
 
     // ── Null move pruning ─────────────────────────────────────────────────────
@@ -255,7 +282,7 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
         if (g_timesUp) return 0;
 
         if (score >= beta) {
-            TT::store(board.zobristHash, depth, beta, TT_LOWERBOUND, m);
+            TT::store(board.zobristHash, depth, scoreToTT(beta, ply), TT_LOWERBOUND, m);
             if (isQuiet && ply < MAX_PLY) {
                 if (!(m == g_killers[ply][0])) {
                     g_killers[ply][1] = g_killers[ply][0];
@@ -276,7 +303,7 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
     }
 
     uint8_t flag = (alpha > origAlpha) ? TT_EXACT : TT_UPPERBOUND;
-    TT::store(board.zobristHash, depth, alpha, flag, bestMove);
+    TT::store(board.zobristHash, depth, scoreToTT(alpha, ply), flag, bestMove);
     return alpha;
 }
 
@@ -297,6 +324,7 @@ Move iterativeDeepening(Board& board, int maxDepth, int timeLimitMs) {
     g_startTime   = Clock::now();
     g_timeLimitMs = timeLimitMs;
     g_timesUp     = false;
+    g_nodes       = 0;
 
     // Populate game history hashes for repetition detection
     g_gameHashes.clear();
@@ -372,7 +400,21 @@ Move iterativeDeepening(Board& board, int maxDepth, int timeLimitMs) {
         bestMove = depthBest;
         prevBest = bestMove;
 
-        std::cout << "info depth " << depth << " score cp " << alpha << "\n";
+        auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
+            Clock::now() - g_startTime).count();
+        std::cout << "info depth " << depth << " score ";
+        if (alpha >= MATE_BOUND)
+            std::cout << "mate " << (MATE_SCORE - alpha + 1) / 2;
+        else if (alpha <= -MATE_BOUND)
+            std::cout << "mate " << -(MATE_SCORE + alpha) / 2;
+        else
+            std::cout << "cp " << alpha;
+        std::cout << " nodes " << g_nodes << " time " << ms
+                  << " nps " << (ms > 0 ? g_nodes * 1000 / ms : g_nodes)
+                  << " pv " << moveToString(bestMove) << "\n";
+
+        // A forced mate was found; searching deeper won't change the move.
+        if (alpha >= MATE_BOUND || alpha <= -MATE_BOUND) break;
 
         if (timeLimitMs >= 0 && isTimesUp()) break;
     }

@@ -53,7 +53,7 @@ Place these in the **same directory as the executable** (often your `build/` fol
 | File      | Description |
 |-----------|-------------|
 | **book.bin** | Polyglot-format opening book. If present, the engine will use it for the opening; otherwise it plays from the search from move 1. |
-| **nn.bin**   | NNUE evaluation network. If present, the engine uses NNUE evaluation; otherwise it falls back to the handcrafted evaluator. |
+| **nn.bin**   | NNUE evaluation network (format version 2, made by `train/train.py`). If present, the engine uses NNUE evaluation; otherwise it falls back to the handcrafted evaluator. Networks from before the perspective rewrite (version 1) are not loaded and must be retrained. |
 
 On startup the engine prints to stderr whether each was loaded (e.g. `info string Book loaded: book.bin`).
 
@@ -68,6 +68,8 @@ The engine supports the standard UCI protocol. Commands you can send (e.g. when 
 | **ucinewgame** | Reset the game (start position, clear search state). Send before a new game. |
 | **position** | Set the current position. See below. |
 | **go** | Start thinking and eventually output `bestmove <move>`. See below. |
+| **setoption name UseNNUE value true\|false** | Turn NNUE evaluation on or off (only matters if `nn.bin` was loaded). |
+| **eval** | Print the static evaluation of the current position (side to move's view), and whether NNUE or the handcrafted eval produced it. |
 | **quit** / **exit** | Exit the engine. |
 
 **Setting the position**
@@ -81,7 +83,7 @@ The engine supports the standard UCI protocol. Commands you can send (e.g. when 
 
 - **go** — Search with default depth (6) and no time limit.
 - **go depth N** — Search to depth N.
-- **go movetime ms** — Allocate `ms` milliseconds for this move.
+- **go movetime ms** — Allocate `ms` milliseconds for this move; the engine searches as deep as that time allows.
 - **go wtime ms btime ms** — Time remaining for white and black (milliseconds). The engine uses a simple fraction of remaining time when these are set.
 - **go winc ms binc ms** — Increment per move (used together with `wtime`/`btime`).
 - **go perft N** — Run perft at depth N for the current position; prints node count (useful for debugging).

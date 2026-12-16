@@ -1,3 +1,7 @@
 build/
 *.exe
 *.o
+.venv/
+__pycache__/
+nn.bin
+/chess_engine
