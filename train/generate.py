@@ -9,8 +9,11 @@ Usage:
 
 Requires:  pip install chess
 
-The script plays random-ish games (book-opening + random moves), then for each
-quiet position calls the engine at the given depth and records the score.
+Each game starts with a few random moves for variety, then the engine plays
+itself: every position is searched once at the given depth, the score becomes
+the label and the best move is played. Positions that are in check, or where
+the best move is a capture or promotion, are not recorded (they aren't quiet).
+Games stop at mate, a draw, or once one side is clearly winning.
 Output: CSV with columns  fen,score_cp  (score from White's perspective).
 
 The engine reports scores from the side to move's point of view; this script
@@ -61,87 +64,90 @@ class UCIEngine:
             if token in line:
                 return line.strip()
 
-    def evaluate(self, fen: str, depth: int) -> int | None:
-        """Return centipawn score (White's POV) at given depth, or None if the
-        position is a forced mate or no score was reported."""
+    def search(self, fen: str, depth: int):
+        """Search fen to depth. Returns (score, bestmove, is_mate): score is
+        centipawns from the side to move's view (or mate distance if is_mate),
+        bestmove a UCI string or None."""
         self._send(f"position fen {fen}")
         self._send(f"go depth {depth}")
-        score_cp = None
+        score, is_mate, best = None, False, None
         while True:
             line = self.proc.stdout.readline()
             if not line:
                 raise RuntimeError("Engine closed unexpectedly")
             parts = line.split()
             if parts and parts[0] == "bestmove":
+                best = parts[1] if len(parts) > 1 and parts[1] != "0000" else None
                 break
             # Keep the deepest score reported: "info depth N score cp X ..."
             if len(parts) >= 5 and parts[0] == "info" and parts[1] == "depth":
                 try:
                     si = parts.index("score")
-                    if parts[si + 1] == "cp":
-                        score_cp = int(parts[si + 2])
-                    elif parts[si + 1] == "mate":
-                        score_cp = None  # skip mates
+                    is_mate = parts[si + 1] == "mate"
+                    score = int(parts[si + 2])
                 except (ValueError, IndexError):
                     pass
-        if score_cp is None:
-            return None
-        # Engine score is side-to-move POV; convert to White POV
-        if fen.split()[1] == "b":
-            score_cp = -score_cp
-        return score_cp
+        return score, best, is_mate
+
+    def new_game(self):
+        self._send("ucinewgame")
+        self._send("isready")
+        self._wait_for("readyok")
 
     def close(self):
         self._send("quit")
         self.proc.wait(timeout=5)
 
 
-# ── Position generation ───────────────────────────────────────────────────────
-def is_quiet(board: chess.Board, move: chess.Move) -> bool:
-    """True if the move is not a capture, promotion, or check."""
-    return (
-        not board.is_capture(move)
-        and move.promotion is None
-        and not board.gives_check(move)
-    )
+# ── Self-play games ───────────────────────────────────────────────────────────
+OPENING_EVAL_LIMIT = 300   # restart if the random opening already left one side this far ahead
+WIN_ADJUDICATE     = 1500  # stop a game once |score| stays above this ...
+WIN_PLIES          = 4     # ... for this many plies in a row
+MAX_PLIES          = 300
 
 
-def play_game(board: chess.Board, random_plies: int = 20) -> list[str]:
-    """
-    Play a game with random_plies random moves from startpos, then collect
-    quiet FEN positions for the rest of the game (up to 120 half-moves total).
-    Returns list of FEN strings for quiet positions after the random opening.
-    """
-    positions = []
-    board.reset()
+def play_selfplay_game(engine: "UCIEngine", depth: int, random_plies: int) -> list[tuple[str, int]]:
+    """Play one engine-vs-itself game and return (fen, score White POV) rows."""
+    board = chess.Board()
+    engine.new_game()
 
-    # Random opening
-    for _ in range(random_plies):
-        legal = list(board.legal_moves)
-        if not legal or board.is_game_over():
-            return positions
-        board.push(random.choice(legal))
-
-    prev_was_capture = False
-    for _ in range(100):
+    # Random opening for variety; retry if it blundered material straight away.
+    for _attempt in range(10):
+        board.reset()
+        for _ in range(random_plies):
+            legal = list(board.legal_moves)
+            if not legal:
+                break
+            board.push(random.choice(legal))
         if board.is_game_over():
+            continue
+        score, _, is_mate = engine.search(board.fen(), min(depth, 4))
+        if score is not None and not is_mate and abs(score) <= OPENING_EVAL_LIMIT:
             break
-        legal = list(board.legal_moves)
-        if not legal:
+    else:
+        return []
+
+    rows, big = [], 0
+    while not board.is_game_over(claim_draw=True) and board.ply() < MAX_PLIES:
+        fen = board.fen()
+        score, best, is_mate = engine.search(fen, depth)
+        if best is None:
             break
+        move = chess.Move.from_uci(best)
+        if move not in board.legal_moves:
+            break
+        if is_mate:
+            break   # the game is decided; mate scores aren't centipawns anyway
 
-        # Prefer quiet moves, but fall back to any
-        quiet_moves = [m for m in legal if is_quiet(board, m)]
-        move = random.choice(quiet_moves if quiet_moves else legal)
+        quiet = not board.is_check() and not board.is_capture(move) and move.promotion is None
+        if quiet and score is not None:
+            rows.append((fen, score if board.turn == chess.WHITE else -score))
 
-        # Only record the position if this move is quiet and last move wasn't capture
-        if is_quiet(board, move) and not prev_was_capture and not board.is_check():
-            positions.append(board.fen())
-
-        prev_was_capture = board.is_capture(move)
+        big = big + 1 if score is not None and abs(score) >= WIN_ADJUDICATE else 0
+        if big >= WIN_PLIES:
+            break
         board.push(move)
-
-    return positions
+    return rows
 
 
 # ── Main ──────────────────────────────────────────────────────────────────────
@@ -256,13 +262,7 @@ def _worker_init(engine_path: str, use_nnue: bool, depth: int):
 
 
 def _worker_game(_idx: int) -> list[tuple[str, int]]:
-    board = chess.Board()
-    rows = []
-    for fen in play_game(board, random_plies=random.randint(10, 30)):
-        score = _engine.evaluate(fen, _depth)
-        if score is not None:
-            rows.append((fen, score))
-    return rows
+    return play_selfplay_game(_engine, _depth, random_plies=random.randint(6, 10))
 
 
 if __name__ == "__main__":
