@@ -22,7 +22,7 @@ std::string moveToString(const Move& m) {
     buf[2] = 'a' + fileOf(m.to);
     buf[3] = '1' + rankOf(m.to);
     if (m.promotion != EMPTY) {
-        static const char promoChar[] = ".pnbrqk.pnbrqk";
+        static const char promoChar[] = ".pnbrqkpnbrqk";   // indexed by Piece: WP..WK = 1..6, BP..BK = 7..12
         buf[4] = promoChar[m.promotion];
         buf[5] = '\0';
     } else {
