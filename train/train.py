@@ -191,6 +191,13 @@ def train(args):
     print(f"  train={n_tr:,}  validation={n_val:,}")
 
     model = NNUE().to(device)
+    # Start the output at the average label and the L2 units in the middle of
+    # their [0, 1] range. Without this, the first steps push every L2 unit to
+    # 0 or past 1, where the clamp has no gradient, and the net collapses to a
+    # constant output.
+    with torch.no_grad():
+        model.out.bias.fill_(y_tr.mean().item() / OUT_SCALE)
+        model.l2.bias.fill_(0.5)
     optimizer = optim.Adam(model.parameters(), lr=args.lr)
     scheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs)
     mse = nn.MSELoss()
