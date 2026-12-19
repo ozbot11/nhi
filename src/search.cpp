@@ -6,6 +6,7 @@
 #include "uci.h"
 #include <algorithm>
 #include <chrono>
+#include <cmath>
 #include <iostream>
 #include <vector>
 
@@ -15,13 +16,37 @@ static constexpr int MAX_PLY = 64;
 static Move g_killers[MAX_PLY][2];
 
 // ── History heuristic ─────────────────────────────────────────────────────────
+// Quiet move scores by [piece][to], kept in (-HISTORY_MAX, HISTORY_MAX) by a
+// "gravity" update: big values move less, so old information fades.
+static constexpr int HISTORY_MAX = 16384;
 static int g_history[13][64];
+
+static void updateHistory(int& h, int bonus) {
+    h += bonus - h * std::abs(bonus) / HISTORY_MAX;
+}
+
+// ── Countermove heuristic: the quiet move that refuted [piece][to] last time ─
+static Move g_counter[13][64];
+
+// ── Late move reduction table: reduction by depth and move number ────────────
+static int g_lmr[64][64];
+static struct LmrInit {
+    LmrInit() {
+        for (int d = 0; d < 64; ++d)
+            for (int m = 0; m < 64; ++m)
+                g_lmr[d][m] = (d && m) ? (int)(0.75 + std::log(d) * std::log(m) / 2.25) : 0;
+    }
+} g_lmrInit;
 
 // ── Game + search path hashes for repetition detection ────────────────────────
 // g_gameHashes: all positions from the game before the search started
 // g_searchStack: positions along the current search path (indexed by ply)
 static std::vector<uint64_t> g_gameHashes;
 static uint64_t g_searchStack[MAX_PLY * 2];
+
+// Static eval at each ply of the current path (-INF_SCORE when in check),
+// to tell whether the side to move is doing better than two plies ago.
+static int g_evalStack[MAX_PLY + 1];
 
 // ── Recent game moves for shuffle/reversal detection ──────────────────────────
 static std::vector<std::pair<int,int>> g_gameMoveHistory;
@@ -45,6 +70,10 @@ static bool isTimesUp() {
 
 // ── Node counter (reported in UCI info) ──────────────────────────────────────
 static uint64_t g_nodes = 0;
+static bool     g_silent = false;
+
+void setSearchSilent(bool silent) { g_silent = silent; }
+uint64_t lastSearchNodes() { return g_nodes; }
 
 // ── Mate score helpers ────────────────────────────────────────────────────────
 // Mate scores are stored as "mate in N plies from this node" in the TT, and as
@@ -79,23 +108,29 @@ static int pieceTypeIdx(Piece p) {
     return 0;
 }
 
+// Order: TT move, winning/equal captures (MVV-LVA), quiet promotions,
+// killers, countermove, other quiets by history, losing captures.
 static int scoreMoveForOrdering(const Board& board, const Move& m,
-                                const Move& ttMove, int ply) {
-    if (m == ttMove) return 30000;
+                                const Move& ttMove, int ply,
+                                const Move& counter = NULL_MOVE) {
+    if (m == ttMove) return 1000000;
 
     Piece victim = board.squares[m.to];
     if (m.isEnPassant) victim = board.whiteToMove ? BP : WP;
 
     if (victim != EMPTY) {
         Piece attacker = board.squares[m.from];
-        return 10000 + MVV_LVA[pieceTypeIdx(attacker)][pieceTypeIdx(victim)];
+        int mvvLva = MVV_LVA[pieceTypeIdx(attacker)][pieceTypeIdx(victim)];
+        // Captures that lose material (SEE < 0) go after the quiet moves
+        return seeGE(board, m, 0) ? 100000 + mvvLva : -100000 + mvvLva;
     }
-    if (m.promotion != EMPTY) return 9000;
+    if (m.promotion != EMPTY) return 90000;
 
     if (ply >= 0 && ply < MAX_PLY) {
-        if (m == g_killers[ply][0]) return 8000;
-        if (m == g_killers[ply][1]) return 7000;
+        if (m == g_killers[ply][0]) return 80000;
+        if (m == g_killers[ply][1]) return 79000;
     }
+    if (m == counter) return 78000;
 
     Piece p = board.squares[m.from];
     if (p != EMPTY && p < 13) {
@@ -104,33 +139,63 @@ static int scoreMoveForOrdering(const Board& board, const Move& m,
     return 0;
 }
 
+// Score every move once; the search then picks the best remaining move each
+// step (cheaper than a full sort when a cutoff comes early).
+static void scoreMoves(const std::vector<Move>& moves, std::vector<int>& scores,
+                       const Board& board, const Move& ttMove, int ply,
+                       const Move& counter = NULL_MOVE) {
+    scores.resize(moves.size());
+    for (size_t i = 0; i < moves.size(); ++i)
+        scores[i] = scoreMoveForOrdering(board, moves[i], ttMove, ply, counter);
+}
+
+static void pickNext(std::vector<Move>& moves, std::vector<int>& scores, size_t i) {
+    size_t best = i;
+    for (size_t j = i + 1; j < moves.size(); ++j)
+        if (scores[j] > scores[best]) best = j;
+    if (best != i) {
+        std::swap(moves[i], moves[best]);
+        std::swap(scores[i], scores[best]);
+    }
+}
+
 static void orderMoves(std::vector<Move>& moves, const Board& board,
                        const Move& ttMove, int ply) {
-    std::sort(moves.begin(), moves.end(),
-              [&](const Move& a, const Move& b) {
-                  return scoreMoveForOrdering(board, a, ttMove, ply) >
-                         scoreMoveForOrdering(board, b, ttMove, ply);
-              });
+    std::vector<int> scores;
+    scoreMoves(moves, scores, board, ttMove, ply);
+    for (size_t i = 0; i < moves.size(); ++i) pickNext(moves, scores, i);
 }
 
 // ── Quiescence search ─────────────────────────────────────────────────────────
-static int quiescence(Board& board, int alpha, int beta) {
+static int quiescence(Board& board, int alpha, int beta, int ply) {
     ++g_nodes;
+
+    // TT cutoff from any earlier search of this position
+    if (TTEntry* tte = TT::probe(board.zobristHash)) {
+        int s = scoreFromTT(tte->score, ply);
+        if (tte->flag == TT_EXACT ||
+            (tte->flag == TT_LOWERBOUND && s >= beta) ||
+            (tte->flag == TT_UPPERBOUND && s <= alpha))
+            return s;
+    }
+
     int standPat = evaluate(board);
     if (standPat >= beta) return beta;
     if (standPat > alpha) alpha = standPat;
 
-    std::vector<Move> moves = generateMoves(board);
+    std::vector<Move> moves = generateMoves(board, true);  // captures + promotions
     // Search the most promising captures first (MVV-LVA); without this the
     // quiescence tree explodes.
-    orderMoves(moves, board, NULL_MOVE, -1);
-    for (const Move& m : moves) {
-        bool isCapture = board.squares[m.to] != EMPTY || m.isEnPassant;
-        bool isPromo   = m.promotion != EMPTY;
-        if (!isCapture && !isPromo) continue;
+    std::vector<int> scores;
+    scoreMoves(moves, scores, board, NULL_MOVE, -1);
+    for (size_t i = 0; i < moves.size(); ++i) {
+        pickNext(moves, scores, i);
+        const Move m = moves[i];
+        // Skip captures that lose material
+        if (m.promotion == EMPTY && !seeGE(board, m, 0)) continue;
 
         board.makeMove(m);
-        int score = -quiescence(board, -beta, -alpha);
+        int score = -quiescence(board, -beta, -alpha, ply + 1);
         board.undoMove();
 
         if (score >= beta) return beta;
@@ -146,15 +211,13 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
     ++g_nodes;
 
     // Hard ply cap
-    if (ply >= MAX_PLY) return quiescence(board, alpha, beta);
+    if (ply >= MAX_PLY) return quiescence(board, alpha, beta, ply);
 
-    // Check extension: if we're in check and have budget, extend by 1
+    // Check extension: always search one ply deeper when in check
+    // (extLeft is no longer used as a budget).
     Color us = board.sideToMove();
     bool inCheck = isInCheck(board, us);
-    if (inCheck && extLeft > 0) {
-        ++depth;
-        --extLeft;
-    }
+    if (inCheck) ++depth;
 
     // Time check
     if (g_timeLimitMs >= 0 && (ply & 3) == 0 && isTimesUp()) {
@@ -162,12 +225,13 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
         return 0;
     }
 
-    if (depth <= 0) return quiescence(board, alpha, beta);
+    if (depth <= 0) return quiescence(board, alpha, beta, ply);
 
     // Record current position in the search path for repetition detection
     g_searchStack[ply] = board.zobristHash;
 
     int origAlpha = alpha;
+    const bool isPV = beta - alpha > 1;
 
     // ── TT probe ──────────────────────────────────────────────────────────────
     Move ttMove = NULL_MOVE;
@@ -183,6 +247,24 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
         }
     }
 
+    // ── Internal iterative reduction ──────────────────────────────────────────
+    // No TT move to search first: this node is probably not important, and a
+    // shallower search fills the TT for next time.
+    if (depth >= 4 && ttMove.isNull()) --depth;
+
+    // ── Static evaluation ─────────────────────────────────────────────────────
+    const int staticEval = inCheck ? -INF_SCORE : evaluate(board);
+    g_evalStack[ply] = staticEval;
+    // "Improving": our static eval is better than at our previous move
+    const bool improving = !inCheck && ply >= 2 && g_evalStack[ply - 2] != -INF_SCORE &&
+                           staticEval > g_evalStack[ply - 2];
+
+    // ── Reverse futility pruning ──────────────────────────────────────────────
+    // Far enough above beta at low depth: assume the opponent can't catch up.
+    if (!isPV && !inCheck && depth <= 8 && std::abs(beta) < MATE_BOUND &&
+        staticEval - 80 * (depth - improving) >= beta)
+        return staticEval;
+
     // ── Generate moves ────────────────────────────────────────────────────────
     std::vector<Move> moves = generateMoves(board);
     if (moves.empty()) {
@@ -190,7 +272,7 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
     }
 
     // ── Null move pruning ─────────────────────────────────────────────────────
-    if (!inNullMove && !inCheck && depth >= 3) {
+    if (!inNullMove && !isPV && !inCheck && depth >= 3 && staticEval >= beta) {
         int b0 = (us == WHITE) ? WN : BN;   // knight, bishop, rook, queen follow
         bool hasNonPawn = (board.bb[b0] | board.bb[b0 + 1] |
                            board.bb[b0 + 2] | board.bb[b0 + 3]) != 0;
@@ -203,7 +285,7 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
                 board.enPassantSquare = -1;
             }
 
-            constexpr int R = 2;
+            const int R = 3 + depth / 3;
             int score = -alphaBetaSearch(board, depth - 1 - R, -beta, -beta + 1,
                                          true, ply + 1, extLeft);
 
@@ -218,16 +300,42 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
     }
 
     // ── Order moves ───────────────────────────────────────────────────────────
-    orderMoves(moves, board, ttMove, ply);
+    // Countermove for the opponent's last move (piece now standing on its 'to')
+    Move counterMove = NULL_MOVE;
+    int prevPiece = EMPTY, prevTo = 0;
+    if (!board.history.empty()) {
+        prevTo    = board.history.back().move.to;
+        prevPiece = board.squares[prevTo];
+        if (prevPiece != EMPTY) counterMove = g_counter[prevPiece][prevTo];
+    }
+    std::vector<int> scores;
+    scoreMoves(moves, scores, board, ttMove, ply, counterMove);
+    Move  quietsTried[64];
+    Piece quietPieces[64];
+    int   nQuiets = 0;
 
     // ── Search ────────────────────────────────────────────────────────────────
     Move bestMove = NULL_MOVE;
     int moveIdx = 0;
 
-    for (const Move& m : moves) {
+    for (size_t mi = 0; mi < moves.size(); ++mi) {
+        pickNext(moves, scores, mi);
+        const Move m = moves[mi];
         bool isQuiet = (board.squares[m.to] == EMPTY && !m.isEnPassant
                         && m.promotion == EMPTY);
         Piece movingPiece = board.squares[m.from];
+
+        // ── Quiet move pruning at shallow depth (non-PV, not in check) ─────────
+        if (!isPV && !inCheck && isQuiet && moveIdx > 0 && alpha > -MATE_BOUND) {
+            // Late move pruning: enough quiet moves tried already
+            if (depth <= 6 && moveIdx >= (3 + depth * depth) / (2 - improving)) continue;
+            // Futility pruning: even a good quiet move won't reach alpha
+            if (depth <= 6 && staticEval + 100 + 100 * depth <= alpha) continue;
+        }
+        // SEE pruning: moves that lose too much material at shallow depth
+        if (!isPV && !inCheck && moveIdx > 0 && alpha > -MATE_BOUND && depth <= 8 &&
+            !seeGE(board, m, isQuiet ? -50 * depth : -100 * depth))
+            continue;
 
         board.makeMove(m);
 
@@ -250,26 +358,36 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
             }
         }
 
+        // inNullMove only stops two null moves in a row, so children get false.
         if (moveIdx == 0) {
             score = -alphaBetaSearch(board, depth - 1, -beta, -alpha,
-                                     inNullMove, ply + 1, extLeft);
+                                     false, ply + 1, extLeft);
         } else {
+            // Late move reductions: quiet moves late in the order get a
+            // shallower search, less so at PV nodes, for killers, moves with
+            // good history and moves that give check.
             int reduction = 0;
-            if (!inCheck && isQuiet && depth >= 3 && moveIdx >= 3) {
-                reduction = (moveIdx >= 6) ? 2 : 1;
+            if (!inCheck && isQuiet && depth >= 3 && moveIdx >= 2) {
+                reduction = g_lmr[std::min(depth, 63)][std::min(moveIdx, 63)];
+                if (isPV) --reduction;
+                if (!improving) ++reduction;
+                if (m == g_killers[ply][0] || m == g_killers[ply][1]) --reduction;
+                if (isInCheck(board, board.sideToMove())) --reduction;
+                reduction -= g_history[(int)movingPiece][(int)m.to] / 8192;
+                reduction = std::max(0, std::min(reduction, depth - 2));
             }
 
             score = -alphaBetaSearch(board, depth - 1 - reduction, -alpha - 1, -alpha,
-                                     inNullMove, ply + 1, extLeft);
+                                     false, ply + 1, extLeft);
 
             if (!g_timesUp && score > alpha && reduction > 0) {
                 score = -alphaBetaSearch(board, depth - 1, -alpha - 1, -alpha,
-                                         inNullMove, ply + 1, extLeft);
+                                         false, ply + 1, extLeft);
             }
 
             if (!g_timesUp && score > alpha && score < beta) {
                 score = -alphaBetaSearch(board, depth - 1, -beta, -alpha,
-                                         inNullMove, ply + 1, extLeft);
+                                         false, ply + 1, extLeft);
             }
         }
 
@@ -284,12 +402,18 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
                     g_killers[ply][1] = g_killers[ply][0];
                     g_killers[ply][0] = m;
                 }
-                if (movingPiece != EMPTY && (int)movingPiece < 13) {
-                    int& h = g_history[(int)movingPiece][(int)m.to];
-                    h = std::min(6000, h + depth * depth);
-                }
+                // Reward the cutoff move, penalise the quiets tried before it
+                const int bonus = std::min(1500, 150 * depth);
+                updateHistory(g_history[(int)movingPiece][(int)m.to], bonus);
+                for (int q = 0; q < nQuiets; ++q)
+                    updateHistory(g_history[(int)quietPieces[q]][(int)quietsTried[q].to], -bonus);
+                if (prevPiece != EMPTY) g_counter[prevPiece][prevTo] = m;
             }
             return beta;
+        }
+        if (isQuiet && nQuiets < 64) {
+            quietsTried[nQuiets]   = m;
+            quietPieces[nQuiets++] = movingPiece;
         }
         if (score > alpha) {
             alpha    = score;
@@ -311,12 +435,58 @@ void clearSearchState() {
         g_killers[i][1] = NULL_MOVE;
     }
     for (int p = 0; p < 13; ++p)
-        for (int sq = 0; sq < 64; ++sq)
+        for (int sq = 0; sq < 64; ++sq) {
             g_history[p][sq] = 0;
+            g_counter[p][sq] = NULL_MOVE;
+        }
+}
+
+// ── Root search ───────────────────────────────────────────────────────────────
+// Searches every root move inside (alpha, beta). Returns the best score
+// (fail-soft) and sets best to the best move if one beat alpha.
+static int searchRoot(Board& board, std::vector<Move>& moves, int depth,
+                      int alpha, int beta, Move& best) {
+    constexpr int extBudget = 1;  // 1 check extension per branch
+    int bestScore = -INF_SCORE;
+    for (size_t idx = 0; idx < moves.size(); ++idx) {
+        const Move m = moves[idx];
+        board.makeMove(m);
+
+        // Entering a position seen before in the game: score as a slight loss
+        int score;
+        bool isRep = false;
+        for (uint64_t gh : g_gameHashes) if (gh == board.zobristHash) { isRep = true; break; }
+        if (isRep) {
+            score = -10;
+        } else if (idx == 0) {
+            score = -alphaBetaSearch(board, depth - 1, -beta, -alpha, false, 1, extBudget);
+        } else {
+            score = -alphaBetaSearch(board, depth - 1, -alpha - 1, -alpha, false, 1, extBudget);
+            if (!g_timesUp && score > alpha && score < beta)
+                score = -alphaBetaSearch(board, depth - 1, -beta, -alpha, false, 1, extBudget);
+        }
+        board.undoMove();
+        if (g_timesUp) return bestScore;
+
+        if (score > bestScore) {
+            bestScore = score;
+            if (score > alpha) {
+                alpha = score;
+                best  = m;
+            }
+        }
+        if (score >= beta) break;
+    }
+    // Keep the best move first for the next pass / iteration
+    if (!best.isNull()) {
+        auto it = std::find(moves.begin(), moves.end(), best);
+        std::rotate(moves.begin(), it, it + 1);
+    }
+    return bestScore;
 }
 
 // ── Iterative deepening ───────────────────────────────────────────────────────
-Move iterativeDeepening(Board& board, int maxDepth, int timeLimitMs) {
+Move iterativeDeepening(Board& board, int maxDepth, int timeLimitMs, int softLimitMs) {
     g_startTime   = Clock::now();
     g_timeLimitMs = timeLimitMs;
     g_timesUp     = false;
@@ -327,92 +497,94 @@ Move iterativeDeepening(Board& board, int maxDepth, int timeLimitMs) {
     for (const auto& u : board.history)
         g_gameHashes.push_back(u.zobristHash);
     g_gameHashes.push_back(board.zobristHash);  // include current position
+    for (int i = 0; i <= MAX_PLY; ++i) g_evalStack[i] = -INF_SCORE;
 
     for (int i = 0; i < MAX_PLY; ++i) {
         g_killers[i][0] = NULL_MOVE;
         g_killers[i][1] = NULL_MOVE;
     }
+    // Keep what history learned on earlier moves of the game, at half weight
+    // (ucinewgame clears it).
     for (int p = 0; p < 13; ++p)
         for (int sq = 0; sq < 64; ++sq)
-            g_history[p][sq] = 0;
+            g_history[p][sq] /= 2;
 
     Move bestMove = NULL_MOVE;
     Move prevBest = NULL_MOVE;
+    int  prevScore = 0;
+    int  stableIters = 0;  // iterations the best move has stayed the same
+
+    std::vector<Move> moves = generateMoves(board);
+    if (moves.empty()) return NULL_MOVE;
 
     for (int depth = 1; depth <= maxDepth; ++depth) {
-        // 1 check extension per branch; budget is independent per root move
-        int extBudget = 1;
-
-        std::vector<Move> moves = generateMoves(board);
-        if (moves.empty()) break;
-
         orderMoves(moves, board, prevBest, 0);
 
-        int  alpha     = -INF_SCORE;
-        int  beta      =  INF_SCORE;
-        Move depthBest = moves[0];
-
-        for (int moveIdx = 0; moveIdx < (int)moves.size(); ++moveIdx) {
-            const Move& m = moves[moveIdx];
-            board.makeMove(m);
-
-            // Root-level repetition check: if this move enters a seen position, score as slight loss
-            int score;
-            {
-                uint64_t h = board.zobristHash;
-                bool isRep = false;
-                for (uint64_t gh : g_gameHashes) if (gh == h) { isRep = true; break; }
-                if (isRep) {
-                    board.undoMove();
-                    score = -10;
-                    if (score > alpha) { alpha = score; depthBest = m; }
-                    continue;
-                }
+        // Aspiration window around the previous iteration's score; widen on
+        // a fail low / fail high and search again.
+        int delta = 25;
+        int alpha = -INF_SCORE, beta = INF_SCORE;
+        if (depth >= 4) {
+            alpha = std::max(-INF_SCORE, prevScore - delta);
+            beta  = std::min( INF_SCORE, prevScore + delta);
+        }
+        int  score = 0;
+        Move depthBest = NULL_MOVE;
+        for (;;) {
+            Move passBest = NULL_MOVE;
+            score = searchRoot(board, moves, depth, alpha, beta, passBest);
+            if (g_timesUp) {
+                // A fail-high move from the unfinished pass is still better.
+                if (!passBest.isNull() && score >= beta) bestMove = passBest;
+                return bestMove.isNull() ? moves[0] : bestMove;
             }
-
-            if (moveIdx == 0) {
-                score = -alphaBetaSearch(board, depth - 1, -beta, -alpha,
-                                         false, 1, extBudget);
+            if (score <= alpha) {
+                beta  = (alpha + beta) / 2;
+                alpha = std::max(-INF_SCORE, score - delta);
+            } else if (score >= beta) {
+                beta = std::min(INF_SCORE, score + delta);
+                if (!passBest.isNull()) bestMove = passBest;
             } else {
-                score = -alphaBetaSearch(board, depth - 1, -alpha - 1, -alpha,
-                                         false, 1, extBudget);
-                if (!g_timesUp && score > alpha && score < beta) {
-                    score = -alphaBetaSearch(board, depth - 1, -beta, -alpha,
-                                             false, 1, extBudget);
-                }
+                depthBest = passBest;
+                break;
             }
-
-            board.undoMove();
-
-            if (g_timesUp)
-                return bestMove.isNull() ? depthBest : bestMove;
-
-            if (score > alpha) {
-                alpha     = score;
-                depthBest = m;
-            }
+            delta *= 2;
+            if (delta > 1000) { alpha = -INF_SCORE; beta = INF_SCORE; }
         }
 
-        bestMove = depthBest;
-        prevBest = bestMove;
+        bestMove  = depthBest.isNull() ? moves[0] : depthBest;
+        stableIters = (depth > 1 && bestMove == prevBest) ? stableIters + 1 : 0;
+        prevBest  = bestMove;
+        prevScore = score;
 
         auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
             Clock::now() - g_startTime).count();
-        std::cout << "info depth " << depth << " score ";
-        if (alpha >= MATE_BOUND)
-            std::cout << "mate " << (MATE_SCORE - alpha + 1) / 2;
-        else if (alpha <= -MATE_BOUND)
-            std::cout << "mate " << -(MATE_SCORE + alpha) / 2;
-        else
-            std::cout << "cp " << alpha;
-        std::cout << " nodes " << g_nodes << " time " << ms
-                  << " nps " << (ms > 0 ? g_nodes * 1000 / ms : g_nodes)
-                  << " pv " << moveToString(bestMove) << "\n";
+        if (!g_silent) {
+            std::cout << "info depth " << depth << " score ";
+            if (score >= MATE_BOUND)
+                std::cout << "mate " << (MATE_SCORE - score + 1) / 2;
+            else if (score <= -MATE_BOUND)
+                std::cout << "mate " << -(MATE_SCORE + score) / 2;
+            else
+                std::cout << "cp " << score;
+            std::cout << " nodes " << g_nodes << " time " << ms
+                      << " nps " << (ms > 0 ? g_nodes * 1000 / ms : g_nodes)
+                      << " pv " << moveToString(bestMove) << "\n";
+        }
 
         // A forced mate was found; searching deeper won't change the move.
-        if (alpha >= MATE_BOUND || alpha <= -MATE_BOUND) break;
+        if (score >= MATE_BOUND || score <= -MATE_BOUND) break;
 
         if (timeLimitMs >= 0 && isTimesUp()) break;
+
+        // Soft limit: a stable best move needs less time, a changing one more
+        if (softLimitMs >= 0) {
+            double scale = stableIters >= 4 ? 0.6 : stableIters >= 2 ? 0.85
+                         : stableIters == 0 ? 1.4 : 1.0;
+            auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
+                Clock::now() - g_startTime).count();
+            if (elapsed >= softLimitMs * scale) break;
+        }
     }
 
     return bestMove;

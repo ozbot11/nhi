@@ -6,6 +6,8 @@
 #include "search.h"
 #include "perft.h"
 #include "tt.h"
+#include <algorithm>
+#include <chrono>
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -129,13 +131,20 @@ static void handleGo(Board& board, const std::string& line) {
         return;
     }
 
-    // Basic time management: use 1/20 of remaining time
+    // Time management: a soft limit (don't start another iteration) around
+    // 1/25 of the remaining time plus most of the increment, and a hard limit
+    // (abort the search) of up to 4x that, never more than a quarter of the
+    // clock, with a small safety margin.
     int timeLimit = movetime;
+    int softLimit = -1;
     if (timeLimit < 0) {
         int myTime = board.whiteToMove ? wtime : btime;
         int myInc  = board.whiteToMove ? winc  : binc;
         if (myTime > 0) {
-            timeLimit = myTime / 20 + myInc / 2;
+            softLimit = myTime / 25 + myInc * 3 / 4;
+            timeLimit = std::min(softLimit * 4, myTime / 4 + myInc);
+            timeLimit = std::max(1, std::min(timeLimit, myTime - 30));
+            softLimit = std::min(softLimit, timeLimit);
         }
     }
 
@@ -173,8 +182,74 @@ static void handleGo(Board& board, const std::string& line) {
     }
 
     setGameMoves(g_gameMoves);
-    best = iterativeDeepening(board, depth, timeLimit);
+    best = iterativeDeepening(board, depth, timeLimit, softLimit);
     std::cout << "bestmove " << moveToString(best) << "\n";
+}
+
+// ── Bench ─────────────────────────────────────────────────────────────────────
+static const char* BENCH_FENS[] = {
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+    "r1bqkbnr/1pppp1pp/p1n5/6p1/8/2NP4/PPP1PPPP/1R1QKBNR w Kkq - 0 5",
+    "8/2p5/1p2pk2/6R1/p5Bp/4P2P/6PK/2r5 w - - 1 37",
+    "r1b2rk1/p2n1ppp/2p5/q3p3/P1PPp3/4Q1P1/3NNPBP/R3K2R b KQ - 3 19",
+    "3kn3/7Q/1P4P1/4P1rP/4b3/8/4K3/8 w - - 5 46",
+    "r2q2kr/pp3pp1/2bp1n1p/2p1pB2/n3P2P/3PNQP1/PPPNRP2/4R1K1 w - - 14 25",
+    "2kr1b1r/1ppbnpp1/p3p2p/4P3/1PB1q3/PRQ1PN2/3P2PP/2B1K2R w K - 5 16",
+    "5k2/8/p7/6P1/b3BK2/2B5/P7/8 w - - 5 46",
+    "4r1k1/1p3p1p/p5p1/3r1bP1/2nN1B2/2P3R1/P4P1P/2R3K1 b - - 8 29",
+    "4r2k/Qpq3bp/2ppb1p1/5p2/1pP2P2/1P2PB2/3P2PP/3R3K w - - 4 25",
+    "2rb2k1/1p5p/p3p1pP/3pP3/b7/2PBB1K1/PP1R1PP1/8 b - - 8 31",
+    "r1bq1bkr/p1p1n1p1/1pnp1p2/4p2B/4P2p/1PNP1Q1P/P1PBNPP1/2KR3R b - - 3 11",
+    "1k3b1r/pp1rp3/2p1q3/2B1Pp1p/P1Pp1Pp1/3P4/1RP1Q1PP/1R4K1 b - - 2 25",
+    "r1r3k1/bp1n1p1p/p1n1b1pP/4p3/QP1qP3/2NP1P2/PR1B2P1/4KBNR w K - 9 18",
+    "5r1k/Rp3q1p/3p1prQ/8/4pP2/1P2R3/1B4P1/6K1 w - - 1 35",
+    "1rb1kbnr/pppp1p2/6np/3P2p1/3P4/8/PPPBNPPP/R3KB1R b KQk - 2 10",
+    "8/1p3k2/p4npp/B3Rb2/8/1P1r4/PK4BP/8 b - - 1 50",
+    "6k1/5pp1/5b1p/4p3/2NnP1BP/6P1/r4PK1/1r6 w - - 2 51",
+    "r1bqkb2/1ppp1npr/2n3N1/pN2p2p/P3PB2/3Q3P/1PP2PP1/R3KB1R w KQq - 0 13",
+    "2r5/Qpk3p1/p1q4p/2Bb1R2/3Pp2P/2P1P3/P5PK/8 b - - 9 44",
+    "r4bk1/3p1p2/2bnp1p1/2p4p/p7/P3PN1P/1qB2PP1/R2Q1RK1 b - - 5 36",
+    "2rk1b1r/ppp1pp2/3q1n2/3p1b1p/1n1P4/PBN1PpP1/1PP1QN1P/R1B1K1R1 w Q - 0 14",
+    "r1b1kbr1/1p1pnp1p/pqn2B2/2p1P3/7P/2N5/PPPQPPP1/R3KBNR w KQq - 7 9",
+    "1nbqkb1r/1p1pppp1/r7/p1p4p/2P1P1n1/2N2N2/PP1PB1PP/R1BQK2R w KQk - 0 9",
+    "8/3k4/6pp/4R3/5K2/6P1/1P4b1/8 w - - 0 55",
+    "r7/ppp2ppp/3k3r/4p3/2R1P3/P2P4/1P2KPPP/5R2 w - - 2 27",
+    "6k1/6pp/3K1p2/8/5P2/4r3/2R5/8 b - - 0 47",
+    "4k3/3n1p2/1n2p3/3p4/p2P2r1/P4N2/3N1P2/R4K2 b - - 0 38",
+    "r2q1rk1/p4n1p/1ppbbpp1/n2pp3/8/2NPPNP1/PPPB1PBP/R3QRK1 w - - 0 14",
+    "r1bqkbnr/1p2pppp/p1n5/2pp4/4PP2/3P3N/PPP3PP/RNBQKB1R w KQkq - 0 5",
+    "r2qk2r/pp3p1p/2p3n1/1Nbpp1P1/5p2/5B2/PPP1P2P/R1BQ1R1K b kq - 0 14",
+    "r1b1kb1r/2p3pp/P4p1n/1pn1p3/3q2P1/4P2P/PN1P1P1R/R1BQKBN1 b Qkq - 0 13",
+    "8/4R3/3r1pk1/ppr3p1/2n5/6P1/P3PPK1/2B4R w - - 2 51",
+    "2r5/7p/5ppk/pp6/3nR3/3P2P1/PP3P1P/R5K1 b - - 1 35",
+    "5r2/1pp4k/p3P2p/6pQ/8/P1P2RK1/1P6/3q4 w - - 0 58",
+    "r1b3rk/pppqbp2/1n2p2p/1P1pPn1P/3P1PQ1/2NB2N1/P1P2BP1/KR5R w - - 1 24",
+    "4r3/pp1N3p/2r2pk1/3Rp3/6P1/P3N1K1/1PP3P1/8 b - - 2 32",
+    "r1b1k2r/p1np3p/2pbpp2/q4p2/1p1P4/1Q1BPP1N/PPP3PP/R2N1R1K b kq - 5 13",
+    "2k3rr/2p2p2/2ppp3/8/4P2p/3PKN2/PP3N2/R7 b - - 0 25",
+};
+
+void runBench(int depth) {
+    if (depth <= 0) depth = 10;
+    if (!nnueLoaded()) nnueLoad("nn.bin");
+    setSearchSilent(true);
+    uint64_t total = 0;
+    auto t0 = std::chrono::steady_clock::now();
+    for (const char* fen : BENCH_FENS) {
+        Board board;
+        board.loadFEN(fen);
+        clearSearchState();
+        setGameMoves({});
+        iterativeDeepening(board, depth, -1);
+        total += lastSearchNodes();
+    }
+    auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
+        std::chrono::steady_clock::now() - t0).count();
+    setSearchSilent(false);
+    std::cout << "bench depth " << depth << " (" << (nnueLoaded() ? "nnue" : "handcrafted") << ")\n"
+              << total << " nodes " << (ms > 0 ? total * 1000 / ms : total) << " nps "
+              << ms << " ms\n";
 }
 
 // ── Main UCI loop ─────────────────────────────────────────────────────────────
@@ -227,6 +302,10 @@ void uciLoop() {
                       << (nnueLoaded() ? " (nnue)" : " (handcrafted)") << "\n";
         } else if (cmd == "display" || cmd == "d") {
             board.display();
+        } else if (cmd == "bench") {
+            int d = 0;
+            ss >> d;
+            runBench(d);
         } else if (cmd == "perft") {
             int d = 5;
             ss >> d;

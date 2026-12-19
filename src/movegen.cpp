@@ -192,8 +192,51 @@ bool isInCheck(Board& board, Color color) {
     return k >= 0 && isSquareAttacked(board, k, opponent(color));
 }
 
+// ── Static exchange evaluation ───────────────────────────────────────────────
+// Swap algorithm: both sides keep recapturing on the target square with
+// their least valuable attacker; sliders behind a capturing piece join in.
+bool seeGE(const Board& b, const Move& m, int threshold) {
+    static constexpr int V[6] = {100, 320, 330, 500, 900, 20000};
+    if (m.isCastling || m.isEnPassant || m.promotion != EMPTY) return threshold <= 0;
+    const int from = m.from, to = m.to;
+    const Piece attacker = b.squares[from], victim = b.squares[to];
+    auto typeOf = [](Piece p) { return (p >= BP) ? p - BP : p - WP; };
+
+    int swap = (victim == EMPTY ? 0 : V[typeOf(victim)]) - threshold;
+    if (swap < 0) return false;
+    swap = V[typeOf(attacker)] - swap;
+    if (swap <= 0) return true;
+
+    uint64_t occ = b.occ[2] ^ bit(from) ^ bit(to);
+    uint64_t attackers = (attackersBy(b, to, WHITE, occ, ~0ULL) |
+                          attackersBy(b, to, BLACK, occ, ~0ULL)) & occ;
+    const uint64_t diag = b.bb[WB] | b.bb[BB] | b.bb[WQ] | b.bb[BQ];
+    const uint64_t orth = b.bb[WR] | b.bb[BR] | b.bb[WQ] | b.bb[BQ];
+    int stm = (attacker >= BP) ? BLACK : WHITE;
+    int res = 1;
+    for (;;) {
+        stm ^= 1;
+        attackers &= occ;
+        uint64_t mine = attackers & b.occ[stm];
+        if (!mine) break;
+        res ^= 1;
+        const int base = (stm == WHITE) ? WP : BP;
+        int pt = 0;
+        uint64_t pcs = 0;
+        for (; pt < 6; ++pt)
+            if ((pcs = mine & b.bb[base + pt])) break;
+        if (pt == 5)  // king: only if the other side has nothing left
+            return (attackers & ~b.occ[stm]) ? res ^ 1 : res;
+        if ((swap = V[pt] - swap) < res) break;
+        occ ^= pcs & (0 - pcs);  // remove the least valuable attacker
+        if (pt == 0 || pt == 2 || pt == 4) attackers |= bishopAtt(to, occ) & diag;
+        if (pt == 3 || pt == 4)            attackers |= rookAtt(to, occ) & orth;
+    }
+    return res;
+}
+
 // ── generateMoves (legal) ─────────────────────────────────────────────────────
-std::vector<Move> generateMoves(Board& board) {
+std::vector<Move> generateMoves(Board& board, bool capturesOnly) {
     std::vector<Move> moves;
     moves.reserve(64);
 
@@ -202,6 +245,8 @@ std::vector<Move> generateMoves(Board& board) {
     const uint64_t own = board.occ[us], enemy = board.occ[them], all = board.occ[2];
     const int ksq = kingSquare(board, us);
     if (ksq < 0) return moves;
+    // Squares non-pawn moves may go to
+    const uint64_t targets = capturesOnly ? enemy : ~own;
 
     const uint64_t checkers = attackersBy(board, ksq, them, all, ~0ULL);
     const int nCheckers = __builtin_popcountll(checkers);
@@ -245,7 +290,7 @@ std::vector<Move> generateMoves(Board& board) {
     };
 
     auto kingMoves = [&]() {
-        uint64_t t = KING_ATT[ksq] & ~own;
+        uint64_t t = KING_ATT[ksq] & targets;
         while (t) {
             int to = popLsb(t);
             if (leavesKingSafe(ksq, to, (enemy & bit(to)) ? to : -1, to))
@@ -262,9 +307,10 @@ std::vector<Move> generateMoves(Board& board) {
         while (pawns) {
             int from = popLsb(pawns);
             int one = from + fwd;
-            if (!(all & bit(one))) {
+            bool promoRank = (one >> 3) == 7 || (one >> 3) == 0;
+            if (!(all & bit(one)) && (!capturesOnly || promoRank)) {
                 pushPromoOrNormal(from, one);
-                if ((from >> 3) == startRank && !(all & bit(one + fwd)))
+                if (!capturesOnly && (from >> 3) == startRank && !(all & bit(one + fwd)))
                     push(from, one + fwd, EMPTY, false);
             }
             uint64_t caps = PAWN_ATT[us][from] & enemy;
@@ -286,7 +332,7 @@ std::vector<Move> generateMoves(Board& board) {
                 case 3:  t = rookAtt(from, all); break;
                 default: t = bishopAtt(from, all) | rookAtt(from, all); break;
             }
-            t &= ~own;
+            t &= targets;
             while (t) push(from, popLsb(t), EMPTY, false);
         }
     }
@@ -295,7 +341,7 @@ std::vector<Move> generateMoves(Board& board) {
     kingMoves();
 
     // ── Castling ──────────────────────────────────────────────────────────────
-    if (nCheckers == 0) {
+    if (nCheckers == 0 && !capturesOnly) {
         auto safe = [&](int sq) { return attackersBy(board, sq, them, all, ~0ULL) == 0; };
         if (us == WHITE && ksq == E1) {
             if (board.castlingRights[CR_WK] && board.squares[H1] == WR &&

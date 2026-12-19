@@ -11,6 +11,10 @@ int main(int argc, char* argv[]) {
         runPerftSuite();
         return 0;
     }
+    if (argc >= 2 && std::string(argv[1]) == "bench") {
+        runBench(argc >= 3 ? std::stoi(argv[2]) : 0);
+        return 0;
+    }
 
     uciLoop();
     return 0;
