@@ -252,6 +252,35 @@ void runBench(int depth) {
               << ms << " ms\n";
 }
 
+void runEvalCheck(int games) {
+    if (!nnueLoaded()) { std::cout << "evalcheck: no network loaded\n"; return; }
+    uint64_t rng = 0x9E3779B97F4A7C15ULL;
+    auto next = [&]() { rng ^= rng << 13; rng ^= rng >> 7; rng ^= rng << 17; return rng; };
+    long n = 0, big = 0;
+    double sumDiff = 0;
+    int maxDiff = 0;
+    for (int g = 0; g < games; ++g) {
+        Board board;
+        board.reset();
+        for (int ply = 0; ply < 120; ++ply) {
+            auto moves = generateMoves(board);
+            if (moves.empty()) break;
+            board.makeMove(moves[next() % moves.size()]);
+            int a = nnueEvaluate(board), b = nnueEvaluateFloat(board);
+            if (std::abs(b) >= 20000) continue;
+            int d = std::abs(a - b);
+            sumDiff += d; ++n;
+            maxDiff = std::max(maxDiff, d);
+            if (d > 20) ++big;
+            // Sometimes take moves back, so stale stack entries get reused
+            if (ply > 4 && next() % 4 == 0) { board.undoMove(); board.undoMove(); ply -= 2; }
+        }
+    }
+    std::cout << "evalcheck " << n << " positions  mean diff "
+              << (n ? sumDiff / n : 0) << " cp  max diff " << maxDiff
+              << " cp  over 20cp: " << big << "\n";
+}
+
 // ── Main UCI loop ─────────────────────────────────────────────────────────────
 void uciLoop() {
     Board board;
@@ -281,6 +310,7 @@ void uciLoop() {
             std::cout << "id name MyEngine\n";
             std::cout << "id author Me\n";
             std::cout << "option name UseNNUE type check default true\n";
+            std::cout << "option name EvalFile type string default nn.bin\n";
             std::cout << "uciok\n";
         } else if (cmd == "isready") {
             std::cout << "readyok\n";
@@ -296,10 +326,22 @@ void uciLoop() {
             std::string tok, name, value;
             ss >> tok >> name >> tok >> value;
             if (name == "UseNNUE") nnueSetEnabled(value == "true");
+            else if (name == "EvalFile") {
+                if (nnueLoad(value))
+                    std::cout << "info string NNUE loaded: " << value << "\n";
+                else
+                    std::cout << "info string could not load " << value << "\n";
+            }
         } else if (cmd == "eval") {
             // Static evaluation of the current position (side to move's view)
             std::cout << "eval " << evaluate(board)
                       << (nnueLoaded() ? " (nnue)" : " (handcrafted)") << "\n";
+        } else if (cmd == "evalcheck") {
+            // Random games: compare the incremental int16 eval with a float
+            // evaluation from scratch after every move.
+            int games = 200;
+            ss >> games;
+            runEvalCheck(games);
         } else if (cmd == "display" || cmd == "d") {
             board.display();
         } else if (cmd == "bench") {

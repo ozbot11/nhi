@@ -21,3 +21,7 @@ void nnueOnMakeMove(size_t newIndex);
 // Evaluate the position. Returns centipawns relative to the side to move
 // (positive = good for the side to move), matching the HCE sign convention.
 int nnueEvaluate(const Board& board);
+
+// Same evaluation recomputed from scratch with the float weights (slow; for
+// checking the incremental int16 path).
+int nnueEvaluateFloat(const Board& board);
