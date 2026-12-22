@@ -2,10 +2,8 @@
 #include "board.h"
 #include <string>
 
-// Load a Polyglot binary opening book from disk.
-// Returns true on success. Engine plays without book on false.
+// Load a Polyglot opening book. Returns false if it is missing or invalid.
 bool bookLoad(const std::string& path);
 
-// Probe the book for the current board position.
-// Returns a legal Move if found, or NULL_MOVE if no book hit.
+// A legal book move picked at random by weight, or NULL_MOVE.
 Move bookProbe(const Board& board);

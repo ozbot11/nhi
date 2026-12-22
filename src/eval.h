@@ -1,6 +1,6 @@
 #pragma once
 #include "board.h"
 
-// Returns score in centipawns relative to the side to move.
-// Positive = good for side to move.
+// Centipawns from the side to move's view. Uses the NNUE if one is loaded and
+// enabled, else the handcrafted evaluation.
 int evaluate(const Board& board);

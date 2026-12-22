@@ -16,7 +16,6 @@
 
 static std::vector<std::pair<int,int>> g_gameMoves;
 
-// ── Move format ───────────────────────────────────────────────────────────────
 std::string moveToString(const Move& m) {
     char buf[6] = {};
     buf[0] = 'a' + fileOf(m.from);
@@ -59,7 +58,6 @@ Move stringToMove(Board& board, const std::string& s) {
         }
     }
 
-    // Find the matching legal move
     std::vector<Move> moves = generateMoves(board);
     for (const Move& m : moves) {
         if (m.from == from && m.to == to && m.promotion == promo)
@@ -68,7 +66,6 @@ Move stringToMove(Board& board, const std::string& s) {
     return NULL_MOVE;
 }
 
-// ── Position parsing ──────────────────────────────────────────────────────────
 static void handlePosition(Board& board, const std::string& line) {
     g_gameMoves.clear();
 
@@ -87,10 +84,8 @@ static void handlePosition(Board& board, const std::string& line) {
             fen += token;
         }
         board.loadFEN(fen);
-        // token might now be "moves"
     }
 
-    // token should be "moves" at this point (if present)
     if (token == "moves") {
         while (ss >> token) {
             Move m = stringToMove(board, token);
@@ -102,7 +97,6 @@ static void handlePosition(Board& board, const std::string& line) {
     }
 }
 
-// ── Go command ────────────────────────────────────────────────────────────────
 static void handleGo(Board& board, const std::string& line) {
     std::istringstream ss(line);
     std::string token;
@@ -152,7 +146,8 @@ static void handleGo(Board& board, const std::string& line) {
     // time allows; with neither, fall back to a fixed depth of 6.
     if (depth <= 0) depth = (timeLimit >= 0) ? 64 : 6;
 
-    // Try book first, but skip if it would repeat or reverse a recent move
+    // Book move, unless it would repeat a position or replay or reverse one of
+    // the last six game moves
     Move best = bookProbe(board);
     if (!best.isNull()) {
         board.makeMove(best);
@@ -164,7 +159,6 @@ static void handleGo(Board& board, const std::string& line) {
             if (u.zobristHash == newHash) { wouldRepeat = true; break; }
         }
 
-        // Also skip if book move reverses or replays a recent game move
         if (!wouldRepeat) {
             int sz = (int)g_gameMoves.size();
             for (int back = 1; back <= 6 && back <= sz; ++back) {
@@ -186,7 +180,6 @@ static void handleGo(Board& board, const std::string& line) {
     std::cout << "bestmove " << moveToString(best) << "\n";
 }
 
-// ── Bench ─────────────────────────────────────────────────────────────────────
 static const char* BENCH_FENS[] = {
     "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
     "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
@@ -281,18 +274,16 @@ void runEvalCheck(int games) {
               << " cp  over 20cp: " << big << "\n";
 }
 
-// ── Main UCI loop ─────────────────────────────────────────────────────────────
 void uciLoop() {
     Board board;
     board.reset();
 
-    // Load opening book (look next to the executable)
+    // Both files are looked up in the working directory
     if (bookLoad("book.bin"))
         std::cerr << "info string Book loaded: book.bin\n";
     else
         std::cerr << "info string No book found, playing without book\n";
 
-    // Load NNUE network (look next to the executable); HCE is the fallback
     if (nnueLoad("nn.bin"))
         std::cerr << "info string NNUE loaded: nn.bin\n";
     else
@@ -322,7 +313,7 @@ void uciLoop() {
         } else if (cmd == "go") {
             handleGo(board, line);
         } else if (cmd == "setoption") {
-            // setoption name UseNNUE value true|false
+            // "setoption name X value Y"; neither may contain spaces
             std::string tok, name, value;
             ss >> tok >> name >> tok >> value;
             if (name == "UseNNUE") nnueSetEnabled(value == "true");
@@ -333,12 +324,10 @@ void uciLoop() {
                     std::cout << "info string could not load " << value << "\n";
             }
         } else if (cmd == "eval") {
-            // Static evaluation of the current position (side to move's view)
             std::cout << "eval " << evaluate(board)
                       << (nnueLoaded() ? " (nnue)" : " (handcrafted)") << "\n";
         } else if (cmd == "evalcheck") {
-            // Random games: compare the incremental int16 eval with a float
-            // evaluation from scratch after every move.
+            // Random games: incremental int16 eval against nnueEvaluateFloat
             int games = 200;
             ss >> games;
             runEvalCheck(games);

@@ -5,12 +5,10 @@
 #include <sstream>
 #include <cassert>
 
-// ── reset ─────────────────────────────────────────────────────────────────────
 void Board::reset() {
     loadFEN("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
 }
 
-// ── FEN helpers ───────────────────────────────────────────────────────────────
 static Piece charToPiece(char c) {
     switch (c) {
         case 'P': return WP; case 'N': return WN; case 'B': return WB;
@@ -26,7 +24,6 @@ static char pieceToChar(Piece p) {
     return tbl[p];
 }
 
-// ── computeHash ───────────────────────────────────────────────────────────────
 uint64_t Board::computeHash() const {
     uint64_t h = 0;
     for (int sq = 0; sq < 64; ++sq)
@@ -42,7 +39,6 @@ uint64_t Board::computeHash() const {
     return h;
 }
 
-// ── loadFEN ───────────────────────────────────────────────────────────────────
 void Board::loadFEN(const std::string& fen) {
     for (auto& p : squares) p = EMPTY;
     for (auto& c : castlingRights) c = false;
@@ -96,7 +92,6 @@ void Board::rebuildBitboards() {
     }
 }
 
-// ── toFEN ─────────────────────────────────────────────────────────────────────
 std::string Board::toFEN() const {
     std::string result;
     for (int rank = 7; rank >= 0; --rank) {
@@ -131,7 +126,6 @@ std::string Board::toFEN() const {
     return result;
 }
 
-// ── display ───────────────────────────────────────────────────────────────────
 void Board::display() const {
     std::cout << "\n  +---+---+---+---+---+---+---+---+\n";
     for (int rank = 7; rank >= 0; --rank) {
@@ -145,9 +139,7 @@ void Board::display() const {
     std::cout << "FEN: " << toFEN() << "\n\n";
 }
 
-// ── makeMove ──────────────────────────────────────────────────────────────────
 void Board::makeMove(const Move& m) {
-    // ── Save undo record ─────────────────────────────────────────────────────
     UndoInfo ui;
     ui.move            = m;
     ui.captured        = squares[m.to];
@@ -161,16 +153,15 @@ void Board::makeMove(const Move& m) {
     auto nnAdd = [&](Piece p, int sq) { ui.nnAddPiece[ui.nnAdded]   = p; ui.nnAddSq[ui.nnAdded++]   = (uint8_t)sq; };
     nnRem(moving, m.from);
 
-    // ── Hash: XOR out old EP and old castling rights ──────────────────────────
+    // Hash out the old en passant file and castling rights; the new ones are
+    // hashed in below.
     if (enPassantSquare >= 0)
         zobristHash ^= Zobrist::epKeys[fileOf(enPassantSquare)];
     for (int i = 0; i < 4; ++i)
         if (castlingRights[i]) zobristHash ^= Zobrist::castleKeys[i];
 
-    // ── Hash: remove moving piece from source ─────────────────────────────────
     zobristHash ^= Zobrist::pieceKeys[moving][m.from];
 
-    // ── En passant capture ────────────────────────────────────────────────────
     if (m.isEnPassant) {
         int capSq       = enPassantSquare + (whiteToMove ? -8 : 8);
         ui.captured     = squares[capSq];
@@ -178,16 +169,13 @@ void Board::makeMove(const Move& m) {
         zobristHash    ^= Zobrist::pieceKeys[squares[capSq]][capSq];
         setSq(capSq, EMPTY);
     } else if (ui.captured != EMPTY) {
-        // Hash: remove captured piece from destination
         nnRem(ui.captured, m.to);
         zobristHash ^= Zobrist::pieceKeys[ui.captured][m.to];
     }
 
-    // ── Move the piece ────────────────────────────────────────────────────────
     setSq(m.to, moving);
     setSq(m.from, EMPTY);
 
-    // ── Promotion ─────────────────────────────────────────────────────────────
     if (m.promotion != EMPTY) {
         setSq(m.to, m.promotion);
         zobristHash    ^= Zobrist::pieceKeys[m.promotion][m.to];
@@ -197,7 +185,7 @@ void Board::makeMove(const Move& m) {
         nnAdd(moving, m.to);
     }
 
-    // ── Castling: move the rook ───────────────────────────────────────────────
+    // Castling: move the rook
     if (m.isCastling) {
         if (m.to == G1) {
             setSq(F1, WR); setSq(H1, EMPTY);
@@ -218,7 +206,7 @@ void Board::makeMove(const Move& m) {
         }
     }
 
-    // ── Update en passant square ──────────────────────────────────────────────
+    // Set after every double push, whether or not a capture is possible
     enPassantSquare = -1;
     if (moving == WP || moving == BP) {
         int diff = m.to - m.from;
@@ -228,7 +216,7 @@ void Board::makeMove(const Move& m) {
     if (enPassantSquare >= 0)
         zobristHash ^= Zobrist::epKeys[fileOf(enPassantSquare)];
 
-    // ── Update castling rights ────────────────────────────────────────────────
+    // A move from or to a king or rook home square loses the matching rights
     auto revoke = [&](int sq) {
         if (sq == E1) { castlingRights[CR_WK] = false; castlingRights[CR_WQ] = false; }
         if (sq == E8) { castlingRights[CR_BK] = false; castlingRights[CR_BQ] = false; }
@@ -242,7 +230,6 @@ void Board::makeMove(const Move& m) {
     for (int i = 0; i < 4; ++i)
         if (castlingRights[i]) zobristHash ^= Zobrist::castleKeys[i];
 
-    // ── Half-move clock ───────────────────────────────────────────────────────
     if (moving == WP || moving == BP || ui.captured != EMPTY)
         halfMoveClock = 0;
     else
@@ -250,7 +237,6 @@ void Board::makeMove(const Move& m) {
 
     if (!whiteToMove) ++fullMoveNumber;
 
-    // ── Flip side ─────────────────────────────────────────────────────────────
     zobristHash ^= Zobrist::sideKey;
     whiteToMove  = !whiteToMove;
 
@@ -258,7 +244,6 @@ void Board::makeMove(const Move& m) {
     nnueOnMakeMove(history.size());
 }
 
-// ── undoMove ──────────────────────────────────────────────────────────────────
 void Board::undoMove() {
     assert(!history.empty());
     UndoInfo ui = history.back();
@@ -267,7 +252,6 @@ void Board::undoMove() {
     const Move& m = ui.move;
     whiteToMove = !whiteToMove;
 
-    // Restore hash and board flags from saved state
     zobristHash     = ui.zobristHash;
     for (int i = 0; i < 4; ++i) castlingRights[i] = ui.castlingRights[i];
     enPassantSquare = ui.enPassantSquare;

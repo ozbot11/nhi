@@ -11,7 +11,6 @@
 #include <immintrin.h>
 #endif
 
-// ── Network ───────────────────────────────────────────────────────────────────
 // Perspective network:
 //   features: per perspective, 768 = piece type × own/their × square, with the
 //             board flipped vertically for Black's perspective.
@@ -63,7 +62,6 @@ static std::vector<int16_t> q_W2t;    // [32][2H] transposed: one row per L2 uni
 static bool g_loaded  = false;
 static bool g_enabled = true;
 
-// ── Feature index ─────────────────────────────────────────────────────────────
 // For perspective c with own king on kingSq:
 //   orient(s) = s (White) or s^56 (Black);  if mirroring and the oriented king
 //   is on files e-h, also s ^= 7.
@@ -93,13 +91,12 @@ static inline int kingSquare(const Board& b, int c) {
     return k ? __builtin_ctzll(k) : 0;
 }
 
-// ── Accumulator stack ─────────────────────────────────────────────────────────
-// Entry i holds the accumulator for the position after i moves of the board's
-// history (board.history.size() == i). Entries are filled lazily when that
-// position is evaluated, and invalidated whenever a new move is made at i.
-// The two perspectives are tracked separately, since a king move refreshes
-// only its own side. Values are stored contiguously, H int16 per perspective
-// (no padding to the largest width), to keep the working set small.
+// Accumulator stack. Entry i holds the accumulator for the position after i
+// moves of the board's history (board.history.size() == i). Entries are filled
+// lazily when that position is evaluated, and invalidated whenever a new move is
+// made at i. The two perspectives are tracked separately, since a king move
+// refreshes only its own side. Values are stored contiguously, H int16 per
+// perspective (no padding to the largest width), to keep the working set small.
 struct AccMeta {
     PerspKey key[2];
     bool ok[2] = { false, false };
@@ -227,7 +224,6 @@ static void updatePerspective(const Board& board, int c) {
         applyDeltaT<HT>(k - 1, k, board.history[k - 1], c);
 }
 
-// ── Quantization ──────────────────────────────────────────────────────────────
 static inline int16_t q16(float x) {
     float r = std::nearbyint(x);
     return (int16_t)std::max(-32767.0f, std::min(32767.0f, r));
@@ -274,8 +270,7 @@ static bool quantize() {
     return true;
 }
 
-// ── File loading ──────────────────────────────────────────────────────────────
-// Layout (little-endian):
+// File layout (little-endian):
 //   "NNUE", u32 version, u32 H
 //   version 3 only: u32 NB, u32 mirror, i32 bucketMap[64]
 //   f32 W1[NB*768][H], B1[H], W2[2H][32], B2[32], W3[32], B3
@@ -339,7 +334,6 @@ bool nnueLoad(const std::string& path) {
 bool nnueLoaded() { return g_loaded && g_enabled; }
 void nnueSetEnabled(bool on) { g_enabled = on; }
 
-// ── Forward pass ──────────────────────────────────────────────────────────────
 // L2 is most of the evaluation cost: 32 dot products of 2H int16 values. For
 // wide networks, with AVX2/AVX-512 they are done 4 rows at a time with
 // multiply-add instructions (vpmaddwd), sharing each input load. H is a
@@ -461,9 +455,7 @@ int nnueEvaluate(const Board& board) {
     }
 }
 
-// ── Float reference (for testing) ─────────────────────────────────────────────
-// Evaluates the position from scratch with the float weights. Used by the
-// UCI `evalcheck` command to compare against the incremental int16 path.
+// Reference for the UCI `evalcheck` command: float weights, no accumulator.
 int nnueEvaluateFloat(const Board& board) {
     const int H = g_H;
     std::vector<float> acc[2];

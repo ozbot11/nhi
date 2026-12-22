@@ -1,7 +1,7 @@
 #pragma once
 #include "board.h"
 
-// Starts the UCI protocol loop (reads from stdin).
+// Reads UCI commands from stdin until quit or end of input.
 void uciLoop();
 
 // Search a fixed set of positions to a fixed depth and print the total node
@@ -9,6 +9,6 @@ void uciLoop();
 // only when search behaviour changes.
 void runBench(int depth);
 
-// Move format helpers
+// UCI long algebraic notation. stringToMove returns NULL_MOVE if s is not legal.
 std::string moveToString(const Move& m);
 Move stringToMove(Board& board, const std::string& s);

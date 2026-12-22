@@ -1,10 +1,8 @@
 // Bitboard move generation.
 //
-// Every piece type has a 64-bit mask per square of the squares it attacks.
-// Knights, kings and pawns use plain lookup tables. Bishops, rooks and queens
-// use "magic bitboards": the blockers on a piece's rays are multiplied by a
-// magic number, and the top bits of the product index a table holding the
-// attack set for exactly that blocker pattern.
+// Knight, king and pawn attacks are lookup tables. Slider attacks use magic
+// bitboards: the blockers on a piece's rays times a magic number give, in the
+// top bits, an index into a table of attack sets.
 //
 // Legality is checked without making the move: a move is legal unless, with
 // the piece moved, an enemy piece attacks our king.
@@ -182,7 +180,6 @@ inline void addPromos(std::vector<Move>& mv, int from, int to, Color us) {
 
 } // namespace
 
-// ── Public attack queries ─────────────────────────────────────────────────────
 bool isSquareAttacked(const Board& board, int square, Color byColor) {
     return attackersBy(board, square, byColor, board.occ[2], ~0ULL) != 0;
 }
@@ -192,7 +189,6 @@ bool isInCheck(Board& board, Color color) {
     return k >= 0 && isSquareAttacked(board, k, opponent(color));
 }
 
-// ── Static exchange evaluation ───────────────────────────────────────────────
 // Swap algorithm: both sides keep recapturing on the target square with
 // their least valuable attacker; sliders behind a capturing piece join in.
 bool seeGE(const Board& b, const Move& m, int threshold) {
@@ -235,7 +231,6 @@ bool seeGE(const Board& b, const Move& m, int threshold) {
     return res;
 }
 
-// ── generateMoves (legal) ─────────────────────────────────────────────────────
 std::vector<Move> generateMoves(Board& board, bool capturesOnly) {
     std::vector<Move> moves;
     moves.reserve(64);
@@ -299,7 +294,7 @@ std::vector<Move> generateMoves(Board& board, bool capturesOnly) {
     };
     if (nCheckers > 1) { kingMoves(); return moves; }  // double check: only the king can move
 
-    // ── Pawns ─────────────────────────────────────────────────────────────────
+    // Pawns
     {
         uint64_t pawns = board.bb[base];
         const int fwd = (us == WHITE) ? 8 : -8;
@@ -320,7 +315,7 @@ std::vector<Move> generateMoves(Board& board, bool capturesOnly) {
         }
     }
 
-    // ── Knights, bishops, rooks, queens ───────────────────────────────────────
+    // Knights, bishops, rooks, queens
     for (int pt = 1; pt <= 4; ++pt) {
         uint64_t pcs = board.bb[base + pt];
         while (pcs) {
@@ -337,10 +332,11 @@ std::vector<Move> generateMoves(Board& board, bool capturesOnly) {
         }
     }
 
-    // ── King (last, matching the old generator's move order) ──────────────────
+    // King moves come after the other pieces: move order breaks ties between
+    // equal ordering scores, so changing it changes bench node counts.
     kingMoves();
 
-    // ── Castling ──────────────────────────────────────────────────────────────
+    // Castling
     if (nCheckers == 0 && !capturesOnly) {
         auto safe = [&](int sq) { return attackersBy(board, sq, them, all, ~0ULL) == 0; };
         if (us == WHITE && ksq == E1) {

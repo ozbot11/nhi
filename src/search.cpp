@@ -13,8 +13,8 @@
 
 static constexpr int MAX_PLY = 64;
 
-// ── Feature switches ──────────────────────────────────────────────────────────
-// Each can be turned off at compile time (-DUSE_X=0) so SPRT can measure it alone.
+// Feature switches. Each can be turned off at compile time (-DUSE_X=0) so SPRT
+// can measure it alone.
 #ifndef USE_TT_KEEP_MOVE
 #define USE_TT_KEEP_MOVE 1     // a fail-low keeps the TT move found earlier
 #endif
@@ -28,12 +28,12 @@ static constexpr int MAX_PLY = 64;
 #define USE_SINGULAR 1         // singular extensions + multi-cut
 #endif
 
-// ── Killer moves ──────────────────────────────────────────────────────────────
+// Two killer moves per ply
 static Move g_killers[MAX_PLY][2];
 
-// ── History heuristic ─────────────────────────────────────────────────────────
-// Quiet move scores by [piece][to], kept in (-HISTORY_MAX, HISTORY_MAX) by a
-// "gravity" update: big values move less, so old information fades.
+// History heuristic: quiet move scores by [piece][to], kept in
+// (-HISTORY_MAX, HISTORY_MAX) by a "gravity" update: big values move less, so
+// old information fades.
 static constexpr int HISTORY_MAX = 16384;
 static int g_history[13][64];
 
@@ -41,10 +41,9 @@ static void updateHistory(int& h, int bonus) {
     h += bonus - h * std::abs(bonus) / HISTORY_MAX;
 }
 
-// ── Continuation history ──────────────────────────────────────────────────────
-// Quiet move scores by [earlier piece][earlier to][piece][to]: how well a move
-// works as a follow-up to the move one ply ago (the opponent's) and two plies
-// ago (our own). Both use the same table.
+// Continuation history: quiet move scores by [earlier piece][earlier to]
+// [piece][to], i.e. how well a move follows up the move one ply ago (the
+// opponent's) or two plies ago (our own). Both use the same table.
 using ContHist = int16_t[13][64];
 static ContHist g_contHist[13][64];
 
@@ -67,14 +66,13 @@ static void updateContHist(ContHist* c, int piece, int to, int bonus) {
     (*c)[piece][to] = (int16_t)h;
 }
 
-// ── Singular extension state ──────────────────────────────────────────────────
 static Move g_excluded[MAX_PLY + 1];  // move left out of the search at this ply
 static int  g_rootDepth = 0;
 
-// ── Countermove heuristic: the quiet move that refuted [piece][to] last time ─
+// Countermove heuristic: the quiet move that refuted [piece][to] last time
 static Move g_counter[13][64];
 
-// ── Late move reduction table: reduction by depth and move number ────────────
+// Late move reductions by [depth][move number]
 static int g_lmr[64][64];
 static struct LmrInit {
     LmrInit() {
@@ -84,9 +82,8 @@ static struct LmrInit {
     }
 } g_lmrInit;
 
-// ── Game + search path hashes for repetition detection ────────────────────────
-// g_gameHashes: all positions from the game before the search started
-// g_searchStack: positions along the current search path (indexed by ply)
+// Repetition detection: g_gameHashes holds the game up to and including the
+// root, g_searchStack the current search path, indexed by ply.
 static std::vector<uint64_t> g_gameHashes;
 static uint64_t g_searchStack[MAX_PLY * 2];
 
@@ -94,14 +91,14 @@ static uint64_t g_searchStack[MAX_PLY * 2];
 // to tell whether the side to move is doing better than two plies ago.
 static int g_evalStack[MAX_PLY + 1];
 
-// ── Recent game moves for shuffle/reversal detection ──────────────────────────
+// Set by setGameMoves but not read by the search
 static std::vector<std::pair<int,int>> g_gameMoveHistory;
 
 void setGameMoves(const std::vector<std::pair<int,int>>& moves) {
     g_gameMoveHistory = moves;
 }
 
-// ── Time management ────────────────────────────────────────────────────────────
+// Time management
 using Clock = std::chrono::steady_clock;
 static Clock::time_point g_startTime;
 static int               g_timeLimitMs = -1;
@@ -114,14 +111,12 @@ static bool isTimesUp() {
     return elapsed >= g_timeLimitMs;
 }
 
-// ── Node counter (reported in UCI info) ──────────────────────────────────────
 static uint64_t g_nodes = 0;
 static bool     g_silent = false;
 
 void setSearchSilent(bool silent) { g_silent = silent; }
 uint64_t lastSearchNodes() { return g_nodes; }
 
-// ── Mate score helpers ────────────────────────────────────────────────────────
 // Mate scores are stored as "mate in N plies from this node" in the TT, and as
 // "mate in N plies from the root" everywhere else, so they stay correct when a
 // position is reached at a different ply.
@@ -138,7 +133,7 @@ static int scoreFromTT(int s, int ply) {
     return s;
 }
 
-// ── Move ordering ─────────────────────────────────────────────────────────────
+// Capture ordering by [attacker type][victim type]
 static const int MVV_LVA[6][6] = {
     {15, 25, 35, 45, 55, 65},
     {14, 24, 34, 44, 54, 64},
@@ -215,11 +210,12 @@ static void orderMoves(std::vector<Move>& moves, const Board& board,
     for (size_t i = 0; i < moves.size(); ++i) pickNext(moves, scores, i);
 }
 
-// ── Quiescence search ─────────────────────────────────────────────────────────
+// Captures and promotions only. In check it still stands pat: searching all
+// evasions here tested at -9.5 Elo.
 static int quiescence(Board& board, int alpha, int beta, int ply) {
     ++g_nodes;
 
-    // TT cutoff from any earlier search of this position
+    // Any stored depth will do: it is at least as deep as this search
     if (TTEntry* tte = TT::probe(board.zobristHash)) {
         int s = scoreFromTT(tte->score, ply);
         if (tte->flag == TT_EXACT ||
@@ -233,14 +229,12 @@ static int quiescence(Board& board, int alpha, int beta, int ply) {
     if (standPat > alpha) alpha = standPat;
 
     std::vector<Move> moves = generateMoves(board, true);  // captures + promotions
-    // Search the most promising captures first (MVV-LVA); without this the
-    // quiescence tree explodes.
+    // Without MVV-LVA ordering the quiescence tree explodes
     std::vector<int> scores;
     scoreMoves(moves, scores, board, NULL_MOVE, -1);
     for (size_t i = 0; i < moves.size(); ++i) {
         pickNext(moves, scores, i);
         const Move m = moves[i];
-        // Skip captures that lose material
         if (m.promotion == EMPTY && !seeGE(board, m, 0)) continue;
 
         board.makeMove(m);
@@ -253,22 +247,21 @@ static int quiescence(Board& board, int alpha, int beta, int ply) {
     return alpha;
 }
 
-// ── Alpha-beta with TT, LMR, PVS, check extensions ───────────────────────────
-// extLeft: remaining extension budget for this branch (prevents cascade)
+// Principal variation search, fail-hard except where the TT or reverse futility
+// pruning returns a score directly. extLeft is unused: it was once a budget
+// for check extensions, and is only passed on to the recursive calls.
 static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
                            bool inNullMove, int ply, int extLeft) {
     ++g_nodes;
 
-    // Hard ply cap
     if (ply >= MAX_PLY) return quiescence(board, alpha, beta, ply);
 
-    // Check extension: always search one ply deeper when in check
-    // (extLeft is no longer used as a budget).
+    // Check extension: every node in check, without a budget. MAX_PLY above is
+    // what bounds the recursion.
     Color us = board.sideToMove();
     bool inCheck = isInCheck(board, us);
     if (inCheck) ++depth;
 
-    // Time check
     if (g_timeLimitMs >= 0 && (ply & 3) == 0 && isTimesUp()) {
         g_timesUp = true;
         return 0;
@@ -276,7 +269,6 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
 
     if (depth <= 0) return quiescence(board, alpha, beta, ply);
 
-    // Record current position in the search path for repetition detection
     g_searchStack[ply] = board.zobristHash;
 
     int origAlpha = alpha;
@@ -287,7 +279,6 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
     const Move excluded = g_excluded[ply];
     const bool singularSearch = !excluded.isNull();
 
-    // ── TT probe ──────────────────────────────────────────────────────────────
     Move ttMove = NULL_MOVE;
     int  ttDepth = -1, ttScore = 0;
     uint8_t ttFlag = TT_UPPERBOUND;
@@ -306,31 +297,29 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
         }
     }
 
-    // ── Internal iterative reduction ──────────────────────────────────────────
-    // No TT move to search first: this node is probably not important, and a
-    // shallower search fills the TT for next time.
+    // Internal iterative reduction. With no TT move, this node is probably not
+    // important, and a shallower search fills the TT for next time.
     if (depth >= 4 && ttMove.isNull() && !singularSearch) --depth;
 
-    // ── Static evaluation ─────────────────────────────────────────────────────
     const int staticEval = inCheck ? -INF_SCORE : evaluate(board);
     g_evalStack[ply] = staticEval;
     // "Improving": our static eval is better than at our previous move
     const bool improving = !inCheck && ply >= 2 && g_evalStack[ply - 2] != -INF_SCORE &&
                            staticEval > g_evalStack[ply - 2];
 
-    // ── Reverse futility pruning ──────────────────────────────────────────────
-    // Far enough above beta at low depth: assume the opponent can't catch up.
+    // Reverse futility pruning. Far enough above beta at low depth: assume the
+    // opponent can't catch up.
     if (!isPV && !inCheck && !singularSearch && depth <= 8 && std::abs(beta) < MATE_BOUND &&
         staticEval - 80 * (depth - improving) >= beta)
         return staticEval;
 
-    // ── Generate moves ────────────────────────────────────────────────────────
     std::vector<Move> moves = generateMoves(board);
     if (moves.empty()) {
         return inCheck ? -MATE_SCORE + ply : 0;  // prefer shorter mates
     }
 
-    // ── Null move pruning ─────────────────────────────────────────────────────
+    // Null move pruning, only with a piece left besides pawns and the king
+    // (zugzwang)
     if (!inNullMove && !singularSearch && !isPV && !inCheck && depth >= 3 && staticEval >= beta) {
         int b0 = (us == WHITE) ? WN : BN;   // knight, bishop, rook, queen follow
         bool hasNonPawn = (board.bb[b0] | board.bb[b0 + 1] |
@@ -359,8 +348,8 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
         }
     }
 
-    // ── Order moves ───────────────────────────────────────────────────────────
-    // Countermove for the opponent's last move (piece now standing on its 'to')
+    // Countermove for the last move played (the piece now standing on its 'to').
+    // Null moves are not in board.history, so after one it is our own last move.
     Move counterMove = NULL_MOVE;
     int prevPiece = EMPTY, prevTo = 0;
     if (!board.history.empty()) {
@@ -376,7 +365,6 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
     Piece quietPieces[64];
     int   nQuiets = 0;
 
-    // ── Search ────────────────────────────────────────────────────────────────
     Move bestMove = NULL_MOVE;
     int moveIdx = 0;
 
@@ -388,7 +376,7 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
                         && m.promotion == EMPTY);
         Piece movingPiece = board.squares[m.from];
 
-        // ── Quiet move pruning at shallow depth (non-PV, not in check) ─────────
+        // Quiet move pruning at shallow depth (non-PV, not in check)
         if (!isPV && !inCheck && isQuiet && moveIdx > 0 && alpha > -MATE_BOUND) {
             // Late move pruning: enough quiet moves tried already
             if (depth <= 6 && moveIdx >= (3 + depth * depth) / (2 - improving)) continue;
@@ -400,9 +388,8 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
             !seeGE(board, m, isQuiet ? -50 * depth : -100 * depth))
             continue;
 
-        // ── Singular extension ────────────────────────────────────────────────
-        // If every other move is clearly worse than the TT move (they all fail
-        // low against a bound a bit under its score), search the TT move deeper.
+        // Singular extension. If every other move fails low against a bound a
+        // bit under the TT score, search the TT move deeper.
         int extension = 0;
         if (USE_SINGULAR && !singularSearch && m == ttMove && depth >= 8 &&
             ttDepth >= depth - 3 && ttFlag != TT_UPPERBOUND &&
@@ -423,8 +410,8 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
         g_moveStack[ply] = {movingPiece, m.to};
         board.makeMove(m);
 
-        // ── Repetition detection: score as draw if position seen before ────────
-        // Count occurrences in game history and current search path
+        // A position already seen in the game or on the search path counts as a
+        // repetition, scored a little below a draw for the side repeating.
         int score;
         {
             uint64_t h = board.zobristHash;
@@ -434,7 +421,6 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
             if (reps >= 1) {
                 score = -10;
                 board.undoMove();
-                // Apply draw score to alpha-beta bounds
                 if (score >= beta) return beta;
                 if (score > alpha) { alpha = score; bestMove = m; }
                 ++moveIdx;
@@ -523,7 +509,6 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
     return alpha;
 }
 
-// ── Public helpers ────────────────────────────────────────────────────────────
 void clearSearchState() {
     TT::clear();
     for (int i = 0; i < MAX_PLY; ++i) {
@@ -538,12 +523,11 @@ void clearSearchState() {
     std::memset(g_contHist, 0, sizeof g_contHist);
 }
 
-// ── Root search ───────────────────────────────────────────────────────────────
 // Searches every root move inside (alpha, beta). Returns the best score
 // (fail-soft) and sets best to the best move if one beat alpha.
 static int searchRoot(Board& board, std::vector<Move>& moves, int depth,
                       int alpha, int beta, Move& best) {
-    constexpr int extBudget = 1;  // 1 check extension per branch
+    constexpr int extBudget = 1;  // unused, see alphaBetaSearch
     int bestScore = -INF_SCORE;
     for (size_t idx = 0; idx < moves.size(); ++idx) {
         const Move m = moves[idx];
@@ -583,18 +567,16 @@ static int searchRoot(Board& board, std::vector<Move>& moves, int depth,
     return bestScore;
 }
 
-// ── Iterative deepening ───────────────────────────────────────────────────────
 Move iterativeDeepening(Board& board, int maxDepth, int timeLimitMs, int softLimitMs) {
     g_startTime   = Clock::now();
     g_timeLimitMs = timeLimitMs;
     g_timesUp     = false;
     g_nodes       = 0;
 
-    // Populate game history hashes for repetition detection
     g_gameHashes.clear();
     for (const auto& u : board.history)
         g_gameHashes.push_back(u.zobristHash);
-    g_gameHashes.push_back(board.zobristHash);  // include current position
+    g_gameHashes.push_back(board.zobristHash);
     for (int i = 0; i <= MAX_PLY; ++i) {
         g_evalStack[i] = -INF_SCORE;
         g_excluded[i]  = NULL_MOVE;
@@ -604,8 +586,8 @@ Move iterativeDeepening(Board& board, int maxDepth, int timeLimitMs, int softLim
         g_killers[i][0] = NULL_MOVE;
         g_killers[i][1] = NULL_MOVE;
     }
-    // Keep what history learned on earlier moves of the game, at half weight
-    // (ucinewgame clears it).
+    // Quiet history carries over from the last move at half weight, continuation
+    // history and countermoves in full; ucinewgame clears them.
     for (int p = 0; p < 13; ++p)
         for (int sq = 0; sq < 64; ++sq)
             g_history[p][sq] /= 2;

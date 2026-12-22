@@ -3,14 +3,12 @@
 #include <string>
 #include <vector>
 
-// ── Piece ────────────────────────────────────────────────────────────────────
 enum Piece : uint8_t {
     EMPTY = 0,
     WP, WN, WB, WR, WQ, WK,
     BP, BN, BB, BR, BQ, BK
 };
 
-// ── Color ────────────────────────────────────────────────────────────────────
 enum Color : uint8_t { WHITE = 0, BLACK = 1 };
 
 inline Color opponent(Color c) { return c == WHITE ? BLACK : WHITE; }
@@ -23,8 +21,7 @@ inline Color pieceColor(Piece p) {
     return isWhitePiece(p) ? WHITE : BLACK;
 }
 
-// ── Square constants ──────────────────────────────────────────────────────────
-// Indexed as rank*8 + file  (A1=0, B1=1, … H8=63)
+// Indexed as rank*8 + file (A1=0, B1=1, ..., H8=63)
 enum Square : int {
     A1=0,  B1,  C1,  D1,  E1,  F1,  G1,  H1,
     A2,  B2,  C2,  D2,  E2,  F2,  G2,  H2,
@@ -41,14 +38,12 @@ inline int rankOf(int sq) { return sq >> 3; }
 inline int fileOf(int sq) { return sq & 7; }
 inline int makeSquare(int rank, int file) { return rank * 8 + file; }
 
-// ── Castling right indices ───────────────────────────────────────────────────
-//  0=WK  1=WQ  2=BK  3=BQ
+// Indices into Board::castlingRights and Zobrist::castleKeys
 static constexpr int CR_WK = 0;
 static constexpr int CR_WQ = 1;
 static constexpr int CR_BK = 2;
 static constexpr int CR_BQ = 3;
 
-// ── Move ─────────────────────────────────────────────────────────────────────
 struct Move {
     int   from         = 0;
     int   to           = 0;
@@ -67,7 +62,7 @@ struct Move {
 
 static const Move NULL_MOVE{};
 
-// ── Piece values (centipawns) ────────────────────────────────────────────────
+// Piece values (centipawns)
 static constexpr int PIECE_VALUE[13] = {
     0,          // EMPTY
     100,        // WP

@@ -4,7 +4,6 @@
 #include <string>
 #include <vector>
 
-// ── Undo record ───────────────────────────────────────────────────────────────
 struct UndoInfo {
     Move     move;
     Piece    captured;
@@ -19,7 +18,6 @@ struct UndoInfo {
     uint8_t  nnAddPiece[2], nnAddSq[2];
 };
 
-// ── Board ────────────────────────────────────────────────────────────────────
 struct Board {
     Piece    squares[64];
     bool     whiteToMove;
@@ -27,7 +25,7 @@ struct Board {
     int      enPassantSquare;     // -1 if none
     int      halfMoveClock;
     int      fullMoveNumber;
-    uint64_t zobristHash;         // incrementally maintained Zobrist hash
+    uint64_t zobristHash;         // updated incrementally
 
     // Bitboards, kept in sync with squares[]: bit sq set = piece on sq.
     uint64_t bb[13];              // per piece (bb[EMPTY] unused)
@@ -45,17 +43,14 @@ struct Board {
 
     std::vector<UndoInfo> history;
 
-    // ── Setup ────────────────────────────────────────────────────────────────
     void reset();
     void loadFEN(const std::string& fen);
     std::string toFEN() const;
     void display() const;
 
-    // ── Move execution ───────────────────────────────────────────────────────
     void makeMove(const Move& m);
     void undoMove();
 
-    // ── Helpers ──────────────────────────────────────────────────────────────
     Color    sideToMove()   const { return whiteToMove ? WHITE : BLACK; }
-    uint64_t computeHash()  const;  // compute hash from scratch (called by loadFEN)
+    uint64_t computeHash()  const;  // from scratch, ignoring zobristHash
 };

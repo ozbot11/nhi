@@ -1,5 +1,5 @@
 """
-generate.py — Generate NNUE training data by querying the chess engine.
+Generate NNUE training data from engine self-play.
 
 Usage:
     python train/generate.py --engine build/chess_engine --workers 16 \
@@ -16,11 +16,9 @@ the best move is a capture or promotion, are not recorded (they aren't quiet).
 Games stop at mate, a draw, or once one side is clearly winning.
 Output: CSV with columns  fen,score_cp  (score from White's perspective).
 
-The engine reports scores from the side to move's point of view; this script
-flips them so every label is from White's point of view. Positions where the
-engine finds a forced mate are skipped, because mate scores are not centipawns.
+Mate scores are not centipawns, so the game ends without a row when one appears.
 By default the engine is told not to use nn.bin, so labels come from the
-handcrafted eval; pass --use-nnue to label with the current network instead.
+handcrafted eval; --use-nnue labels with nn.bin from the working directory.
 """
 import argparse
 import csv
@@ -35,7 +33,6 @@ import chess
 import chess.pgn
 
 
-# ── UCI engine wrapper ────────────────────────────────────────────────────────
 class UCIEngine:
     def __init__(self, path: str, use_nnue: bool = False):
         self.proc = subprocess.Popen(
@@ -99,7 +96,6 @@ class UCIEngine:
         self.proc.wait(timeout=5)
 
 
-# ── Self-play games ───────────────────────────────────────────────────────────
 OPENING_EVAL_LIMIT = 300   # restart if the random opening already left one side this far ahead
 WIN_ADJUDICATE     = 1500  # stop a game once |score| stays above this ...
 WIN_PLIES          = 4     # ... for this many plies in a row
@@ -150,7 +146,6 @@ def play_selfplay_game(engine: "UCIEngine", depth: int, random_plies: int) -> li
     return rows
 
 
-# ── Main ──────────────────────────────────────────────────────────────────────
 def main():
     parser = argparse.ArgumentParser(description="Generate NNUE training data")
     parser.add_argument("--engine", default="build/chess_engine.exe")
@@ -168,7 +163,7 @@ def main():
                              "i.e. one per physical core)")
     args = parser.parse_args()
 
-    # Count already-saved rows so we can resume
+    # Resume: append to the rows already saved
     existing = 0
     if os.path.exists(args.out):
         with open(args.out, newline="") as rf:
@@ -178,8 +173,7 @@ def main():
     else:
         existing = 0
 
-    # Track how many games have been completed across all runs so we can
-    # show a global game counter in the logs.
+    # Games completed over all runs, for the log
     state_path = os.path.join(os.path.dirname(args.out), "generate_state.txt")
     completed_games = 0
     if os.path.exists(state_path):
@@ -206,7 +200,8 @@ def main():
             if existing == 0:
                 writer.writerow(["fen", "score_cp"])
 
-            # Each task is one game: a worker plays it and labels its positions.
+            # One task is one game, so each game's rows are written together.
+            # train.py --val-split blocks relies on this.
             for rows in pool.imap_unordered(_worker_game, range(args.games)):
                 for fen, score in rows:
                     if total >= args.max_pos:
@@ -223,7 +218,6 @@ def main():
                     flush=True,
                 )
 
-                # Persist global game counter so it survives restarts.
                 try:
                     with open(state_path, "w") as sf:
                         sf.write(str(completed_games + done) + "\n")
@@ -248,7 +242,7 @@ def main():
     print(f"Elapsed: {time.time()-t0:.1f}s")
 
 
-# ── Worker processes (one engine each) ─────────────────────────────────────────
+# Worker processes (one engine each)
 _engine = None
 _depth = 6
 

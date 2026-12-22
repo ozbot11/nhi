@@ -1,5 +1,5 @@
 """
-train.py — Train an NNUE network on labelled chess positions.
+Train an NNUE network on labelled chess positions.
 
 Usage:
     python train/train.py --data train/data.csv \
@@ -7,11 +7,9 @@ Usage:
                           --epochs 30 \
                           --batch 16384
 
-    # Bigger network: 512 wide, 8 king buckets with mirroring (format v3)
+    # 512 wide, 8 king buckets with mirroring (format v3)
     python train/train.py --data train/data_sp4.csv --out nn_big.bin \
                           --hidden 512 --buckets 8 --cache train/sp4_b8.npz
-
-    # The old small network (format v2): --hidden 256 --buckets 1
 
 Requires:  pip install torch numpy
 
@@ -30,11 +28,10 @@ Architecture (perspective network, matches src/nnue.cpp):
     L2         2H -> 32, clamped to [0, 1]
     output     32 -> 1, centipawns for the side to move
 
-Speed: every FEN is turned into feature indices once, up front, and the whole
-dataset lives on the GPU as small integer tensors. L1 is an EmbeddingBag, which
-sums the ~32 active weight rows directly instead of multiplying a mostly-zero
-768-wide input. A slice of the data is held out to report validation loss
-each epoch, and the weights with the best validation loss are exported.
+FENs become feature indices once, up front, and the dataset stays on the GPU as
+int16 tensors. L1 is an EmbeddingBag, which sums the active weight rows instead
+of multiplying a mostly-zero input. The weights of the epoch with the best
+validation loss are exported.
 """
 import argparse
 import csv
@@ -60,7 +57,6 @@ MATE_LIKE = 20000
 
 L2 = 32
 
-# ── King buckets ──────────────────────────────────────────────────────────────
 # Bucket of the side's own king, indexed by its square as that side sees it
 # (rank flipped for Black, and file flipped when mirroring puts it on a-d).
 # Rank 1 gets a bucket per square (castled kings, king walks), rank 2 two,
@@ -103,7 +99,6 @@ class Arch:
         return (self.H, self.NB, int(self.mirror))
 
 
-# ── Feature encoding ──────────────────────────────────────────────────────────
 # idx = bucket*768 + type*128 + (own piece ? 0 : 1)*64 + square', square' =
 # square seen from that side (rank flipped for Black, file flipped when
 # mirroring). Square = rank*8 + file, A1 = 0. Must match src/nnue.cpp.
@@ -248,7 +243,6 @@ def load_dataset(path: str, arch: "Arch", max_rows: int = 0, workers: int = 0,
     return torch.from_numpy(xs), torch.from_numpy(xn), torch.from_numpy(y).unsqueeze(1)
 
 
-# ── Model ─────────────────────────────────────────────────────────────────────
 class NNUE(nn.Module):
     def __init__(self, arch: "Arch", factorize: bool = True):
         super().__init__()
@@ -298,7 +292,6 @@ class NNUE(nn.Module):
         return self.out(x)
 
 
-# ── Export to nn.bin ──────────────────────────────────────────────────────────
 def export_nnue(state: dict, path: str, arch: "Arch"):
     """
     Binary layout (little-endian):
@@ -334,7 +327,6 @@ def export_nnue(state: dict, path: str, arch: "Arch"):
           f"buckets={arch.NB}, mirror={arch.mirror})")
 
 
-# ── Training loop ─────────────────────────────────────────────────────────────
 def train(args):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Device: {device}" + (f" ({torch.cuda.get_device_name(0)})" if device.type == "cuda" else ""))
@@ -348,14 +340,13 @@ def train(args):
     if n < 10:
         raise SystemExit("Not enough positions to train on.")
 
-    # Shuffle once, hold out a validation slice
     g = torch.Generator().manual_seed(0)
     if args.val_split == "blocks":
-        # generate.py writes each game's positions together, so holding out
-        # whole blocks of consecutive rows keeps (almost) every validation
-        # game out of training. A random row split puts other positions of
-        # the same game in training, which flatters a network that memorises
-        # games.
+        # generate.py writes each game's rows together, so holding out blocks
+        # of consecutive rows keeps most validation games out of training. It
+        # reduces leakage but does not rule it out: a game that crosses a block
+        # boundary has rows on both sides, and games can share positions. A random row split leaks nearly every game
+        # and flatters a network that memorises them.
         B = 4096
         n_blocks = (n + B - 1) // B
         n_vb = max(1, int(n_blocks * args.val_frac))
@@ -441,7 +432,6 @@ def train(args):
         print(f"Saved PyTorch weights to {args.out}.pt")
 
 
-# ── Entry point ───────────────────────────────────────────────────────────────
 def main():
     parser = argparse.ArgumentParser(description="Train NNUE from labelled positions")
     parser.add_argument("--data",     default="train/data.csv")

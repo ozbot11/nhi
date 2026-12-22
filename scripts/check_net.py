@@ -1,10 +1,8 @@
 """
-check_net.py: compare the engine's static eval with a reference evaluation of
-the same nn.bin computed in Python, using train.py's own feature encoding.
-
-This checks that the engine and the trainer agree on how a position becomes
-features (bucket map, mirroring, perspective order, feature index) on a real
-network file. Positions come from random games, with king walks included.
+Compare the engine's static eval of a network file with the same evaluation in
+Python, using train.py's feature encoding. This catches any disagreement between
+engine and trainer on bucket map, mirroring, perspective order or feature index.
+Positions come from random games with extra king moves.
 
     python scripts/check_net.py --engine build/chess_engine --net nn.bin [--n 400]
 

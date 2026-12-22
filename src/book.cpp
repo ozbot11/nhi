@@ -7,7 +7,7 @@
 #include <random>
 #include <vector>
 
-// ── Official Polyglot Random64[781] table ────────────────────────────────────
+// Polyglot Random64 table
 // Indices [0..767]   = piece[0..11] × square[0..63]
 //         [768..771] = castling rights (WK, WQ, BK, BQ)
 //         [772..779] = en-passant file 0..7
@@ -229,8 +229,7 @@ static const uint64_t PolyRandom[781] = {
     0xF8D626AAAF278509ULL
 };
 
-// ── Map our Piece enum → Polyglot piece index ─────────────────────────────────
-// Polyglot: 0=bP 1=wP 2=bN 3=wN 4=bB 5=wB 6=bR 7=wR 8=bQ 9=wQ 10=bK 11=wK
+// Piece -> Polyglot piece index
 static const int8_t kPolyIdx[13] = {
     -1,   // EMPTY
      1,   // WP
@@ -247,29 +246,24 @@ static const int8_t kPolyIdx[13] = {
     10,   // BK
 };
 
-// ── Check whether an en-passant capture is actually possible ──────────────────
-// Polyglot only mixes EP file into the key if a pawn can actually capture.
+// Polyglot hashes the en passant file only if a pawn can capture there.
 static bool epCapturePossible(const Board& b) {
     int ep = b.enPassantSquare;
     if (ep < 0) return false;
     int f = fileOf(ep);
     if (b.whiteToMove) {
-        // WP can capture to ep: pawn must be at ep-9 (file f-1) or ep-7 (file f+1)
         if (f > 0 && b.squares[ep - 9] == WP) return true;
         if (f < 7 && b.squares[ep - 7] == WP) return true;
     } else {
-        // BP can capture to ep: pawn must be at ep+7 (file f-1) or ep+9 (file f+1)
         if (f > 0 && b.squares[ep + 7] == BP) return true;
         if (f < 7 && b.squares[ep + 9] == BP) return true;
     }
     return false;
 }
 
-// ── Compute Polyglot hash for a board position ────────────────────────────────
 static uint64_t polyHash(const Board& b) {
     uint64_t key = 0;
 
-    // Pieces
     for (int sq = 0; sq < 64; ++sq) {
         Piece p = b.squares[sq];
         if (p == EMPTY) continue;
@@ -277,24 +271,21 @@ static uint64_t polyHash(const Board& b) {
         key ^= PolyRandom[idx * 64 + sq];
     }
 
-    // Castling (WK=768, WQ=769, BK=770, BQ=771)
     if (b.castlingRights[CR_WK]) key ^= PolyRandom[768];
     if (b.castlingRights[CR_WQ]) key ^= PolyRandom[769];
     if (b.castlingRights[CR_BK]) key ^= PolyRandom[770];
     if (b.castlingRights[CR_BQ]) key ^= PolyRandom[771];
 
-    // En passant — only when a pawn can actually capture
     if (epCapturePossible(b))
         key ^= PolyRandom[772 + fileOf(b.enPassantSquare)];
 
-    // Side to move: XOR in for WHITE (opposite of our internal convention)
+    // XOR in for White, the opposite of Zobrist::sideKey
     if (b.whiteToMove)
         key ^= PolyRandom[780];
 
     return key;
 }
 
-// ── Book entry ────────────────────────────────────────────────────────────────
 struct BookEntry {
     uint64_t key;
     uint16_t move;
@@ -304,7 +295,6 @@ struct BookEntry {
 static std::vector<BookEntry> g_book;
 static bool                   g_bookLoaded = false;
 
-// ── Big-endian read helpers ───────────────────────────────────────────────────
 static uint64_t readBE64(const uint8_t* p) {
     return ((uint64_t)p[0] << 56) | ((uint64_t)p[1] << 48) |
            ((uint64_t)p[2] << 40) | ((uint64_t)p[3] << 32) |
@@ -315,7 +305,6 @@ static uint16_t readBE16(const uint8_t* p) {
     return (uint16_t)(((uint16_t)p[0] << 8) | p[1]);
 }
 
-// ── bookLoad ──────────────────────────────────────────────────────────────────
 bool bookLoad(const std::string& path) {
     std::ifstream f(path, std::ios::binary | std::ios::ate);
     if (!f) return false;
@@ -339,29 +328,28 @@ bool bookLoad(const std::string& path) {
             g_book.push_back(e);
     }
 
-    // Polyglot files are pre-sorted by key, but sort again to be safe
+    // Books should already be sorted by key; bookProbe depends on it
     std::sort(g_book.begin(), g_book.end(),
               [](const BookEntry& a, const BookEntry& b){ return a.key < b.key; });
 
     g_bookLoaded = !g_book.empty();
-    // Use random_device for a non-deterministic seed so self-play games differ
+    // Non-deterministic seed, so self-play games differ
     std::srand(std::random_device{}());
     return g_bookLoaded;
 }
 
-// ── Decode a Polyglot move to our Move (must be legal on board) ───────────────
+// Decode a Polyglot move; NULL_MOVE if it is not legal on this board
 static Move decodePolyMove(const Board& board, uint16_t polyMove) {
     int toSq   =  polyMove        & 0x3F;
     int fromSq = (polyMove >>  6) & 0x3F;
     int promo  = (polyMove >> 12) & 0x07;
 
-    // Remap castling: Polyglot encodes king→rook, we use king→destination
+    // Polyglot encodes castling as king takes own rook
     if (fromSq == E1 && toSq == H1) toSq = G1;
     else if (fromSq == E1 && toSq == A1) toSq = C1;
     else if (fromSq == E8 && toSq == H8) toSq = G8;
     else if (fromSq == E8 && toSq == A8) toSq = C8;
 
-    // Map promotion index to our Piece (1=N 2=B 3=R 4=Q)
     Piece promoPiece = EMPTY;
     if (promo) {
         bool white = board.whiteToMove;
@@ -370,7 +358,6 @@ static Move decodePolyMove(const Board& board, uint16_t polyMove) {
         promoPiece = white ? wPromo[promo] : bPromo[promo];
     }
 
-    // Match against legal moves
     std::vector<Move> legal = generateMoves(const_cast<Board&>(board));
     for (const Move& m : legal) {
         if (m.from == fromSq && m.to == toSq && m.promotion == promoPiece)
@@ -379,19 +366,16 @@ static Move decodePolyMove(const Board& board, uint16_t polyMove) {
     return NULL_MOVE;
 }
 
-// ── bookProbe ─────────────────────────────────────────────────────────────────
 Move bookProbe(const Board& board) {
     if (!g_bookLoaded) return NULL_MOVE;
 
     uint64_t key = polyHash(board);
 
-    // Binary search for first entry with this key
     auto it = std::lower_bound(g_book.begin(), g_book.end(), key,
         [](const BookEntry& e, uint64_t k){ return e.key < k; });
 
     if (it == g_book.end() || it->key != key) return NULL_MOVE;
 
-    // Collect all entries with this key and compute total weight
     uint32_t total = 0;
     auto first = it;
     while (it != g_book.end() && it->key == key) {

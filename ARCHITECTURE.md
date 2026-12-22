@@ -1,155 +1,165 @@
-# Chess Engine Architecture
+# Architecture
 
-A brief overview of the main types and algorithms in this UCI chess engine.
+| Files | Role |
+|-------|------|
+| `types.h`, `board.*`, `zobrist.*` | Position, make/undo, hashing |
+| `movegen.*`, `perft.*` | Legal move generation, attack queries, static exchange evaluation |
+| `search.*`, `tt.*` | Search, move ordering, time checks, transposition table |
+| `eval.*`, `nnue.*` | Handcrafted evaluation, NNUE inference |
+| `uci.*`, `book.*` | UCI loop, time allocation, bench, Polyglot book |
+| `train/`, `scripts/` | Self-play data, training, network check, SPRT |
 
----
+The engine is single-threaded and keeps its search state in file-level globals.
 
-## Types and Classes
+## Board
 
-### `Move` (types.h)
+`Board` holds the position twice: a `squares[64]` mailbox, and bitboards per piece (`bb`) and per colour (`occ`). All changes go through `setSq()`, which keeps the two in sync.
 
-Represents a single move. Fields: `from`, `to` (square indices), `promotion` (piece if promotion, else `EMPTY`), `isCastling`, `isEnPassant`. Used everywhere for move generation, search, and UCI I/O.
+`makeMove()` updates the Zobrist hash incrementally and pushes an `UndoInfo` onto `history`. `undoMove()` restores the hash, castling rights and clocks from that record. The record also lists the one or two pieces the move removed and added, which is what the NNUE needs for its incremental update.
 
-### `UndoInfo` (board.h)
+The en passant square is set, and hashed, after every double pawn push, even when no capture is possible. Polyglot hashes it only when a pawn can capture, so `book.cpp` computes its own key.
 
-One undo record per move. Stores: the move, captured piece, castling rights and en passant square before the move, half-move clock, and **Zobrist hash before the move**. Restoring this hash on `undoMove()` keeps the board’s hash correct without recomputing it.
+## Move generation
 
-### `Board` (board.h)
+`generateMoves()` returns legal moves only.
 
-The chess position and game state:
+- **Attacks.** Knights, kings and pawns use lookup tables. Bishops and rooks use magic bitboards: `((occ & mask) * magic) >> shift` indexes a table of attack sets, with 5,248 entries for bishops and 102,400 for rooks. A queen combines both. Magics are found by trial at startup from a fixed seed, so no constants are stored.
+- **Legality.** Nothing is made and undone. A non-king move is accepted without a test unless the side is in check, the move is en passant, or the piece stands on a line from its king. Otherwise the generator recomputes the attackers of the king with the occupancy after the move. King moves are always tested, and in double check only they are generated.
+- **Quiescence** calls it with `capturesOnly`, which skips quiet moves instead of filtering them out later.
+- **SEE.** `seeGE(move, threshold)` runs the swap algorithm on the target square and adds sliders uncovered by earlier captures. It ignores pins, and counts castling, promotions and en passant as exactly 0.
 
-- **State:** `squares[64]`, `whiteToMove`, `castlingRights[4]`, `enPassantSquare`, `halfMoveClock`, `fullMoveNumber`, **`zobristHash`** (incrementally updated).
-- **History:** `std::vector<UndoInfo> history` for undo.
-- **Setup:** `reset()`, `loadFEN()`, `toFEN()`, `display()`.
-- **Play:** `makeMove()`, `undoMove()`.
-- **Helpers:** `sideToMove()`, `computeHash()` (full recompute, used after `loadFEN()`).
+## Search
 
-All move execution and undo goes through `Board`; the hash is updated incrementally in `makeMove()` and restored from `UndoInfo` in `undoMove()`.
+`iterativeDeepening()` calls `searchRoot()`, which calls `alphaBetaSearch()` and, at depth 0, `quiescence()`. Scores are centipawns for the side to move. The search is fail-hard, except where a transposition table hit or reverse futility pruning returns its score directly.
 
-### `TTEntry` (tt.h)
+### Root
 
-One transposition table entry:
+From depth 4, each iteration starts with a window of ±25 cp around the previous score. After a fail low or fail high the window widens by a step that doubles each time, and opens fully once the step exceeds 1000. The deepening loop ends early when a forced mate is found.
 
-- `key` — full Zobrist key (for validation).
-- `score` — stored score.
-- `bestMove` — best or refutation move.
-- `depth` — depth at which it was stored.
-- `flag` — `TT_EXACT`, `TT_LOWERBOUND`, or `TT_UPPERBOUND` for score interpretation.
+### Order of work at a node
 
-Used by the search to avoid re-searching the same position and to get a good first move at each node.
+Depth is in plies. "Improving" means that the static evaluation is higher than two plies earlier.
 
-### `BookEntry` (book.cpp, internal)
+1. **Check extension.** A node in check is searched one ply deeper. There is no budget: every such node is extended, and `MAX_PLY` (64) bounds the recursion. The `extLeft` parameter is left over from an earlier budget and has no effect.
+2. **Transposition table.** An entry of sufficient depth returns its score or narrows the window.
+3. **Internal iterative reduction.** One ply less at depth ≥ 4 without a TT move.
+4. **Reverse futility pruning.** Non-PV, not in check, depth ≤ 8: return the static evaluation if it is at least `80 * (depth - improving)` above beta.
+5. **Null move.** Non-PV, not in check, depth ≥ 3, static evaluation ≥ beta, and a piece other than pawns and king on the board. The reduction is `R = 3 + depth / 3`, and the null move is searched to `depth - 1 - R`. Only two null moves in a row are forbidden.
+6. **Move loop**, with the pruning, extensions and reductions below.
 
-One Polyglot book entry: `key` (position hash), `move` (encoded move), `weight` (for random choice). The book is a sorted vector of these; lookup is by binary search on the current position’s Polyglot key.
+### Shallow pruning
 
-### `Zobrist` namespace (zobrist.h / zobrist.cpp)
+These apply at non-PV nodes that are not in check, after the first move, and never while alpha is a mated score.
 
-Not a class; holds global Zobrist key tables and `init()`:
+| Rule | Depth | Skips |
+|------|-------|-------|
+| Late move pruning | ≤ 6 | Quiet moves from number `3 + depth²`, or half of that when not improving |
+| Futility pruning | ≤ 6 | Quiet moves when static evaluation `+ 100 + 100 * depth` ≤ alpha |
+| SEE pruning | ≤ 8 | Quiet moves losing more than `50 * depth`, captures losing more than `100 * depth` |
 
-- **`pieceKeys[13][64]`** — one random 64-bit value per (piece, square). Piece index 0 = EMPTY (unused for hashing), 1–6 white P,N,B,R,Q,K, 7–12 black.
-- **`sideKey`** — XOR’d when black to move.
-- **`castleKeys[4]`** — one per castling right (WK, WQ, BK, BQ).
-- **`epKeys[8]`** — one per en passant file.
+### Singular extensions
 
-`init()` must be called once (e.g. in `main`) before any `Board` is created. Keys are generated with a deterministic xorshift64 RNG from a fixed seed so hashes are reproducible.
+At depth ≥ 8, the TT move is tested if its entry is at most 3 plies shallower than the node and is not an upper bound or a mate score. The same node is searched again without that move, to depth `(depth - 1) / 2`, against `sBeta = ttScore - 2 * depth`:
 
----
+- Every other move fails low: the TT move is singular and is extended by one ply.
+- Otherwise, if `sBeta >= beta`: a second move also beats beta, so the node returns beta (multi-cut).
+- Otherwise, if `ttScore >= beta`: the TT move is reduced by one ply.
 
-## Basic Algorithms
+The verification search skips the TT probe and store, null move, reverse futility pruning and internal iterative reduction. It also runs the check extension again, so the caller subtracts one ply when in check. Singular tests stop at ply `2 * rootDepth` to prevent runaway extensions.
 
-### Zobrist hashing
+### Late move reductions
 
-**Purpose:** A 64-bit fingerprint of the position so that:
+Quiet moves from the third onward are reduced at depth ≥ 3 when not in check. The base is `0.75 + ln(depth) * ln(moveIndex) / 2.25`, then:
 
-- Equal positions (same pieces, side, castling, en passant) get the same hash.
-- Different positions get different hashes with very high probability.
-- The hash can be updated in O(1) when a move is made or undone, instead of recomputing over all 64 squares.
+- one ply less at PV nodes, for killers, and for moves that give check
+- one ply more when not improving
+- adjusted by `(history + continuation history) / 8192`
 
-**Idea:** For each “feature” of the position (e.g. “white pawn on e4”), there is a precomputed random 64-bit value. The position hash is the XOR of the values for all features that are true.
+A reduced move that beats alpha is searched again at full depth, and then with the full window if it lands inside it.
 
-**Initialization (Zobrist::init):**
+### Move ordering
 
-- For each (piece, square) and for side/castling/ep, generate a random 64-bit value with xorshift64 and store it in the right table.
-- Same seed ⇒ same keys ⇒ reproducible hashes.
+TT move, captures with SEE ≥ 0 by MVV-LVA, quiet promotions, two killers, the countermove, other quiet moves by history, and last the captures that lose material. Moves are scored once and picked by selection, which is cheaper than sorting when a cutoff comes early.
 
-**Computing from scratch (Board::computeHash):**
+Quiet history is the sum of three values:
 
-- Start with 0.
-- For each non-empty square: `h ^= pieceKeys[piece][sq]`.
-- If black to move: `h ^= sideKey`.
-- For each castling right that is true: `h ^= castleKeys[i]`.
-- If there is an en passant square: `h ^= epKeys[file]`.
+- **Main history** by `[piece][to]`.
+- **Continuation history** by `[earlier piece][earlier to][piece][to]`, looked up for the move one ply ago and the move two plies ago. Both lookups share one table.
 
-**Incremental update in makeMove():**
+A quiet cutoff adds `min(1500, 150 * depth)` to the move and subtracts it from the quiet moves tried before it. The gravity update `h += bonus - h * |bonus| / 16384` keeps values bounded. Between searches of a game, main history is halved, and continuation history and countermoves are kept. `ucinewgame` clears everything.
 
-- XOR *out* the old features that change, then XOR *in* the new ones. Because XOR is its own inverse, “remove feature” = “XOR same value again”.
-- Typical steps: XOR out old en passant and old castling; XOR out piece on `from`; if capture, XOR out captured piece on `to` (or on the en passant square for ep captures); XOR in piece on `to` (or promotion piece); for castling, XOR out rook on old square and XOR in rook on new square; set new en passant and XOR in its key if any; update castling and XOR in keys for rights that remain; finally XOR `sideKey` to flip the side.
+### Quiescence
 
-**Undo:** The hash is not recomputed; it is restored from `UndoInfo.zobristHash` (the hash *before* the move), so undo is O(1).
+Captures and promotions only, skipping captures with SEE < 0. TT entries of any depth can cut off, since they are at least as deep. A side in check still stands pat: searching all evasions was tried and lost 9.5 ± 9.0 Elo in SPRT.
 
-**Usage in this engine:** Transposition table index (key modulo table size), repetition detection (compare current hash to game history and search stack), and opening book (Polyglot uses its own key scheme that mirrors this idea).
+### Draws
 
----
+A move into a position already seen, in the game or on the search path, scores -10 for the side making it. One earlier occurrence is enough. The search does not know the fifty-move rule or insufficient material.
 
-### Move generation (movegen.cpp)
+### Transposition table
 
-- **Legal moves:** Generate all pseudo-legal moves (per piece type: pawn pushes/captures/promotions, knight jumps, sliding rays for B/R/Q, king moves, castling, en passant), then filter out any that leave the side’s king in check (e.g. make move, test `isInCheck(sideToMove)`).
-- **Attack detection:** `isSquareAttacked(board, square, color)` checks if any piece of `color` attacks the square (pawns diagonally, knights by offset, bishops/queens along diagonals, rooks/queens along ranks/files, king adjacent). Used for check detection and legality.
-- **Check:** `isInCheck(board, color)` finds that color’s king and returns whether that square is attacked by the opponent.
+2^20 entries of 32 bytes, one per index, with the full key stored for verification. An entry is replaced by a different position, by an equal or deeper search, or by an exact score. There is no aging. Mate scores are stored relative to the node rather than the root. When a search fails low without a best move, the TT move found earlier is kept.
 
----
+### Time
 
-### Evaluation (eval.cpp)
+With a clock, the soft limit is `time / 25 + 3/4 * increment` and the hard limit is `min(4 * soft, time / 4 + increment, time - 30 ms)`. The soft limit is scaled by 0.6 to 1.4 according to how long the best move has been stable, and no iteration starts after it. The hard limit stops the search mid-iteration. `movetime` sets only a hard limit.
 
-Score in centipawns for the **side to move** (positive = better for them). Combines:
+## Evaluation
 
-- **Material:** Piece values from `types.h` (e.g. P=100, N=320, B=330, R=500, Q=900, K=20000).
-- **Piece-square tables (PST):** Per-piece, per-square bonuses (e.g. knights toward center, pawns advancing). Black pieces use the same PSTs on a mirrored rank so “good for black” is negative when added to white’s score.
-- **Bishop pair:** Bonus for having two bishops.
-- **Pawn structure:** Penalties for doubled and isolated pawns; bonuses for passed pawns by rank.
-- **Rooks:** Bonus for rooks on open or semi-open files.
-- **King safety:** Penalty for king in center (when not on home rank), and for missing pawn shield in front of the king.
+`evaluate()` uses the NNUE when a network is loaded and `UseNNUE` is on, and the handcrafted evaluation otherwise.
 
-Final score is flipped for black to move so the result is always “from side to move’s perspective”.
+### Handcrafted
 
----
+Material, piece-square tables, bishop pair, doubled, isolated and passed pawns, rooks on open files, and king shelter. There is one set of weights for all game phases.
 
-### Search (search.cpp)
+**Known issue:** the piece-square tables are written with rank 8 first but indexed with A1 = 0, so each side reads them upside down. A white pawn gets +50 on a2 and +5 on a7. Correcting this changes the evaluation, so it needs its own SPRT.
 
-- **Iterative deepening:** Search at depth 1, 2, 3, … up to `maxDepth` (or until time is up). Each iteration reuses the transposition table and prints `info depth X score cp Y`. The best move from the previous depth is used as the first move at the root (PVS and move ordering).
-- **Alpha-beta:** Minimax with alpha/beta bounds. When a move returns a score ≥ beta, the node is a beta cutoff (fail high); when score ≤ alpha, we don’t need the exact value for the parent. Scores are from the side-to-move’s perspective; negation is applied at each level.
-- **Transposition table (TT):** Before searching, probe by `board.zobristHash`. On hit, use stored score if depth is sufficient and adjust alpha/beta or return immediately for exact scores; always use `bestMove` for move ordering. After searching, store score, depth, flag (exact/lower/upper), and best move.
-- **Quiescence:** When depth reaches 0, search only captures (and promotions) to a fixed depth to avoid horizon effect. Score is the maximum of stand-pat and capture replies (minimax in the capture tree).
-- **Move ordering:** (1) TT best move first, (2) captures by MVV-LVA (most valuable victim – least valuable attacker), (3) promotions, (4) killer moves (two per ply), (5) history heuristic. Good ordering increases cutoffs and speeds up search.
-- **Null-move pruning:** If not in check and depth ≥ 3 and side has a non-pawn piece, try “passing” (flip side, clear ep, no move). If the null-move search (depth − 1 − R, R=2) fails high, assume the position is so good that the real search would also fail high and return beta. Restore side and ep after the probe.
-- **Late move reductions (LMR):** For non-PV, quiet moves after the first few, search at reduced depth first. If the reduced search fails high (score > alpha), re-search at full depth (and possibly with a full window) to confirm.
-- **Principal variation search (PVS):** First move is searched with full window [alpha, beta]. Later moves are searched with a null window [alpha, alpha+1]; if the score is above alpha, the move is re-searched with full window. This saves time when the first move is already strong.
-- **Check extension:** If the side to move is in check and an extension budget allows, add one extra plies of search (with a cap to avoid runaway extensions).
-- **Repetition:** Compare current position hash to game history and to the current search path; if the position has appeared before, score the node as a draw (e.g. 0 or a small draw score) so the engine avoids or accepts repeats as desired.
-- **Time management:** Periodically check elapsed time; when time is up, set a flag and stop starting new work, returning the best move found so far.
+### NNUE
 
----
+```
+768 × buckets -> H   (shared by both perspectives)
+[side to move, other side], clamped to [0, 1]   (2H)
+2H -> 32, clamped to [0, 1]
+32 -> 1, centipawns for the side to move
+```
 
-### Transposition table (tt.cpp)
+**Features.** Each perspective has 768 inputs: piece type × own/their × square, with the board flipped vertically for Black. King buckets repeat the 768 inputs per bucket, and the perspective's own king square picks the bucket. With mirroring, a king on files e-h flips the board left to right first, so bucket maps need only files a-d. `featureIndex()` in `nnue.cpp` must match `fen_to_features()` in `train.py`; `scripts/check_net.py` tests that.
 
-Fixed-size hash table (e.g. 2^20 entries). Index = `key % SIZE`. Each entry holds key, score, best move, depth, and flag. **Probe:** if `entry.key == key` return the entry else miss. **Store:** replace if the slot is empty, or the new search is from a different position (key mismatch), or the new depth is ≥ stored depth or the new result is exact. No aging is implemented; table is cleared on “ucinewgame”.
+**File format.** Little-endian float32. Version 3 stores the width, bucket count, mirroring flag and the bucket map itself, so bucket layouts can change without touching the engine. Version 2 has 1 bucket and no mirroring. H must be a multiple of 16 and at most 1024, with at most 32 buckets.
 
----
+**Accumulator.** The first layer is kept as a stack indexed by `history.size()`. Entries are marked stale on `makeMove()` and filled in only when a position is evaluated, starting from the nearest valid ancestor within 16 plies. The two perspectives are tracked separately: when a king changes bucket or board half, only its own side is recomputed.
 
-### Opening book (book.cpp)
+**Quantization.** Weights are converted to int16 at load time, so training and the file format stay in float. Both scales are chosen per network:
 
-- **Format:** Polyglot binary (16 bytes per entry: 8-byte key, 2-byte move, 2-byte weight, 4-byte learn — learn ignored). Keys use Polyglot’s own piece ordering and castling/ep/side tables (the 781 constants in `PolyRandom`).
-- **Load:** Read file, parse entries with weight > 0, sort by key. Build a vector of `BookEntry`.
-- **Probe:** Compute Polyglot key for current board; binary search for that key; collect all entries with that key; choose a move at random with probability proportional to weight. Return that move as a legal move, or `NULL_MOVE` if none or not loaded.
+- `QA`, for the accumulator, is the largest scale (up to 4096) at which the bias plus the 32 largest weights of any neuron fits in int16. Networks that would need less than 64 are rejected.
+- `QB`, for the second layer, is the largest scale at which the weights fit in int16 and the worst-case dot product stays within 2·10⁹, inside int32.
 
----
+The 32 → 1 layer stays in float. Output is clamped to ±20000 cp to keep it away from mate scores.
 
-## Data flow (high level)
+**Speed.** The hot loops are templates on H for 256, 384, 512 and 768, with a generic version for other widths. The second layer has explicit AVX-512 and AVX2 code, used only for H ≥ 512. On a Ryzen 9950X3D it was 1-2% faster than compiler vectorization for H = 512, but 3-6% slower for H = 256. `-DNNUE_AUTOVEC_L2` disables it.
 
-1. **Startup:** `Zobrist::init()` → optional `bookLoad(path)` → `uciLoop()`.
-2. **UCI:** Commands set position (e.g. `startpos` or FEN + moves) and ask for a move (`go`). Position is applied with `Board::loadFEN` and a sequence of `makeMove(stringToMove(...))`.
-3. **Go:** If book has a move for the current position, return it; else run `iterativeDeepening(board, maxDepth, timeLimitMs)`.
-4. **Search:** At each node, probe TT, generate legal moves, order them, run alpha-beta (with null move, LMR, PVS, extensions, repetition) and quiescence; store results in TT and update killers/history; at root, report depth and score and update best move.
-5. **Best move:** Returned to UCI as `bestmove <move>`.
+## Training
 
-All position identity (TT, repetition, book) ultimately relies on the Zobrist hash (or Polyglot key in the book), which is maintained incrementally on the `Board` for speed.
+**Data** (`train/generate.py`). Each game opens with 6 to 10 random plies and is retried if a shallow search already sees one side more than 300 cp ahead. The engine then plays itself at fixed depth, and the search that picks the move also labels the position. Positions in check, or whose best move is a capture or promotion, are not recorded. A game ends at a mate score, a draw, 300 plies, or 4 plies in a row at 1500 cp or more. Labels are centipawns from White's view.
+
+`train/data.csv` is an early sample that predates this generator.
+
+**Training** (`train/train.py`). Labels are clamped to ±2000 cp, and rows at ±20000 or beyond are dropped as mates. The loss is the squared error between `sigmoid(cp / 400)` of prediction and label, which weights errors near equality more than errors in decided positions. The optimizer is Adam, or AdamW with `--wd`, with a cosine schedule. The epoch with the lowest validation loss is exported.
+
+- **Initialization.** The output bias starts at the mean label and the second-layer biases at 0.5. Otherwise the first steps push every unit out of the clamp's range, where it has no gradient, and the network collapses to a constant.
+- **Factorizer** (`--factorizer`, with buckets). A set of 768 rows shared by all buckets is trained alongside the bucket rows and added into them at export. The engine never sees it.
+
+**Validation split.** By default, 2% of the data is held out in blocks of 4096 consecutive rows. The generator writes each game's rows together, so this keeps most validation games out of training. It reduces same-game leakage but does not eliminate it:
+
+- A game that crosses the edge of a held-out block has rows on both sides.
+- Different games can reach the same positions.
+- It relies on row order. A shuffled file gets no protection.
+
+Validation loss is therefore slightly optimistic, and only a match decides whether a network is stronger. `--val-split random` holds out single rows, which leaks nearly every game and flatters networks that memorise them.
+
+## Testing
+
+- **`perft`** checks move generation against known node counts for two positions.
+- **`bench`** searches 40 fixed positions from a cleared state. The node count identifies the search behaviour for a given evaluation.
+- **`evalcheck`** compares the incremental int16 evaluation with `nnueEvaluateFloat()` over random games that include take-backs.
+- **`sprt.py`** plays game pairs with colours swapped and runs a pentanomial GSPRT on logistic Elo. It adjudicates wins when both engines report 1000 cp or more, and late draws when both stay within 10 cp.

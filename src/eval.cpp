@@ -2,7 +2,8 @@
 #include "nnue.h"
 #include <algorithm>
 
-// ── Piece-Square Tables ───────────────────────────────────────────────────────
+// Piece-square tables, indexed by square (A1 = 0) for White and with the rank
+// mirrored for Black. The first row of each table is therefore rank 1.
 
 static const int PST_PAWN[64] = {
      0,  0,  0,  0,  0,  0,  0,  0,
@@ -87,10 +88,11 @@ static int pstValue(Piece p, int sq) {
     }
 }
 
-// ── Passed pawn bonus by rank (white's perspective, rank 0..7) ────────────────
+// Passed pawn bonus by rank, from the pawn's own side (0..7)
 static const int PASSED_PAWN_BONUS[8] = { 0, 5, 10, 20, 40, 65, 90, 0 };
 
-// ── King safety: pawn shield + center penalty ──────────────────────────────────
+// King safety as a penalty (<= 0): an exposed king in the center, or missing
+// shield pawns.
 static int kingShield(const Board& board, bool white) {
     Piece myK = white ? WK : BK;
     Piece myP = white ? WP : BP;
@@ -126,7 +128,6 @@ static int kingShield(const Board& board, bool white) {
     return penalty;
 }
 
-// ── evaluate ──────────────────────────────────────────────────────────────────
 int evaluate(const Board& board) {
     if (nnueLoaded()) return nnueEvaluate(board);
 
@@ -134,16 +135,13 @@ int evaluate(const Board& board) {
 
     int whiteBishops = 0, blackBishops = 0;
     int pawnFiles[2][8] = {};
-    // frontRank[color][file]: for passed pawn detection
-    // white: highest white pawn rank on that file (-1 if none)
-    // black: lowest black pawn rank on that file (8 if none)
+    // Most advanced pawn on each file, for passed pawn detection
     int whitePawnRank[8], blackPawnRank[8];
     for (int f = 0; f < 8; ++f) {
-        whitePawnRank[f] = -1;  // highest white pawn rank
-        blackPawnRank[f] =  8;  // lowest black pawn rank (8 = none)
+        whitePawnRank[f] = -1;  // none
+        blackPawnRank[f] =  8;  // none
     }
 
-    // Single pass over occupied squares: material + PST + pawn/bishop counts
     for (uint64_t occ = board.occ[2]; occ; occ &= occ - 1) {
         int sq = __builtin_ctzll(occ);
         Piece p = board.squares[sq];
@@ -172,7 +170,6 @@ int evaluate(const Board& board) {
     if (whiteBishops >= 2) score += 30;
     if (blackBishops >= 2) score -= 30;
 
-    // Pawn structure + passed pawns (using pre-computed pawn ranks)
     for (int f = 0; f < 8; ++f) {
         // Doubled pawns
         if (pawnFiles[WHITE][f] > 1) score -= 20 * (pawnFiles[WHITE][f] - 1);
@@ -186,22 +183,20 @@ int evaluate(const Board& board) {
         if (pawnFiles[WHITE][f] > 0 && !wHasNeighbor) score -= 15;
         if (pawnFiles[BLACK][f] > 0 && !bHasNeighbor) score += 15;
 
-        // Passed white pawn: highest white pawn rank on this file with no black
-        // pawn on same/adjacent files at a higher rank.
+        // Passed white pawn: no black pawn ahead on the same or adjacent files,
+        // going by Black's most advanced pawn on each file only.
         if (whitePawnRank[f] >= 0) {
             int wr = whitePawnRank[f];
             bool passed = true;
             for (int df = -1; df <= 1 && passed; ++df) {
                 int nf = f + df;
                 if (nf < 0 || nf > 7) continue;
-                // Black pawn blocks if it's on a rank > wr
                 if (blackPawnRank[nf] > wr && blackPawnRank[nf] <= 7) passed = false;
             }
             if (passed) score += PASSED_PAWN_BONUS[wr];
         }
 
-        // Passed black pawn: lowest black pawn rank on this file with no white
-        // pawn on same/adjacent files at a lower rank.
+        // Passed black pawn, likewise
         if (blackPawnRank[f] <= 7) {
             int br = blackPawnRank[f];
             bool passed = true;
