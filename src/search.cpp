@@ -12,6 +12,7 @@
 #include <cstring>
 #include <iostream>
 #include <memory>
+#include <sstream>
 #include <thread>
 #include <vector>
 
@@ -90,6 +91,15 @@ using Clock = std::chrono::steady_clock;
 static Clock::time_point g_startTime;
 static int               g_timeLimitMs = -1;
 static std::atomic<bool> g_stop{false};   // the main thread is done: helpers stop
+
+static std::atomic<uint64_t> g_searchNumber{UNNUMBERED_SEARCH};
+static std::atomic<uint64_t> g_stopUpTo{0};
+void setSearchNumber(uint64_t n) { g_searchNumber = n; }
+void stopSearch(uint64_t n)      { g_stopUpTo = n; }
+bool searchStopped() {
+    return g_stopUpTo.load(std::memory_order_relaxed) >=
+           g_searchNumber.load(std::memory_order_relaxed);
+}
 
 static bool isTimesUp() {
     if (g_timeLimitMs < 0) return false;
@@ -186,7 +196,9 @@ private:
         nodes.store(nodes.load(std::memory_order_relaxed) + 1, std::memory_order_relaxed);
     }
     bool shouldStop() const {
-        return id == 0 ? isTimesUp() : g_stop.load(std::memory_order_relaxed);
+        if (id != 0) return g_stop.load(std::memory_order_relaxed);
+        // Always finish depth 1, so that even an instant stop gives a real move
+        return isTimesUp() || (completedDepth > 0 && searchStopped());
     }
     ContHist* contHistAt(int ply) {
         if (!USE_CONT_HIST || ply < 0 || moveStack[ply].piece == EMPTY) return nullptr;
@@ -732,16 +744,19 @@ void Worker::run(Board& board, int maxDepth, int softLimitMs) {
             Clock::now() - g_startTime).count();
         if (id == 0 && !g_silent) {
             const uint64_t total = lastSearchNodes();
-            std::cout << "info depth " << depth << " score ";
+            std::ostringstream out;
+            out << "info depth " << depth << " score ";
             if (score >= MATE_BOUND)
-                std::cout << "mate " << (MATE_SCORE - score + 1) / 2;
+                out << "mate " << (MATE_SCORE - score + 1) / 2;
             else if (score <= -MATE_BOUND)
-                std::cout << "mate " << -(MATE_SCORE + score) / 2;
+                out << "mate " << -(MATE_SCORE + score) / 2;
             else
-                std::cout << "cp " << score;
-            std::cout << " nodes " << total << " time " << ms
+                out << "cp " << score;
+            out << " nodes " << total << " time " << ms
                       << " nps " << (ms > 0 ? total * 1000 / ms : total)
                       << " pv " << moveToString(bestMove) << "\n";
+            // One write per line: the input thread may print too
+            std::cout << out.str() << std::flush;
         }
 
         // A forced mate was found; searching deeper won't change the move.

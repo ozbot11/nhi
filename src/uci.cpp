@@ -7,15 +7,90 @@
 #include "tt.h"
 #include "perft.h"
 #include <algorithm>
+#include <atomic>
+#include <condition_variable>
 #include <cstdlib>
 #include <chrono>
+#include <deque>
 #include <iostream>
+#include <mutex>
 #include <sstream>
 #include <string>
+#include <thread>
 #include <utility>
 #include <vector>
 
 static std::vector<std::pair<int,int>> g_gameMoves;
+static bool g_ownBook = true;
+
+// Input thread
+// Commands are read on their own thread, so that "stop", "quit" and "isready"
+// work during a search. All other commands wait in a queue for the main thread.
+namespace {
+class CommandReader {
+public:
+    CommandReader() : thread_([this] { read(); }) {}
+    ~CommandReader() { thread_.join(); }
+
+    std::string next() {
+        std::unique_lock<std::mutex> lock(mutex_);
+        ready_.wait(lock, [this] { return !queue_.empty(); });
+        std::string line = std::move(queue_.front());
+        queue_.pop_front();
+        return line;
+    }
+
+    // Called by the main thread around every "go"
+    void searchStarts()   { setSearchNumber(++started_); }
+    void searchFinished() { setSearchNumber(UNNUMBERED_SEARCH); finished_ = started_; }
+
+private:
+    void read() {
+        uint64_t searches = 0;       // "go" commands read so far
+        bool     infinite = false;   // the last one was "go infinite"
+        std::string line;
+        while (std::getline(std::cin, line)) {
+            std::istringstream ss(line);
+            std::string cmd;
+            if (!(ss >> cmd)) continue;
+
+            if (cmd == "stop") {
+                stopSearch(searches);
+                continue;
+            }
+            if (cmd == "isready" && finished_ < searches) {
+                std::cout << "readyok\n" << std::flush;
+                continue;
+            }
+            if (cmd == "go") {
+                ++searches;
+                infinite = false;
+                for (std::string t; ss >> t;) infinite |= (t == "infinite");
+            }
+            const bool quit = (cmd == "quit" || cmd == "exit");
+            if (quit) stopSearch(searches);
+            push(line);
+            if (quit) return;
+        }
+        // End of input: let a limited search finish, but nobody can stop an
+        // infinite one any more.
+        if (infinite) stopSearch(searches);
+        push("quit");
+    }
+
+    void push(const std::string& line) {
+        { std::lock_guard<std::mutex> lock(mutex_); queue_.push_back(line); }
+        ready_.notify_one();
+    }
+
+    std::mutex mutex_;
+    std::condition_variable ready_;
+    std::deque<std::string> queue_;
+    uint64_t started_ = 0;                 // main thread only
+    std::atomic<uint64_t> finished_{0};
+    std::thread thread_;                   // last, so it starts after the rest exists
+};
+}
 
 std::string moveToString(const Move& m) {
     char buf[6] = {};
@@ -107,6 +182,7 @@ static void handleGo(Board& board, const std::string& line) {
     int movetime    = -1;
     int wtime       = -1, btime = -1;
     int winc        = 0,  binc  = 0;
+    bool infinite   = false;
     bool perftMode  = false;
     int perftDepth  = 1;
 
@@ -117,6 +193,7 @@ static void handleGo(Board& board, const std::string& line) {
         else if (token == "btime")    { ss >> btime; }
         else if (token == "winc")     { ss >> winc; }
         else if (token == "binc")     { ss >> binc; }
+        else if (token == "infinite") { infinite = true; }
         else if (token == "perft")    { perftMode = true; ss >> perftDepth; }
     }
 
@@ -145,11 +222,13 @@ static void handleGo(Board& board, const std::string& line) {
 
     // Depth: explicit "go depth N" wins. With a time limit, search as deep as
     // time allows; with neither, fall back to a fixed depth of 6.
+    // "go infinite" ignores every limit and runs until "stop".
+    if (infinite) { depth = 64; timeLimit = softLimit = -1; }
     if (depth <= 0) depth = (timeLimit >= 0) ? 64 : 6;
 
     // Book move, unless it would repeat a position or replay or reverse one of
     // the last six game moves
-    Move best = bookProbe(board);
+    Move best = (g_ownBook && !infinite) ? bookProbe(board) : NULL_MOVE;
     if (!best.isNull()) {
         board.makeMove(best);
         uint64_t newHash = board.zobristHash;
@@ -178,6 +257,10 @@ static void handleGo(Board& board, const std::string& line) {
 
     setGameMoves(g_gameMoves);
     best = iterativeDeepening(board, depth, timeLimit, softLimit);
+    // UCI: no bestmove for "go infinite" before "stop", even if the search has
+    // nothing left to do (a mate was found, or the maximum depth was reached).
+    while (infinite && !searchStopped())
+        std::this_thread::sleep_for(std::chrono::milliseconds(2));
     std::cout << "bestmove " << moveToString(best) << "\n";
 }
 
@@ -290,10 +373,9 @@ void uciLoop() {
     else
         std::cerr << "info string No NNUE found, using handcrafted eval\n";
 
-    std::string line;
-    while (std::getline(std::cin, line)) {
-        if (line.empty()) continue;
-
+    CommandReader input;
+    for (;;) {
+        const std::string line = input.next();
         std::istringstream ss(line);
         std::string cmd;
         ss >> cmd;
@@ -301,6 +383,7 @@ void uciLoop() {
         if (cmd == "uci") {
             std::cout << "id name MyEngine\n";
             std::cout << "id author Me\n";
+            std::cout << "option name OwnBook type check default true\n";
             std::cout << "option name UseNNUE type check default true\n";
             std::cout << "option name EvalFile type string default nn.bin\n";
             std::cout << "option name Threads type spin default 1 min 1 max 256\n";
@@ -314,12 +397,16 @@ void uciLoop() {
         } else if (cmd == "position") {
             handlePosition(board, line);
         } else if (cmd == "go") {
+            input.searchStarts();
             handleGo(board, line);
+            std::cout.flush();
+            input.searchFinished();
         } else if (cmd == "setoption") {
             // "setoption name X value Y"; neither may contain spaces
             std::string tok, name, value;
             ss >> tok >> name >> tok >> value;
-            if (name == "UseNNUE") nnueSetEnabled(value == "true");
+            if (name == "OwnBook") g_ownBook = (value == "true");
+            else if (name == "UseNNUE") nnueSetEnabled(value == "true");
             else if (name == "EvalFile") {
                 if (nnueLoad(value))
                     std::cout << "info string NNUE loaded: " << value << "\n";

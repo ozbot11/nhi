@@ -10,6 +10,15 @@
 Move iterativeDeepening(Board& board, int maxDepth, int timeLimitMs = -1,
                         int softLimitMs = -1);
 
+// Stopping from another thread. Searches are numbered, so that a stop sent for
+// one search can never end a later one: stopSearch(n) ends search n and all
+// earlier ones, also when search n has not started yet. A search that was given
+// no number (bench) can't be stopped.
+constexpr uint64_t UNNUMBERED_SEARCH = ~0ULL;
+void setSearchNumber(uint64_t n);
+void stopSearch(uint64_t n);
+bool searchStopped();
+
 // Number of search threads (default 1). Clears what the threads had learned.
 void setSearchThreads(int n);
 
