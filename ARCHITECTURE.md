@@ -99,7 +99,9 @@ Captures and promotions only, skipping captures with SEE < 0. TT entries of any 
 
 ### Draws
 
-A move into a position already seen, in the game or on the search path, scores -10 for the side making it. One earlier occurrence is enough. The search does not know the fifty-move rule or insufficient material.
+A move into a position already seen, in the game or on the search path, scores -10 for the side making it. One earlier occurrence is enough.
+
+A position scores 0 once 50 moves have passed without a capture or pawn move, unless the side to move is checkmated, and when neither side can ever mate: bare kings, one minor piece in all, or only bishops on one colour.
 
 ### Transposition table
 
@@ -113,7 +115,7 @@ Self-play at 8+0.08 on a Ryzen 9950X3D: 4 threads scored +144 ± 20 Elo against 
 
 ### Time
 
-With a clock, the soft limit is `time / 25 + 3/4 * increment` and the hard limit is `min(4 * soft, time / 4 + increment, time - 30 ms)`. The soft limit is scaled by 0.6 to 1.4 according to how long the best move has been stable, and no iteration starts after it. The hard limit stops the search mid-iteration. `movetime` sets only a hard limit.
+With a clock, the soft limit is `time / 25 + 3/4 * increment` and the hard limit is `min(4 * soft, time / 4 + increment, time - overhead)`, where the overhead is the `Move Overhead` option. With `movestogo` below 24, 25 becomes `movestogo + 1`, and with `movestogo` below 4, 4 becomes `movestogo`. The soft limit is scaled by 0.6 to 1.4 according to how long the best move has been stable, and no iteration starts after it. The hard limit stops the search mid-iteration. `movetime` sets only a hard limit.
 
 Commands are read on a separate input thread, while the search stays on the main thread. Searches are numbered, and `stop` ends the latest one read so far, so it works even before that search has started and can never end a later one. Depth 1 always finishes.
 

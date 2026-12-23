@@ -41,8 +41,9 @@ At startup the engine reports on stderr whether it found them.
 | `EvalFile` | `nn.bin` | Loads another network. The path must not contain spaces. |
 | `Threads` | 1 | Search threads. Best set to the number of physical cores you can spare. |
 | `Hash` | 16 | Transposition table size in MB, rounded down to a power of two. Raise it along with `Threads`. |
+| `Move Overhead` | 30 | Milliseconds kept back when playing on a clock, for delays outside the engine. Raise it when playing over a network. |
 
-`go` accepts `depth`, `movetime`, `wtime`/`btime`/`winc`/`binc`, `infinite` and `perft N`. Without a depth or a time it searches to depth 6. `go infinite` never uses the book and runs until `stop`. `stop`, `isready` and `quit` work during a search; other commands wait until it ends. When commands are piped in, `quit` therefore cuts a running search short, while the end of the input lets it finish. Pondering is not supported.
+`go` accepts `depth`, `movetime`, `wtime`/`btime`/`winc`/`binc`/`movestogo`, `infinite` and `perft N`. Without a depth or a time it searches to depth 6. `go infinite` never uses the book and runs until `stop`. `stop`, `isready` and `quit` work during a search; other commands wait until it ends. When commands are piped in, `quit` therefore cuts a running search short, while the end of the input lets it finish. Pondering is not supported.
 
 Commands outside the UCI standard:
 

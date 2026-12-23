@@ -63,6 +63,12 @@ namespace TT {
 
     void prefetch(uint64_t key) { __builtin_prefetch(&g_table[key & (g_size - 1)]); }
 
+    int hashfull() {
+        int n = 0;
+        for (size_t i = 0; i < 1000; ++i) n += g_table[i].data.load(std::memory_order_relaxed) != 0;
+        return n;
+    }
+
     void clear() {
         for (size_t i = 0; i < g_size; ++i) {
             g_table[i].data.store(0, std::memory_order_relaxed);

@@ -28,6 +28,9 @@ namespace TT {
     // Start loading the entry for `key` into the cache.
     void prefetch(uint64_t key);
 
+    // Share of the table in use, in permille, from a sample.
+    int hashfull();
+
     void clear();
 
     // Resize to the largest power of two entries that fits in `mb`, and clear.

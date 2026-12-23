@@ -22,6 +22,7 @@
 
 static std::vector<std::pair<int,int>> g_gameMoves;
 static bool g_ownBook = true;
+static int  g_moveOverhead = 30;   // ms kept back on the clock for GUI and OS delays
 
 // Input thread
 // Commands are read on their own thread, so that "stop", "quit" and "isready"
@@ -182,6 +183,7 @@ static void handleGo(Board& board, const std::string& line) {
     int movetime    = -1;
     int wtime       = -1, btime = -1;
     int winc        = 0,  binc  = 0;
+    int movestogo   = 0;    // 0 = the rest of the game on this clock
     bool infinite   = false;
     bool perftMode  = false;
     int perftDepth  = 1;
@@ -193,6 +195,7 @@ static void handleGo(Board& board, const std::string& line) {
         else if (token == "btime")    { ss >> btime; }
         else if (token == "winc")     { ss >> winc; }
         else if (token == "binc")     { ss >> binc; }
+        else if (token == "movestogo") { ss >> movestogo; }
         else if (token == "infinite") { infinite = true; }
         else if (token == "perft")    { perftMode = true; ss >> perftDepth; }
     }
@@ -203,19 +206,22 @@ static void handleGo(Board& board, const std::string& line) {
         return;
     }
 
-    // Time management: a soft limit (don't start another iteration) around
-    // 1/25 of the remaining time plus most of the increment, and a hard limit
-    // (abort the search) of up to 4x that, never more than a quarter of the
-    // clock, with a small safety margin.
+    // Time management: a soft limit (don't start another iteration) of 1/25 of
+    // the remaining time plus most of the increment, and a hard limit (abort the
+    // search) of up to 4x that, never more than a quarter of the clock. With
+    // fewer than 25 moves to the next time control, the clock is split between
+    // those moves instead.
     int timeLimit = movetime;
     int softLimit = -1;
     if (timeLimit < 0) {
         int myTime = board.whiteToMove ? wtime : btime;
         int myInc  = board.whiteToMove ? winc  : binc;
         if (myTime > 0) {
-            softLimit = myTime / 25 + myInc * 3 / 4;
-            timeLimit = std::min(softLimit * 4, myTime / 4 + myInc);
-            timeLimit = std::max(1, std::min(timeLimit, myTime - 30));
+            const int moves = movestogo > 0 ? std::min(movestogo + 1, 25) : 25;
+            const int share = movestogo > 0 ? std::min(movestogo, 4) : 4;
+            softLimit = myTime / moves + myInc * 3 / 4;
+            timeLimit = std::min(softLimit * 4, myTime / share + myInc);
+            timeLimit = std::max(1, std::min(timeLimit, myTime - g_moveOverhead));
             softLimit = std::min(softLimit, timeLimit);
         }
     }
@@ -388,6 +394,7 @@ void uciLoop() {
             std::cout << "option name EvalFile type string default nn.bin\n";
             std::cout << "option name Threads type spin default 1 min 1 max 256\n";
             std::cout << "option name Hash type spin default 16 min 1 max 65536\n";
+            std::cout << "option name Move Overhead type spin default 30 min 0 max 5000\n";
             std::cout << "uciok\n";
         } else if (cmd == "isready") {
             std::cout << "readyok\n";
@@ -402,9 +409,11 @@ void uciLoop() {
             std::cout.flush();
             input.searchFinished();
         } else if (cmd == "setoption") {
-            // "setoption name X value Y"; neither may contain spaces
+            // "setoption name X value Y"; only the name may contain spaces
             std::string tok, name, value;
-            ss >> tok >> name >> tok >> value;
+            ss >> tok;
+            while (ss >> tok && tok != "value") name += (name.empty() ? "" : " ") + tok;
+            ss >> value;
             if (name == "OwnBook") g_ownBook = (value == "true");
             else if (name == "UseNNUE") nnueSetEnabled(value == "true");
             else if (name == "EvalFile") {
@@ -414,6 +423,8 @@ void uciLoop() {
                     std::cout << "info string could not load " << value << "\n";
             } else if (name == "Threads") {
                 setSearchThreads(std::max(1, std::min(256, std::atoi(value.c_str()))));
+            } else if (name == "Move Overhead") {
+                g_moveOverhead = std::max(0, std::min(5000, std::atoi(value.c_str())));
             } else if (name == "Hash") {
                 if (!TT::resize(std::max(1, std::min(65536, std::atoi(value.c_str())))))
                     std::cout << "info string not enough memory for Hash " << value << "\n";

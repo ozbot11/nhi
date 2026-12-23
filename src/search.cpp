@@ -12,6 +12,7 @@
 #include <cstring>
 #include <iostream>
 #include <memory>
+#include <string>
 #include <sstream>
 #include <thread>
 #include <vector>
@@ -34,6 +35,9 @@ static constexpr int MAX_PLY = 64;
 #endif
 #ifndef USE_CORR_HIST
 #define USE_CORR_HIST 1        // correct the static eval by past errors
+#endif
+#ifndef USE_DRAW_RULES
+#define USE_DRAW_RULES 1       // fifty-move rule and insufficient material
 #endif
 #ifndef USE_RAZORING
 #define USE_RAZORING 1         // hopeless at low depth: only try captures
@@ -183,6 +187,11 @@ struct Worker {
     int      rootDepth = 0;
     bool     timesUp   = false;
 
+    // Principal variation found below each ply of the current path
+    Move     pv[MAX_PLY + 1][MAX_PLY + 1];
+    int      pvLen[MAX_PLY + 1] = {};
+    int      selDepth = 0;               // deepest ply reached in this iteration
+
     // Only this thread writes it; the main thread reads it for UCI info
     std::atomic<uint64_t> nodes{0};
 
@@ -227,6 +236,14 @@ private:
     void countNode() {
         nodes.store(nodes.load(std::memory_order_relaxed) + 1, std::memory_order_relaxed);
     }
+    // m is the new best move at this ply; the line below it follows
+    void updatePV(int ply, const Move& m) {
+        pv[ply][0] = m;
+        const int n = std::min(pvLen[ply + 1], MAX_PLY);
+        std::copy(pv[ply + 1], pv[ply + 1] + n, pv[ply] + 1);
+        pvLen[ply] = n + 1;
+    }
+    std::string pvString(Board& board, int depth) const;
     bool shouldStop() const {
         if (id != 0) return g_stop.load(std::memory_order_relaxed);
         // Always finish depth 1, so that even an instant stop gives a real move
@@ -324,10 +341,22 @@ void Worker::orderMoves(MoveList& moves, const Board& board,
     for (size_t i = 0; i < moves.size(); ++i) pickNext(moves, scores, i);
 }
 
+// Neither side can ever mate: bare kings, one minor piece in all, or only
+// bishops that all stand on one colour.
+static bool insufficientMaterial(const Board& b) {
+    if (b.bb[WP] | b.bb[BP] | b.bb[WR] | b.bb[BR] | b.bb[WQ] | b.bb[BQ]) return false;
+    const uint64_t knights = b.bb[WN] | b.bb[BN], bishops = b.bb[WB] | b.bb[BB];
+    if (__builtin_popcountll(knights | bishops) <= 1) return true;
+    constexpr uint64_t DARK = 0xAA55AA55AA55AA55ULL;
+    return !knights && (!(bishops & DARK) || !(bishops & ~DARK));
+}
+
 // Captures and promotions only. In check it still stands pat: searching all
 // evasions here tested at -9.5 Elo.
 int Worker::quiescence(Board& board, int alpha, int beta, int ply) {
     countNode();
+    if (ply > selDepth) selDepth = ply;
+    if (USE_DRAW_RULES && insufficientMaterial(board)) return 0;
 
     // Any stored depth will do: it is at least as deep as this search
     TTEntry tte;
@@ -369,6 +398,7 @@ int Worker::quiescence(Board& board, int alpha, int beta, int ply) {
 int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
                             bool inNullMove, int ply, int extLeft) {
     countNode();
+    pvLen[ply] = 0;
 
     if (ply >= MAX_PLY) return quiescence(board, alpha, beta, ply);
 
@@ -381,6 +411,12 @@ int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
     if ((ply & 3) == 0 && shouldStop()) {
         timesUp = true;
         return 0;
+    }
+
+    // Draws by rule. Mate on the last of the fifty moves still counts.
+    if (USE_DRAW_RULES) {
+        if (insufficientMaterial(board)) return 0;
+        if (board.halfMoveClock >= 100 && (!inCheck || !generateMoves(board).empty())) return 0;
     }
 
     if (depth <= 0) return quiescence(board, alpha, beta, ply);
@@ -524,6 +560,7 @@ int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
             const int s = alphaBetaSearch(board, (depth - 1) / 2 - inCheck, sBeta - 1, sBeta,
                                           inNullMove, ply, extLeft);
             excluded[ply] = NULL_MOVE;
+            pvLen[ply] = 0;
             if (timesUp) return 0;
             if (s < sBeta)            extension = 1;
             else if (sBeta >= beta)   return beta;     // multi-cut: another move also beats beta
@@ -546,7 +583,12 @@ int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
                 score = -10;
                 board.undoMove();
                 if (score >= beta) return beta;
-                if (score > alpha) { alpha = score; bestMove = m; }
+                if (score > alpha) {
+                    alpha = score;
+                    bestMove = m;
+                    pvLen[ply + 1] = 0;
+                    if (isPV) updatePV(ply, m);
+                }
                 ++moveIdx;
                 continue;
             }
@@ -624,6 +666,7 @@ int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
         if (score > alpha) {
             alpha    = score;
             bestMove = m;
+            if (isPV) updatePV(ply, m);
         }
         ++moveIdx;
     }
@@ -678,6 +721,7 @@ int Worker::searchRoot(Board& board, MoveList& moves, int depth,
         int score;
         if (countGameRepetitions(board.zobristHash) > 0) {
             score = -10;
+            pvLen[1] = 0;
         } else if (idx == 0) {
             score = -alphaBetaSearch(board, depth - 1, -beta, -alpha, false, 1, extBudget);
         } else {
@@ -693,6 +737,7 @@ int Worker::searchRoot(Board& board, MoveList& moves, int depth,
             if (score > alpha) {
                 alpha = score;
                 best  = m;
+                updatePV(0, m);
             }
         }
         if (score >= beta) break;
@@ -703,6 +748,37 @@ int Worker::searchRoot(Board& board, MoveList& moves, int depth,
         std::rotate(moves.begin(), it, it + 1);
     }
     return bestScore;
+}
+
+// The expected line of play, for UCI. A PV cut short by an exact TT score is
+// continued from the TT, up to `depth` moves and stopping at a repetition.
+std::string Worker::pvString(Board& board, int depth) const {
+    MoveList line;
+    if (pvLen[0] > 0 && pv[0][0] == bestMove)
+        for (int i = 0; i < pvLen[0]; ++i) line.push_back(pv[0][i]);
+    else
+        line.push_back(bestMove);
+
+    std::string out;
+    size_t made = 0;
+    std::vector<uint64_t> seen = {board.zobristHash};
+    for (size_t i = 0; i < line.size(); ++i) {
+        const Move m = line[i];
+        MoveList legal = generateMoves(board);
+        if (std::find(legal.begin(), legal.end(), m) == legal.end()) break;
+        out += (made ? " " : "") + moveToString(m);
+        board.makeMove(m);
+        ++made;
+        if (std::find(seen.begin(), seen.end(), board.zobristHash) != seen.end() ||
+            countGameRepetitions(board.zobristHash) > 0) break;
+        seen.push_back(board.zobristHash);
+        TTEntry tte;
+        if (i + 1 == line.size() && (int)line.size() < depth &&
+            TT::probe(board.zobristHash, tte) && tte.flag == TT_EXACT && !tte.bestMove.isNull())
+            line.push_back(tte.bestMove);
+    }
+    while (made-- > 0) board.undoMove();
+    return out;
 }
 
 // Helper threads skip some depths, each in its own pattern, so that the threads
@@ -747,6 +823,7 @@ void Worker::run(Board& board, int maxDepth, int softLimitMs) {
     for (int depth = 1; depth <= maxDepth; ++depth) {
         if (skipDepth(id, depth)) continue;
         rootDepth = depth;
+        selDepth  = 0;
         orderMoves(moves, board, prevBest, 0);
 
         // Aspiration window around the previous iteration's score; widen on
@@ -793,7 +870,7 @@ void Worker::run(Board& board, int maxDepth, int softLimitMs) {
         if (id == 0 && !g_silent) {
             const uint64_t total = lastSearchNodes();
             std::ostringstream out;
-            out << "info depth " << depth << " score ";
+            out << "info depth " << depth << " seldepth " << std::max(depth, selDepth) << " score ";
             if (score >= MATE_BOUND)
                 out << "mate " << (MATE_SCORE - score + 1) / 2;
             else if (score <= -MATE_BOUND)
@@ -801,8 +878,8 @@ void Worker::run(Board& board, int maxDepth, int softLimitMs) {
             else
                 out << "cp " << score;
             out << " nodes " << total << " time " << ms
-                      << " nps " << (ms > 0 ? total * 1000 / ms : total)
-                      << " pv " << moveToString(bestMove) << "\n";
+                << " nps " << (ms > 0 ? total * 1000 / ms : total)
+                << " hashfull " << TT::hashfull() << " pv " << pvString(board, depth) << "\n";
             // One write per line: the input thread may print too
             std::cout << out.str() << std::flush;
         }
