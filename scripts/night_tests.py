@@ -1,12 +1,13 @@
-"""Test search features one after another with SPRT, only during the night.
+"""Test search features one after another with SPRT, up to a time limit.
 
 Usage:
-  night_tests.py --work DIR --net nn.bin [--until 07:00] [--conc 28] [--tc 8+0.08]
+  night_tests.py --work DIR --net nn.bin --features USE_A,USE_B [--until 07:00] [--conc 28] [--tc 8+0.08]
 
-Each feature in FEATURES is a compile-time switch in src/search.cpp. A feature
+Each feature is a compile-time switch in src/search.cpp; switches not listed keep
+their defaults. A feature
 is tested against the build with every feature accepted so far, and stays on
-only if its SPRT accepts it. A last match compares the result with all switches
-off. At --until the running match is stopped; its games are thrown away and
+only if its SPRT accepts it. A last match compares the result with all listed
+switches off. At --until the running match is stopped; its games are thrown away and
 that test starts again the next time the script runs. Verdicts are kept in
 DIR/state.json, logs in DIR/*.log. Uncommitted changes to src/ between nights
 would mix versions, so the script refuses to continue if src/ changed.
@@ -24,18 +25,19 @@ import subprocess
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FEATURES = ["USE_TT_KEEP_MOVE", "USE_CONT_HIST", "USE_CONT_HIST_LMR", "USE_SINGULAR"]
 NEEDS = {"USE_CONT_HIST_LMR": "USE_CONT_HIST"}
 
 p = argparse.ArgumentParser()
 p.add_argument("--work", required=True)
 p.add_argument("--net", required=True)
+p.add_argument("--features", required=True, help="comma-separated switches, in test order")
 p.add_argument("--until", default="07:00", help="local time to stop at")
 p.add_argument("--conc", type=int, default=28)
 p.add_argument("--tc", default="8+0.08")
 p.add_argument("--max-games", type=int, default=20000)
 p.add_argument("--cxxflags", default="-O3 -march=native")
 args = p.parse_args()
+FEATURES = args.features.split(",")
 
 work = os.path.abspath(args.work)
 os.makedirs(work, exist_ok=True)
@@ -45,12 +47,18 @@ deadline = now.replace(hour=h, minute=m, second=0, microsecond=0)
 if deadline <= now:
     deadline += datetime.timedelta(days=1)
 
+search_src = open(os.path.join(REPO, "src", "search.cpp")).read()
+for f in FEATURES:
+    if f"#ifndef {f}\n" not in search_src:
+        sys.exit(f"no switch {f} in src/search.cpp")
+
 sources = sorted(glob.glob(os.path.join(REPO, "src", "*")))
 digest = hashlib.sha256(b"".join(open(f, "rb").read() for f in sources)).hexdigest()
 state_path = os.path.join(work, "state.json")
-state = json.load(open(state_path)) if os.path.exists(state_path) else {"src": digest, "verdicts": {}}
-if state["src"] != digest:
-    sys.exit("src/ changed since these tests started; use a new --work directory")
+state = json.load(open(state_path)) if os.path.exists(state_path) else {
+    "src": digest, "features": FEATURES, "verdicts": {}}
+if state["src"] != digest or state.get("features") != FEATURES:
+    sys.exit("src/ or the feature list changed since these tests started; use a new --work directory")
 
 
 def save():

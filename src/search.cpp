@@ -32,6 +32,12 @@ static constexpr int MAX_PLY = 64;
 #ifndef USE_SINGULAR
 #define USE_SINGULAR 1         // singular extensions + multi-cut
 #endif
+#ifndef USE_CORR_HIST
+#define USE_CORR_HIST 1        // correct the static eval by past errors
+#endif
+#ifndef USE_RAZORING
+#define USE_RAZORING 1         // hopeless at low depth: only try captures
+#endif
 
 // History heuristic: quiet move scores by [piece][to], kept in
 // (-HISTORY_MAX, HISTORY_MAX) by a "gravity" update: big values move less, so
@@ -56,6 +62,18 @@ static void updateContHist(ContHist* c, int piece, int to, int bonus) {
     int h = (*c)[piece][to];
     updateHistory(h, bonus);
     (*c)[piece][to] = (int16_t)h;
+}
+
+// Correction history: how far search results were from the static eval in earlier
+// positions with the same pawn structure, a running average in 1/256 centipawns.
+static constexpr int CORR_SIZE  = 1 << 14;
+static constexpr int CORR_GRAIN = 256;
+static constexpr int CORR_MAX   = 64 * CORR_GRAIN;
+
+static size_t pawnIndex(const Board& board) {
+    uint64_t h = board.bb[WP] * 0x9E3779B97F4A7C15ULL ^ board.bb[BP] * 0xC2B2AE3D27D4EB4FULL;
+    h ^= h >> 32;
+    return (h * 0xD6E8FEB86659FD93ULL) >> 50;   // top 14 bits
 }
 
 // Late move reductions by [depth][move number]
@@ -153,6 +171,7 @@ struct Worker {
     int      history[13][64] = {};
     Move     counter[13][64];            // quiet move that refuted [piece][to] last time
     ContHist contHist[13][64] = {};
+    int      corrHist[2][CORR_SIZE] = {};  // [side to move][pawn structure]
 
     uint64_t searchStack[MAX_PLY * 2];   // positions along the current path, by ply
     // Static eval at each ply of the current path (-INF_SCORE when in check),
@@ -176,6 +195,19 @@ struct Worker {
         EvalEntry& e = evalCache[(board.zobristHash >> 32) & (EVAL_CACHE - 1)];
         if (e.key != board.zobristHash) e = {board.zobristHash, evaluate(board)};
         return e.eval;
+    }
+
+    // Static eval for the search: the evaluation plus its learned correction
+    int staticEvalOf(const Board& board) {
+        const int e = cachedEval(board);
+        if (!USE_CORR_HIST) return e;
+        return e + corrHist[board.sideToMove()][pawnIndex(board)] / CORR_GRAIN;
+    }
+    void updateCorrection(const Board& board, int depth, int error) {
+        int& c = corrHist[board.sideToMove()][pawnIndex(board)];
+        const int w = std::min(depth + 1, 16);
+        error = std::max(-CORR_MAX, std::min(CORR_MAX, error * CORR_GRAIN));
+        c = (c * (256 - w) + error * w) / 256;
     }
 
     // Result: last finished iteration
@@ -307,7 +339,7 @@ int Worker::quiescence(Board& board, int alpha, int beta, int ply) {
             return s;
     }
 
-    int standPat = cachedEval(board);
+    int standPat = staticEvalOf(board);
     if (standPat >= beta) return beta;
     if (standPat > alpha) alpha = standPat;
 
@@ -386,7 +418,7 @@ int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
     if (depth >= 4 && ttMove.isNull() && !singularSearch) --depth;
 
     const int staticEval = inCheck ? -INF_SCORE
-                         : singularSearch ? evalStack[ply] : cachedEval(board);
+                         : singularSearch ? evalStack[ply] : staticEvalOf(board);
     evalStack[ply] = staticEval;
     // "Improving": our static eval is better than at our previous move
     const bool improving = !inCheck && ply >= 2 && evalStack[ply - 2] != -INF_SCORE &&
@@ -398,13 +430,15 @@ int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
         staticEval - 80 * (depth - improving) >= beta)
         return staticEval;
 
-    MoveList moves = generateMoves(board);
-    if (moves.empty()) {
-        return inCheck ? -MATE_SCORE + ply : 0;  // prefer shorter mates
+    // Razoring. Far below alpha at low depth: unless a capture helps, give up here.
+    if (USE_RAZORING && !isPV && !inCheck && !singularSearch && depth <= 3 &&
+        std::abs(alpha) < MATE_BOUND && staticEval + 250 * depth + 100 <= alpha) {
+        const int q = quiescence(board, alpha, beta, ply);
+        if (q <= alpha) return q;
     }
 
     // Null move pruning, only with a piece left besides pawns and the king
-    // (zugzwang)
+    // (zugzwang). Done before generating moves, which a cutoff here saves.
     if (!inNullMove && !singularSearch && !isPV && !inCheck && depth >= 3 && staticEval >= beta) {
         int b0 = (us == WHITE) ? WN : BN;   // knight, bishop, rook, queen follow
         bool hasNonPawn = (board.bb[b0] | board.bb[b0 + 1] |
@@ -431,6 +465,11 @@ int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
 
             if (!timesUp && score >= beta) return beta;
         }
+    }
+
+    MoveList moves = generateMoves(board);
+    if (moves.empty()) {
+        return inCheck ? -MATE_SCORE + ply : 0;  // prefer shorter mates
     }
 
     // Countermove for the last move played (the piece now standing on its 'to').
@@ -553,8 +592,11 @@ int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
         if (timesUp) return 0;
 
         if (score >= beta) {
-            if (!singularSearch)
+            if (!singularSearch) {
                 TT::store(board.zobristHash, depth, scoreToTT(beta, ply), TT_LOWERBOUND, m);
+                if (USE_CORR_HIST && !inCheck && isQuiet && beta > staticEval && beta < MATE_BOUND)
+                    updateCorrection(board, depth, beta - staticEval);
+            }
             if (isQuiet && ply < MAX_PLY) {
                 if (!(m == killers[ply][0])) {
                     killers[ply][1] = killers[ply][0];
@@ -589,6 +631,11 @@ int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
     if (singularSearch) return alpha;
 
     uint8_t flag = (alpha > origAlpha) ? TT_EXACT : TT_UPPERBOUND;
+    // The result says how wrong the static eval was, unless it is only a bound on
+    // the wrong side or came from a capture the eval can't foresee.
+    if (USE_CORR_HIST && !inCheck && std::abs(alpha) < MATE_BOUND &&
+        (flag == TT_EXACT ? board.squares[bestMove.to] == EMPTY : alpha < staticEval))
+        updateCorrection(board, depth, alpha - staticEval);
     if (USE_TT_KEEP_MOVE && bestMove.isNull()) bestMove = ttMove;
     TT::store(board.zobristHash, depth, scoreToTT(alpha, ply), flag, bestMove);
     return alpha;
@@ -605,6 +652,7 @@ void Worker::clear() {
             counter[p][sq] = NULL_MOVE;
         }
     std::memset(contHist, 0, sizeof contHist);
+    std::memset(corrHist, 0, sizeof corrHist);
 }
 
 void clearSearchState() {

@@ -38,14 +38,19 @@ From depth 4, each iteration starts with a window of ±25 cp around the previous
 
 ### Order of work at a node
 
-Depth is in plies. "Improving" means that the static evaluation is higher than two plies earlier.
+Depth is in plies. "Improving" means that the static evaluation is higher than two plies earlier. The static evaluation used by the search includes the correction history below.
 
 1. **Check extension.** A node in check is searched one ply deeper. There is no budget: every such node is extended, and `MAX_PLY` (64) bounds the recursion. The `extLeft` parameter is left over from an earlier budget and has no effect.
 2. **Transposition table.** An entry of sufficient depth returns its score or narrows the window.
 3. **Internal iterative reduction.** One ply less at depth ≥ 4 without a TT move.
 4. **Reverse futility pruning.** Non-PV, not in check, depth ≤ 8: return the static evaluation if it is at least `80 * (depth - improving)` above beta.
-5. **Null move.** Non-PV, not in check, depth ≥ 3, static evaluation ≥ beta, and a piece other than pawns and king on the board. The reduction is `R = 3 + depth / 3`, and the null move is searched to `depth - 1 - R`. Only two null moves in a row are forbidden.
-6. **Move loop**, with the pruning, extensions and reductions below.
+5. **Razoring.** Non-PV, not in check, depth ≤ 3, and static evaluation `+ 250 * depth + 100` ≤ alpha: run the quiescence search and return its score if it stays at or below alpha.
+6. **Null move.** Non-PV, not in check, depth ≥ 3, static evaluation ≥ beta, and a piece other than pawns and king on the board. The reduction is `R = 3 + depth / 3`, and the null move is searched to `depth - 1 - R`. Only two null moves in a row are forbidden.
+7. **Move loop**, with the pruning, extensions and reductions below.
+
+### Correction history
+
+For each side to move and pawn structure (a 14-bit hash), a running average of how far search results were from the static evaluation, limited to ±64 centipawns. It is added to the static evaluation. Nodes in check, and nodes whose best move is a capture, don't update it.
 
 ### Shallow pruning
 
@@ -65,7 +70,7 @@ At depth ≥ 8, the TT move is tested if its entry is at most 3 plies shallower 
 - Otherwise, if `sBeta >= beta`: a second move also beats beta, so the node returns beta (multi-cut).
 - Otherwise, if `ttScore >= beta`: the TT move is reduced by one ply.
 
-The verification search skips the TT probe and store, null move, reverse futility pruning and internal iterative reduction. It also runs the check extension again, so the caller subtracts one ply when in check. Singular tests stop at ply `2 * rootDepth` to prevent runaway extensions.
+The verification search skips the TT probe and store, null move, razoring, reverse futility pruning and internal iterative reduction. It also runs the check extension again, so the caller subtracts one ply when in check. Singular tests stop at ply `2 * rootDepth` to prevent runaway extensions.
 
 ### Late move reductions
 
