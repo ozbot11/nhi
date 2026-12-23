@@ -101,41 +101,52 @@ struct AccMeta {
     PerspKey key[2];
     bool ok[2] = { false, false };
 };
-static std::vector<AccMeta> g_meta(1024);
-static int16_t* g_accData = nullptr;
-static size_t   g_accCap  = 0;      // entries allocated
-static int      g_accH    = 0;      // width the buffer was allocated for
+struct NnueStack {
+    std::vector<AccMeta> meta = std::vector<AccMeta>(1024);
+    int16_t* accData = nullptr;
+    size_t   accCap  = 0;      // entries allocated
+    int      accH    = 0;      // width the buffer was allocated for
+    ~NnueStack() { std::free(accData); }
+};
+
+// Each search thread works on its own stack; the main thread has this one.
+static NnueStack g_mainStack;
+static thread_local NnueStack* t_stack = &g_mainStack;
+
+NnueStack* nnueNewStack()             { return new NnueStack; }
+void nnueFreeStack(NnueStack* s)      { delete s; }
+void nnueUseStack(NnueStack* s)       { t_stack = s ? s : &g_mainStack; }
 
 static void allocAcc(size_t cap) {
     const size_t bytes = ((cap * 2 * (size_t)g_H * sizeof(int16_t)) + 63) / 64 * 64;
     int16_t* p = static_cast<int16_t*>(std::aligned_alloc(64, bytes));
-    if (g_accData && g_accH == g_H)
-        std::memcpy(p, g_accData, g_accCap * 2 * (size_t)g_H * sizeof(int16_t));
-    std::free(g_accData);
-    g_accData = p;
-    g_accCap  = cap;
-    g_accH    = g_H;
+    if (t_stack->accData && t_stack->accH == g_H)
+        std::memcpy(p, t_stack->accData, t_stack->accCap * 2 * (size_t)g_H * sizeof(int16_t));
+    std::free(t_stack->accData);
+    t_stack->accData = p;
+    t_stack->accCap  = cap;
+    t_stack->accH    = g_H;
 }
 
 static inline int16_t* accPtr(size_t i, int c) {
-    return g_accData + (i * 2 + (size_t)c) * (size_t)g_H;
+    return t_stack->accData + (i * 2 + (size_t)c) * (size_t)g_H;
 }
 
 static void ensureSize(size_t i) {
-    if (i < g_accCap && g_accH == g_H) return;
-    size_t cap = std::max<size_t>(1024, g_accCap);
+    if (i < t_stack->accCap && t_stack->accH == g_H) return;
+    size_t cap = std::max<size_t>(1024, t_stack->accCap);
     while (cap <= i) cap *= 2;
     allocAcc(cap);
-    if (g_meta.size() < cap) g_meta.resize(cap);
+    if (t_stack->meta.size() < cap) t_stack->meta.resize(cap);
 }
 
 void nnueResetAccumulators() {
-    for (auto& m : g_meta) m.ok[0] = m.ok[1] = false;
+    for (auto& m : t_stack->meta) m.ok[0] = m.ok[1] = false;
 }
 
 void nnueOnMakeMove(size_t newIndex) {
-    if (newIndex >= g_meta.size()) g_meta.resize(std::max(newIndex + 1, g_meta.size() * 2));
-    g_meta[newIndex].ok[0] = g_meta[newIndex].ok[1] = false;
+    if (newIndex >= t_stack->meta.size()) t_stack->meta.resize(std::max(newIndex + 1, t_stack->meta.size() * 2));
+    t_stack->meta[newIndex].ok[0] = t_stack->meta[newIndex].ok[1] = false;
 }
 
 // The hot loops are templates on the width HT, so for the common widths the
@@ -160,8 +171,8 @@ static void refreshT(const Board& board, size_t i, int c) {
         const int16_t* w = row<HT>(featureIndex(c, key, board.squares[sq], sq));
         for (int j = 0; j < H; ++j) dst[j] += w[j];
     }
-    g_meta[i].key[c] = key;
-    g_meta[i].ok[c]  = true;
+    t_stack->meta[i].key[c] = key;
+    t_stack->meta[i].ok[c]  = true;
 }
 
 // The key perspective c has after move u, given the key before it.
@@ -177,7 +188,7 @@ static inline PerspKey keyAfter(int c, const PerspKey& before, const UndoInfo& u
 template <int HT>
 static void applyDeltaT(size_t from, size_t to, const UndoInfo& u, int c) {
     const int H = width<HT>();
-    const PerspKey key = g_meta[from].key[c];
+    const PerspKey key = t_stack->meta[from].key[c];
     const int16_t* src = accPtr(from, c);
     int16_t* dst = accPtr(to, c);
     const int16_t* r0 = row<HT>(featureIndex(c, key, (Piece)u.nnRemPiece[0], u.nnRemSq[0]));
@@ -198,8 +209,8 @@ static void applyDeltaT(size_t from, size_t to, const UndoInfo& u, int c) {
             for (int j = 0; j < H; ++j) dst[j] += w[j];
         }
     }
-    g_meta[to].key[c] = key;
-    g_meta[to].ok[c]  = true;
+    t_stack->meta[to].key[c] = key;
+    t_stack->meta[to].ok[c]  = true;
 }
 
 // Make perspective c of entry board.history.size() valid, reusing the
@@ -207,15 +218,15 @@ static void applyDeltaT(size_t from, size_t to, const UndoInfo& u, int c) {
 template <int HT>
 static void updatePerspective(const Board& board, int c) {
     const size_t i = board.history.size();
-    if (g_meta[i].ok[c]) return;
+    if (t_stack->meta[i].ok[c]) return;
 
     // Walk back to a computed ancestor; past ~16 plies a refresh is cheaper.
     size_t j = i;
-    while (j > 0 && !g_meta[j].ok[c] && i - j < 16) --j;
-    if (!g_meta[j].ok[c]) { refreshT<HT>(board, i, c); return; }
+    while (j > 0 && !t_stack->meta[j].ok[c] && i - j < 16) --j;
+    if (!t_stack->meta[j].ok[c]) { refreshT<HT>(board, i, c); return; }
 
     // Any bucket/mirror change on the way means a refresh anyway.
-    PerspKey key = g_meta[j].key[c];
+    PerspKey key = t_stack->meta[j].key[c];
     for (size_t k = j + 1; k <= i; ++k) {
         PerspKey next = keyAfter(c, key, board.history[k - 1]);
         if (!(next == key)) { refreshT<HT>(board, i, c); return; }

@@ -153,12 +153,8 @@ void Board::makeMove(const Move& m) {
     auto nnAdd = [&](Piece p, int sq) { ui.nnAddPiece[ui.nnAdded]   = p; ui.nnAddSq[ui.nnAdded++]   = (uint8_t)sq; };
     nnRem(moving, m.from);
 
-    // Hash out the old en passant file and castling rights; the new ones are
-    // hashed in below.
     if (enPassantSquare >= 0)
         zobristHash ^= Zobrist::epKeys[fileOf(enPassantSquare)];
-    for (int i = 0; i < 4; ++i)
-        if (castlingRights[i]) zobristHash ^= Zobrist::castleKeys[i];
 
     zobristHash ^= Zobrist::pieceKeys[moving][m.from];
 
@@ -217,18 +213,22 @@ void Board::makeMove(const Move& m) {
         zobristHash ^= Zobrist::epKeys[fileOf(enPassantSquare)];
 
     // A move from or to a king or rook home square loses the matching rights
-    auto revoke = [&](int sq) {
-        if (sq == E1) { castlingRights[CR_WK] = false; castlingRights[CR_WQ] = false; }
-        if (sq == E8) { castlingRights[CR_BK] = false; castlingRights[CR_BQ] = false; }
-        if (sq == H1) castlingRights[CR_WK] = false;
-        if (sq == A1) castlingRights[CR_WQ] = false;
-        if (sq == H8) castlingRights[CR_BK] = false;
-        if (sq == A8) castlingRights[CR_BQ] = false;
+    // Rights lost when a piece leaves or lands on a king or rook home square
+    auto revoke = [&](int right) {
+        if (castlingRights[right]) {
+            castlingRights[right] = false;
+            zobristHash ^= Zobrist::castleKeys[right];
+        }
     };
-    revoke(m.from);
-    revoke(m.to);
-    for (int i = 0; i < 4; ++i)
-        if (castlingRights[i]) zobristHash ^= Zobrist::castleKeys[i];
+    constexpr uint64_t HOME = 1ULL << A1 | 1ULL << E1 | 1ULL << H1 |
+                              1ULL << A8 | 1ULL << E8 | 1ULL << H8;
+    if (((1ULL << m.from) | (1ULL << m.to)) & HOME)
+        for (int sq : {(int)m.from, (int)m.to}) {
+            if (sq == E1 || sq == H1) revoke(CR_WK);
+            if (sq == E1 || sq == A1) revoke(CR_WQ);
+            if (sq == E8 || sq == H8) revoke(CR_BK);
+            if (sq == E8 || sq == A8) revoke(CR_BQ);
+        }
 
     if (moving == WP || moving == BP || ui.captured != EMPTY)
         halfMoveClock = 0;

@@ -1,14 +1,18 @@
 #include "search.h"
 #include "movegen.h"
 #include "eval.h"
+#include "nnue.h"
 #include "tt.h"
 #include "zobrist.h"
 #include "uci.h"
 #include <algorithm>
+#include <atomic>
 #include <chrono>
 #include <cmath>
 #include <cstring>
 #include <iostream>
+#include <memory>
+#include <thread>
 #include <vector>
 
 static constexpr int MAX_PLY = 64;
@@ -28,14 +32,10 @@ static constexpr int MAX_PLY = 64;
 #define USE_SINGULAR 1         // singular extensions + multi-cut
 #endif
 
-// Two killer moves per ply
-static Move g_killers[MAX_PLY][2];
-
 // History heuristic: quiet move scores by [piece][to], kept in
 // (-HISTORY_MAX, HISTORY_MAX) by a "gravity" update: big values move less, so
 // old information fades.
 static constexpr int HISTORY_MAX = 16384;
-static int g_history[13][64];
 
 static void updateHistory(int& h, int bonus) {
     h += bonus - h * std::abs(bonus) / HISTORY_MAX;
@@ -45,15 +45,6 @@ static void updateHistory(int& h, int bonus) {
 // [piece][to], i.e. how well a move follows up the move one ply ago (the
 // opponent's) or two plies ago (our own). Both use the same table.
 using ContHist = int16_t[13][64];
-static ContHist g_contHist[13][64];
-
-// Move made at each ply of the current path (EMPTY for a null move)
-static struct { Piece piece; int to; } g_moveStack[MAX_PLY + 1];
-
-static ContHist* contHistAt(int ply) {
-    if (!USE_CONT_HIST || ply < 0 || g_moveStack[ply].piece == EMPTY) return nullptr;
-    return &g_contHist[g_moveStack[ply].piece][g_moveStack[ply].to];
-}
 
 static int contHistScore(const ContHist* c1, const ContHist* c2, int piece, int to) {
     return (c1 ? (*c1)[piece][to] : 0) + (c2 ? (*c2)[piece][to] : 0);
@@ -66,12 +57,6 @@ static void updateContHist(ContHist* c, int piece, int to, int bonus) {
     (*c)[piece][to] = (int16_t)h;
 }
 
-static Move g_excluded[MAX_PLY + 1];  // move left out of the search at this ply
-static int  g_rootDepth = 0;
-
-// Countermove heuristic: the quiet move that refuted [piece][to] last time
-static Move g_counter[13][64];
-
 // Late move reductions by [depth][move number]
 static int g_lmr[64][64];
 static struct LmrInit {
@@ -82,14 +67,16 @@ static struct LmrInit {
     }
 } g_lmrInit;
 
-// Repetition detection: g_gameHashes holds the game up to and including the
-// root, g_searchStack the current search path, indexed by ply.
+// Repetition detection: the game up to and including the root. Only read during
+// the search, so all threads share it.
 static std::vector<uint64_t> g_gameHashes;
-static uint64_t g_searchStack[MAX_PLY * 2];
+static size_t g_firstReversible = 0;  // index in g_gameHashes: older ones can't repeat
 
-// Static eval at each ply of the current path (-INF_SCORE when in check),
-// to tell whether the side to move is doing better than two plies ago.
-static int g_evalStack[MAX_PLY + 1];
+static int countGameRepetitions(uint64_t h) {
+    int n = 0;
+    for (size_t i = g_firstReversible; i < g_gameHashes.size(); ++i) n += g_gameHashes[i] == h;
+    return n;
+}
 
 // Set by setGameMoves but not read by the search
 static std::vector<std::pair<int,int>> g_gameMoveHistory;
@@ -102,7 +89,7 @@ void setGameMoves(const std::vector<std::pair<int,int>>& moves) {
 using Clock = std::chrono::steady_clock;
 static Clock::time_point g_startTime;
 static int               g_timeLimitMs = -1;
-static bool              g_timesUp     = false;
+static std::atomic<bool> g_stop{false};   // the main thread is done: helpers stop
 
 static bool isTimesUp() {
     if (g_timeLimitMs < 0) return false;
@@ -111,11 +98,8 @@ static bool isTimesUp() {
     return elapsed >= g_timeLimitMs;
 }
 
-static uint64_t g_nodes = 0;
-static bool     g_silent = false;
-
+static bool g_silent = false;
 void setSearchSilent(bool silent) { g_silent = silent; }
-uint64_t lastSearchNodes() { return g_nodes; }
 
 // Mate scores are stored as "mate in N plies from this node" in the TT, and as
 // "mate in N plies from the root" everywhere else, so they stay correct when a
@@ -149,13 +133,100 @@ static int pieceTypeIdx(Piece p) {
     return 0;
 }
 
+// Everything one thread changes while it searches. Threads share only the
+// transposition table (Lazy SMP): what one finds there, the others can use.
+struct Worker {
+    const int id;                        // 0 = main thread
+    NnueStack* nnStack = nullptr;        // helpers only
+
+    Move     killers[MAX_PLY][2];
+    int      history[13][64] = {};
+    Move     counter[13][64];            // quiet move that refuted [piece][to] last time
+    ContHist contHist[13][64] = {};
+
+    uint64_t searchStack[MAX_PLY * 2];   // positions along the current path, by ply
+    // Static eval at each ply of the current path (-INF_SCORE when in check),
+    // to tell whether the side to move is doing better than two plies ago.
+    int      evalStack[MAX_PLY + 1];
+    // Move made at each ply of the current path (EMPTY for a null move)
+    struct { Piece piece; int to; } moveStack[MAX_PLY + 1];
+    Move     excluded[MAX_PLY + 1];      // singular search: move left out at this ply
+    int      rootDepth = 0;
+    bool     timesUp   = false;
+
+    // Only this thread writes it; the main thread reads it for UCI info
+    std::atomic<uint64_t> nodes{0};
+
+    // Evaluations of recent positions, so that coming back to one is free
+    struct EvalEntry { uint64_t key; int eval; };
+    static constexpr size_t EVAL_CACHE = 1 << 14;
+    std::vector<EvalEntry> evalCache = std::vector<EvalEntry>(EVAL_CACHE);
+
+    int cachedEval(const Board& board) {
+        EvalEntry& e = evalCache[(board.zobristHash >> 32) & (EVAL_CACHE - 1)];
+        if (e.key != board.zobristHash) e = {board.zobristHash, evaluate(board)};
+        return e.eval;
+    }
+
+    // Result: last finished iteration
+    Move bestMove;
+    int  bestScore      = -INF_SCORE;
+    int  completedDepth = 0;
+
+    explicit Worker(int id_) : id(id_) { if (id) nnStack = nnueNewStack(); }
+    ~Worker() { if (nnStack) nnueFreeStack(nnStack); }
+    Worker(const Worker&) = delete;
+    Worker& operator=(const Worker&) = delete;
+
+    void clear();
+    void run(Board& board, int maxDepth, int softLimitMs);
+
+private:
+    void countNode() {
+        nodes.store(nodes.load(std::memory_order_relaxed) + 1, std::memory_order_relaxed);
+    }
+    bool shouldStop() const {
+        return id == 0 ? isTimesUp() : g_stop.load(std::memory_order_relaxed);
+    }
+    ContHist* contHistAt(int ply) {
+        if (!USE_CONT_HIST || ply < 0 || moveStack[ply].piece == EMPTY) return nullptr;
+        return &contHist[moveStack[ply].piece][moveStack[ply].to];
+    }
+    int  scoreMoveForOrdering(const Board& board, const Move& m, const Move& ttMove, int ply,
+                              const Move& counterMove, const ContHist* c1, const ContHist* c2) const;
+    void scoreMoves(const MoveList& moves, int* scores,
+                    const Board& board, const Move& ttMove, int ply,
+                    const Move& counterMove = NULL_MOVE,
+                    const ContHist* c1 = nullptr, const ContHist* c2 = nullptr) const;
+    void orderMoves(MoveList& moves, const Board& board, const Move& ttMove, int ply) const;
+    int  quiescence(Board& board, int alpha, int beta, int ply);
+    int  alphaBetaSearch(Board& board, int depth, int alpha, int beta,
+                         bool inNullMove, int ply, int extLeft);
+    int  searchRoot(Board& board, MoveList& moves, int depth,
+                    int alpha, int beta, Move& best);
+};
+
+// Worker 0 runs on the caller's thread; the others get a thread per search and
+// keep their history tables between searches.
+static std::vector<std::unique_ptr<Worker>> makeWorkers(int n) {
+    std::vector<std::unique_ptr<Worker>> v;
+    for (int i = 0; i < n; ++i) v.push_back(std::make_unique<Worker>(i));
+    return v;
+}
+static std::vector<std::unique_ptr<Worker>> g_workers = makeWorkers(1);
+
+uint64_t lastSearchNodes() {
+    uint64_t n = 0;
+    for (const auto& w : g_workers) n += w->nodes.load(std::memory_order_relaxed);
+    return n;
+}
+
 // Order: TT move, winning/equal captures (MVV-LVA), quiet promotions,
 // killers, countermove, other quiets by history, losing captures.
-static int scoreMoveForOrdering(const Board& board, const Move& m,
-                                const Move& ttMove, int ply,
-                                const Move& counter = NULL_MOVE,
-                                const ContHist* c1 = nullptr,
-                                const ContHist* c2 = nullptr) {
+int Worker::scoreMoveForOrdering(const Board& board, const Move& m,
+                                 const Move& ttMove, int ply,
+                                 const Move& counterMove,
+                                 const ContHist* c1, const ContHist* c2) const {
     if (m == ttMove) return 1000000;
 
     Piece victim = board.squares[m.to];
@@ -170,30 +241,29 @@ static int scoreMoveForOrdering(const Board& board, const Move& m,
     if (m.promotion != EMPTY) return 90000;
 
     if (ply >= 0 && ply < MAX_PLY) {
-        if (m == g_killers[ply][0]) return 80000;
-        if (m == g_killers[ply][1]) return 79000;
+        if (m == killers[ply][0]) return 80000;
+        if (m == killers[ply][1]) return 79000;
     }
-    if (m == counter) return 78000;
+    if (m == counterMove) return 78000;
 
     Piece p = board.squares[m.from];
     if (p != EMPTY && p < 13) {
-        return g_history[(int)p][(int)m.to] + contHistScore(c1, c2, p, m.to);
+        return history[(int)p][(int)m.to] + contHistScore(c1, c2, p, m.to);
     }
     return 0;
 }
 
 // Score every move once; the search then picks the best remaining move each
 // step (cheaper than a full sort when a cutoff comes early).
-static void scoreMoves(const std::vector<Move>& moves, std::vector<int>& scores,
-                       const Board& board, const Move& ttMove, int ply,
-                       const Move& counter = NULL_MOVE,
-                       const ContHist* c1 = nullptr, const ContHist* c2 = nullptr) {
-    scores.resize(moves.size());
+void Worker::scoreMoves(const MoveList& moves, int* scores,
+                        const Board& board, const Move& ttMove, int ply,
+                        const Move& counterMove,
+                        const ContHist* c1, const ContHist* c2) const {
     for (size_t i = 0; i < moves.size(); ++i)
-        scores[i] = scoreMoveForOrdering(board, moves[i], ttMove, ply, counter, c1, c2);
+        scores[i] = scoreMoveForOrdering(board, moves[i], ttMove, ply, counterMove, c1, c2);
 }
 
-static void pickNext(std::vector<Move>& moves, std::vector<int>& scores, size_t i) {
+static void pickNext(MoveList& moves, int* scores, size_t i) {
     size_t best = i;
     for (size_t j = i + 1; j < moves.size(); ++j)
         if (scores[j] > scores[best]) best = j;
@@ -203,34 +273,35 @@ static void pickNext(std::vector<Move>& moves, std::vector<int>& scores, size_t 
     }
 }
 
-static void orderMoves(std::vector<Move>& moves, const Board& board,
-                       const Move& ttMove, int ply) {
-    std::vector<int> scores;
+void Worker::orderMoves(MoveList& moves, const Board& board,
+                        const Move& ttMove, int ply) const {
+    int scores[MoveList::MAX];
     scoreMoves(moves, scores, board, ttMove, ply);
     for (size_t i = 0; i < moves.size(); ++i) pickNext(moves, scores, i);
 }
 
 // Captures and promotions only. In check it still stands pat: searching all
 // evasions here tested at -9.5 Elo.
-static int quiescence(Board& board, int alpha, int beta, int ply) {
-    ++g_nodes;
+int Worker::quiescence(Board& board, int alpha, int beta, int ply) {
+    countNode();
 
     // Any stored depth will do: it is at least as deep as this search
-    if (TTEntry* tte = TT::probe(board.zobristHash)) {
-        int s = scoreFromTT(tte->score, ply);
-        if (tte->flag == TT_EXACT ||
-            (tte->flag == TT_LOWERBOUND && s >= beta) ||
-            (tte->flag == TT_UPPERBOUND && s <= alpha))
+    TTEntry tte;
+    if (TT::probe(board.zobristHash, tte)) {
+        int s = scoreFromTT(tte.score, ply);
+        if (tte.flag == TT_EXACT ||
+            (tte.flag == TT_LOWERBOUND && s >= beta) ||
+            (tte.flag == TT_UPPERBOUND && s <= alpha))
             return s;
     }
 
-    int standPat = evaluate(board);
+    int standPat = cachedEval(board);
     if (standPat >= beta) return beta;
     if (standPat > alpha) alpha = standPat;
 
-    std::vector<Move> moves = generateMoves(board, true);  // captures + promotions
+    MoveList moves = generateMoves(board, true);  // captures + promotions
     // Without MVV-LVA ordering the quiescence tree explodes
-    std::vector<int> scores;
+    int scores[MoveList::MAX];
     scoreMoves(moves, scores, board, NULL_MOVE, -1);
     for (size_t i = 0; i < moves.size(); ++i) {
         pickNext(moves, scores, i);
@@ -238,6 +309,7 @@ static int quiescence(Board& board, int alpha, int beta, int ply) {
         if (m.promotion == EMPTY && !seeGE(board, m, 0)) continue;
 
         board.makeMove(m);
+        TT::prefetch(board.zobristHash);
         int score = -quiescence(board, -beta, -alpha, ply + 1);
         board.undoMove();
 
@@ -250,9 +322,9 @@ static int quiescence(Board& board, int alpha, int beta, int ply) {
 // Principal variation search, fail-hard except where the TT or reverse futility
 // pruning returns a score directly. extLeft is unused: it was once a budget
 // for check extensions, and is only passed on to the recursive calls.
-static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
-                           bool inNullMove, int ply, int extLeft) {
-    ++g_nodes;
+int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
+                            bool inNullMove, int ply, int extLeft) {
+    countNode();
 
     if (ply >= MAX_PLY) return quiescence(board, alpha, beta, ply);
 
@@ -262,37 +334,37 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
     bool inCheck = isInCheck(board, us);
     if (inCheck) ++depth;
 
-    if (g_timeLimitMs >= 0 && (ply & 3) == 0 && isTimesUp()) {
-        g_timesUp = true;
+    if ((ply & 3) == 0 && shouldStop()) {
+        timesUp = true;
         return 0;
     }
 
     if (depth <= 0) return quiescence(board, alpha, beta, ply);
 
-    g_searchStack[ply] = board.zobristHash;
+    searchStack[ply] = board.zobristHash;
 
     int origAlpha = alpha;
     const bool isPV = beta - alpha > 1;
 
     // Set while a singular search at this node asks "how good is the position
     // without the TT move?"; its result must not reach the TT.
-    const Move excluded = g_excluded[ply];
-    const bool singularSearch = !excluded.isNull();
+    const Move excludedMove = excluded[ply];
+    const bool singularSearch = !excludedMove.isNull();
 
     Move ttMove = NULL_MOVE;
     int  ttDepth = -1, ttScore = 0;
     uint8_t ttFlag = TT_UPPERBOUND;
-    TTEntry* tte = singularSearch ? nullptr : TT::probe(board.zobristHash);
-    if (tte) {
-        ttMove  = tte->bestMove;
-        ttDepth = tte->depth;
-        ttFlag  = tte->flag;
-        ttScore = scoreFromTT(tte->score, ply);
-        if ((int)tte->depth >= depth) {
-            int s = scoreFromTT(tte->score, ply);
-            if (tte->flag == TT_EXACT)      return s;
-            if (tte->flag == TT_LOWERBOUND) { if (s > alpha) alpha = s; }
-            if (tte->flag == TT_UPPERBOUND) { if (s < beta)  beta  = s; }
+    TTEntry tte;
+    if (!singularSearch && TT::probe(board.zobristHash, tte)) {
+        ttMove  = tte.bestMove;
+        ttDepth = tte.depth;
+        ttFlag  = tte.flag;
+        ttScore = scoreFromTT(tte.score, ply);
+        if (tte.depth >= depth) {
+            int s = scoreFromTT(tte.score, ply);
+            if (tte.flag == TT_EXACT)      return s;
+            if (tte.flag == TT_LOWERBOUND) { if (s > alpha) alpha = s; }
+            if (tte.flag == TT_UPPERBOUND) { if (s < beta)  beta  = s; }
             if (alpha >= beta) return s;
         }
     }
@@ -301,11 +373,12 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
     // important, and a shallower search fills the TT for next time.
     if (depth >= 4 && ttMove.isNull() && !singularSearch) --depth;
 
-    const int staticEval = inCheck ? -INF_SCORE : evaluate(board);
-    g_evalStack[ply] = staticEval;
+    const int staticEval = inCheck ? -INF_SCORE
+                         : singularSearch ? evalStack[ply] : cachedEval(board);
+    evalStack[ply] = staticEval;
     // "Improving": our static eval is better than at our previous move
-    const bool improving = !inCheck && ply >= 2 && g_evalStack[ply - 2] != -INF_SCORE &&
-                           staticEval > g_evalStack[ply - 2];
+    const bool improving = !inCheck && ply >= 2 && evalStack[ply - 2] != -INF_SCORE &&
+                           staticEval > evalStack[ply - 2];
 
     // Reverse futility pruning. Far enough above beta at low depth: assume the
     // opponent can't catch up.
@@ -313,7 +386,7 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
         staticEval - 80 * (depth - improving) >= beta)
         return staticEval;
 
-    std::vector<Move> moves = generateMoves(board);
+    MoveList moves = generateMoves(board);
     if (moves.empty()) {
         return inCheck ? -MATE_SCORE + ply : 0;  // prefer shorter mates
     }
@@ -333,7 +406,7 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
                 board.enPassantSquare = -1;
             }
 
-            g_moveStack[ply] = {EMPTY, 0};
+            moveStack[ply] = {EMPTY, 0};
             const int R = 3 + depth / 3;
             int score = -alphaBetaSearch(board, depth - 1 - R, -beta, -beta + 1,
                                          true, ply + 1, extLeft);
@@ -344,7 +417,7 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
             if (oldEP >= 0)
                 board.zobristHash ^= Zobrist::epKeys[fileOf(oldEP)];
 
-            if (!g_timesUp && score >= beta) return beta;
+            if (!timesUp && score >= beta) return beta;
         }
     }
 
@@ -355,11 +428,11 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
     if (!board.history.empty()) {
         prevTo    = board.history.back().move.to;
         prevPiece = board.squares[prevTo];
-        if (prevPiece != EMPTY) counterMove = g_counter[prevPiece][prevTo];
+        if (prevPiece != EMPTY) counterMove = counter[prevPiece][prevTo];
     }
     ContHist* const cont1 = contHistAt(ply - 1);
     ContHist* const cont2 = contHistAt(ply - 2);
-    std::vector<int> scores;
+    int scores[MoveList::MAX];
     scoreMoves(moves, scores, board, ttMove, ply, counterMove, cont1, cont2);
     Move  quietsTried[64];
     Piece quietPieces[64];
@@ -371,7 +444,7 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
     for (size_t mi = 0; mi < moves.size(); ++mi) {
         pickNext(moves, scores, mi);
         const Move m = moves[mi];
-        if (singularSearch && m == excluded) continue;
+        if (singularSearch && m == excludedMove) continue;
         bool isQuiet = (board.squares[m.to] == EMPTY && !m.isEnPassant
                         && m.promotion == EMPTY);
         Piece movingPiece = board.squares[m.from];
@@ -393,31 +466,31 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
         int extension = 0;
         if (USE_SINGULAR && !singularSearch && m == ttMove && depth >= 8 &&
             ttDepth >= depth - 3 && ttFlag != TT_UPPERBOUND &&
-            std::abs(ttScore) < MATE_BOUND && ply < 2 * g_rootDepth) {
+            std::abs(ttScore) < MATE_BOUND && ply < 2 * rootDepth) {
             const int sBeta = ttScore - 2 * depth;
-            g_excluded[ply] = m;
+            excluded[ply] = m;
             // The callee adds the check extension again, so take it off here
             const int s = alphaBetaSearch(board, (depth - 1) / 2 - inCheck, sBeta - 1, sBeta,
                                           inNullMove, ply, extLeft);
-            g_excluded[ply] = NULL_MOVE;
-            if (g_timesUp) return 0;
+            excluded[ply] = NULL_MOVE;
+            if (timesUp) return 0;
             if (s < sBeta)            extension = 1;
             else if (sBeta >= beta)   return beta;     // multi-cut: another move also beats beta
             else if (ttScore >= beta) extension = -1;  // not singular, likely cutoff anyway
         }
         const int newDepth = depth - 1 + extension;
 
-        g_moveStack[ply] = {movingPiece, m.to};
+        moveStack[ply] = {movingPiece, m.to};
         board.makeMove(m);
+        TT::prefetch(board.zobristHash);
 
         // A position already seen in the game or on the search path counts as a
         // repetition, scored a little below a draw for the side repeating.
         int score;
         {
             uint64_t h = board.zobristHash;
-            int reps = 0;
-            for (uint64_t gh : g_gameHashes) if (gh == h) ++reps;
-            for (int p = ply - 1; p >= 0; p -= 2) if (g_searchStack[p] == h) ++reps;
+            int reps = countGameRepetitions(h);
+            for (int p = ply - 1; p >= 0; p -= 2) if (searchStack[p] == h) ++reps;
             if (reps >= 1) {
                 score = -10;
                 board.undoMove();
@@ -441,9 +514,9 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
                 reduction = g_lmr[std::min(depth, 63)][std::min(moveIdx, 63)];
                 if (isPV) --reduction;
                 if (!improving) ++reduction;
-                if (m == g_killers[ply][0] || m == g_killers[ply][1]) --reduction;
+                if (m == killers[ply][0] || m == killers[ply][1]) --reduction;
                 if (isInCheck(board, board.sideToMove())) --reduction;
-                int hist = g_history[(int)movingPiece][(int)m.to];
+                int hist = history[(int)movingPiece][(int)m.to];
                 if (USE_CONT_HIST_LMR) hist += contHistScore(cont1, cont2, movingPiece, m.to);
                 reduction -= hist / 8192;
                 reduction = std::max(0, std::min(reduction, depth - 2));
@@ -452,12 +525,12 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
             score = -alphaBetaSearch(board, newDepth - reduction, -alpha - 1, -alpha,
                                      false, ply + 1, extLeft);
 
-            if (!g_timesUp && score > alpha && reduction > 0) {
+            if (!timesUp && score > alpha && reduction > 0) {
                 score = -alphaBetaSearch(board, newDepth, -alpha - 1, -alpha,
                                          false, ply + 1, extLeft);
             }
 
-            if (!g_timesUp && score > alpha && score < beta) {
+            if (!timesUp && score > alpha && score < beta) {
                 score = -alphaBetaSearch(board, newDepth, -beta, -alpha,
                                          false, ply + 1, extLeft);
             }
@@ -465,28 +538,28 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
 
         board.undoMove();
 
-        if (g_timesUp) return 0;
+        if (timesUp) return 0;
 
         if (score >= beta) {
             if (!singularSearch)
                 TT::store(board.zobristHash, depth, scoreToTT(beta, ply), TT_LOWERBOUND, m);
             if (isQuiet && ply < MAX_PLY) {
-                if (!(m == g_killers[ply][0])) {
-                    g_killers[ply][1] = g_killers[ply][0];
-                    g_killers[ply][0] = m;
+                if (!(m == killers[ply][0])) {
+                    killers[ply][1] = killers[ply][0];
+                    killers[ply][0] = m;
                 }
                 // Reward the cutoff move, penalise the quiets tried before it
                 const int bonus = std::min(1500, 150 * depth);
-                updateHistory(g_history[(int)movingPiece][(int)m.to], bonus);
+                updateHistory(history[(int)movingPiece][(int)m.to], bonus);
                 updateContHist(cont1, movingPiece, m.to, bonus);
                 updateContHist(cont2, movingPiece, m.to, bonus);
                 for (int q = 0; q < nQuiets; ++q) {
                     const int qp = quietPieces[q], qt = quietsTried[q].to;
-                    updateHistory(g_history[qp][qt], -bonus);
+                    updateHistory(history[qp][qt], -bonus);
                     updateContHist(cont1, qp, qt, -bonus);
                     updateContHist(cont2, qp, qt, -bonus);
                 }
-                if (prevPiece != EMPTY) g_counter[prevPiece][prevTo] = m;
+                if (prevPiece != EMPTY) counter[prevPiece][prevTo] = m;
             }
             return beta;
         }
@@ -509,46 +582,51 @@ static int alphaBetaSearch(Board& board, int depth, int alpha, int beta,
     return alpha;
 }
 
-void clearSearchState() {
-    TT::clear();
+void Worker::clear() {
     for (int i = 0; i < MAX_PLY; ++i) {
-        g_killers[i][0] = NULL_MOVE;
-        g_killers[i][1] = NULL_MOVE;
+        killers[i][0] = NULL_MOVE;
+        killers[i][1] = NULL_MOVE;
     }
     for (int p = 0; p < 13; ++p)
         for (int sq = 0; sq < 64; ++sq) {
-            g_history[p][sq] = 0;
-            g_counter[p][sq] = NULL_MOVE;
+            history[p][sq] = 0;
+            counter[p][sq] = NULL_MOVE;
         }
-    std::memset(g_contHist, 0, sizeof g_contHist);
+    std::memset(contHist, 0, sizeof contHist);
 }
+
+void clearSearchState() {
+    TT::clear();
+    for (auto& w : g_workers) w->clear();
+}
+
+void setSearchThreads(int n) { g_workers = makeWorkers(std::max(1, n)); }
 
 // Searches every root move inside (alpha, beta). Returns the best score
 // (fail-soft) and sets best to the best move if one beat alpha.
-static int searchRoot(Board& board, std::vector<Move>& moves, int depth,
-                      int alpha, int beta, Move& best) {
+int Worker::searchRoot(Board& board, MoveList& moves, int depth,
+                       int alpha, int beta, Move& best) {
     constexpr int extBudget = 1;  // unused, see alphaBetaSearch
     int bestScore = -INF_SCORE;
     for (size_t idx = 0; idx < moves.size(); ++idx) {
         const Move m = moves[idx];
-        g_moveStack[0] = {board.squares[m.from], m.to};
+        moveStack[0] = {board.squares[m.from], m.to};
         board.makeMove(m);
+        TT::prefetch(board.zobristHash);
 
         // Entering a position seen before in the game: score as a slight loss
         int score;
-        bool isRep = false;
-        for (uint64_t gh : g_gameHashes) if (gh == board.zobristHash) { isRep = true; break; }
-        if (isRep) {
+        if (countGameRepetitions(board.zobristHash) > 0) {
             score = -10;
         } else if (idx == 0) {
             score = -alphaBetaSearch(board, depth - 1, -beta, -alpha, false, 1, extBudget);
         } else {
             score = -alphaBetaSearch(board, depth - 1, -alpha - 1, -alpha, false, 1, extBudget);
-            if (!g_timesUp && score > alpha && score < beta)
+            if (!timesUp && score > alpha && score < beta)
                 score = -alphaBetaSearch(board, depth - 1, -beta, -alpha, false, 1, extBudget);
         }
         board.undoMove();
-        if (g_timesUp) return bestScore;
+        if (timesUp) return bestScore;
 
         if (score > bestScore) {
             bestScore = score;
@@ -567,41 +645,48 @@ static int searchRoot(Board& board, std::vector<Move>& moves, int depth,
     return bestScore;
 }
 
-Move iterativeDeepening(Board& board, int maxDepth, int timeLimitMs, int softLimitMs) {
-    g_startTime   = Clock::now();
-    g_timeLimitMs = timeLimitMs;
-    g_timesUp     = false;
-    g_nodes       = 0;
+// Helper threads skip some depths, each in its own pattern, so that the threads
+// spread over different depths instead of repeating the same work.
+static bool skipDepth(int id, int depth) {
+    static const int SIZE[20]  = {1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4};
+    static const int PHASE[20] = {0, 1, 0, 1, 2, 3, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 6, 7};
+    if (id == 0) return false;
+    const int i = (id - 1) % 20;
+    return ((depth + PHASE[i]) / SIZE[i]) % 2 != 0;
+}
 
-    g_gameHashes.clear();
-    for (const auto& u : board.history)
-        g_gameHashes.push_back(u.zobristHash);
-    g_gameHashes.push_back(board.zobristHash);
+void Worker::run(Board& board, int maxDepth, int softLimitMs) {
+    timesUp        = false;
+    std::fill(evalCache.begin(), evalCache.end(), EvalEntry{0, 0});  // the network may have changed
+    bestMove       = NULL_MOVE;
+    bestScore      = -INF_SCORE;
+    completedDepth = 0;
     for (int i = 0; i <= MAX_PLY; ++i) {
-        g_evalStack[i] = -INF_SCORE;
-        g_excluded[i]  = NULL_MOVE;
+        evalStack[i] = -INF_SCORE;
+        excluded[i]  = NULL_MOVE;
     }
 
     for (int i = 0; i < MAX_PLY; ++i) {
-        g_killers[i][0] = NULL_MOVE;
-        g_killers[i][1] = NULL_MOVE;
+        killers[i][0] = NULL_MOVE;
+        killers[i][1] = NULL_MOVE;
     }
     // Quiet history carries over from the last move at half weight, continuation
     // history and countermoves in full; ucinewgame clears them.
     for (int p = 0; p < 13; ++p)
         for (int sq = 0; sq < 64; ++sq)
-            g_history[p][sq] /= 2;
+            history[p][sq] /= 2;
 
-    Move bestMove = NULL_MOVE;
     Move prevBest = NULL_MOVE;
     int  prevScore = 0;
     int  stableIters = 0;  // iterations the best move has stayed the same
 
-    std::vector<Move> moves = generateMoves(board);
-    if (moves.empty()) return NULL_MOVE;
+    MoveList moves = generateMoves(board);
+    if (moves.empty()) return;
+    bestMove = moves[0];
 
     for (int depth = 1; depth <= maxDepth; ++depth) {
-        g_rootDepth = depth;
+        if (skipDepth(id, depth)) continue;
+        rootDepth = depth;
         orderMoves(moves, board, prevBest, 0);
 
         // Aspiration window around the previous iteration's score; widen on
@@ -617,10 +702,10 @@ Move iterativeDeepening(Board& board, int maxDepth, int timeLimitMs, int softLim
         for (;;) {
             Move passBest = NULL_MOVE;
             score = searchRoot(board, moves, depth, alpha, beta, passBest);
-            if (g_timesUp) {
+            if (timesUp) {
                 // A fail-high move from the unfinished pass is still better.
                 if (!passBest.isNull() && score >= beta) bestMove = passBest;
-                return bestMove.isNull() ? moves[0] : bestMove;
+                return;
             }
             if (score <= alpha) {
                 beta  = (alpha + beta) / 2;
@@ -640,10 +725,13 @@ Move iterativeDeepening(Board& board, int maxDepth, int timeLimitMs, int softLim
         stableIters = (depth > 1 && bestMove == prevBest) ? stableIters + 1 : 0;
         prevBest  = bestMove;
         prevScore = score;
+        bestScore = score;
+        completedDepth = depth;
 
         auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
             Clock::now() - g_startTime).count();
-        if (!g_silent) {
+        if (id == 0 && !g_silent) {
+            const uint64_t total = lastSearchNodes();
             std::cout << "info depth " << depth << " score ";
             if (score >= MATE_BOUND)
                 std::cout << "mate " << (MATE_SCORE - score + 1) / 2;
@@ -651,18 +739,18 @@ Move iterativeDeepening(Board& board, int maxDepth, int timeLimitMs, int softLim
                 std::cout << "mate " << -(MATE_SCORE + score) / 2;
             else
                 std::cout << "cp " << score;
-            std::cout << " nodes " << g_nodes << " time " << ms
-                      << " nps " << (ms > 0 ? g_nodes * 1000 / ms : g_nodes)
+            std::cout << " nodes " << total << " time " << ms
+                      << " nps " << (ms > 0 ? total * 1000 / ms : total)
                       << " pv " << moveToString(bestMove) << "\n";
         }
 
         // A forced mate was found; searching deeper won't change the move.
         if (score >= MATE_BOUND || score <= -MATE_BOUND) break;
 
-        if (timeLimitMs >= 0 && isTimesUp()) break;
+        if (shouldStop()) break;
 
         // Soft limit: a stable best move needs less time, a changing one more
-        if (softLimitMs >= 0) {
+        if (id == 0 && softLimitMs >= 0) {
             double scale = stableIters >= 4 ? 0.6 : stableIters >= 2 ? 0.85
                          : stableIters == 0 ? 1.4 : 1.0;
             auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
@@ -670,6 +758,43 @@ Move iterativeDeepening(Board& board, int maxDepth, int timeLimitMs, int softLim
             if (elapsed >= softLimitMs * scale) break;
         }
     }
+}
 
-    return bestMove;
+Move iterativeDeepening(Board& board, int maxDepth, int timeLimitMs, int softLimitMs) {
+    g_startTime   = Clock::now();
+    g_timeLimitMs = timeLimitMs;
+    g_stop        = false;
+
+    g_gameHashes.clear();
+    for (const auto& u : board.history)
+        g_gameHashes.push_back(u.zobristHash);
+    g_gameHashes.push_back(board.zobristHash);
+    // A capture or pawn move can't be undone, so only positions since then matter
+    const size_t reversible = (size_t)std::max(0, board.halfMoveClock) + 1;
+    g_firstReversible = g_gameHashes.size() > reversible ? g_gameHashes.size() - reversible : 0;
+
+    for (auto& w : g_workers) w->nodes = 0;
+
+    // Copy the board for every helper before the main thread starts to change it
+    std::vector<Board> boards(g_workers.size() - 1, board);
+    std::vector<std::thread> threads;
+    for (size_t i = 1; i < g_workers.size(); ++i)
+        threads.emplace_back([w = g_workers[i].get(), &b = boards[i - 1], maxDepth] {
+            nnueUseStack(w->nnStack);
+            nnueResetAccumulators();
+            w->run(b, maxDepth, -1);
+        });
+
+    g_workers[0]->run(board, maxDepth, softLimitMs);
+    g_stop = true;
+    for (auto& t : threads) t.join();
+
+    // Take a helper's move if it searched at least as deep and scored better,
+    // or deeper and no worse.
+    const Worker* best = g_workers[0].get();
+    for (const auto& w : g_workers)
+        if ((w->completedDepth >  best->completedDepth && w->bestScore >= best->bestScore) ||
+            (w->completedDepth >= best->completedDepth && w->bestScore >  best->bestScore))
+            best = w.get();
+    return best->bestMove;
 }

@@ -3,9 +3,8 @@
 #include <cstddef>
 #include <string>
 
-// Load a network file (format in nnue.cpp). Returns false if it is missing or
-// malformed (the current network stays) or if its weights are too large to
-// quantize (no network is loaded then).
+// Load a network file (format in nnue.cpp). If the file is missing or malformed,
+// returns false and keeps the current network, if any.
 bool nnueLoad(const std::string& path);
 
 // True if a network is loaded and NNUE is enabled.
@@ -18,6 +17,13 @@ void nnueSetEnabled(bool on);
 // makeMove with the new history size. Cheap: they only mark entries stale.
 void nnueResetAccumulators();
 void nnueOnMakeMove(size_t newIndex);
+
+// Accumulators of one search thread. A thread other than the main one must
+// call nnueUseStack with a stack of its own before it touches a Board.
+struct NnueStack;
+NnueStack* nnueNewStack();
+void nnueFreeStack(NnueStack* s);
+void nnueUseStack(NnueStack* s);   // for the calling thread; nullptr = main's
 
 // Centipawns from the side to move's view.
 int nnueEvaluate(const Board& board);

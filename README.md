@@ -38,6 +38,8 @@ At startup the engine reports on stderr whether it found them.
 |--------|---------|---|
 | `UseNNUE` | `true` | `false` selects the handcrafted evaluation. |
 | `EvalFile` | `nn.bin` | Loads another network. The path must not contain spaces. |
+| `Threads` | 1 | Search threads. Best set to the number of physical cores you can spare. |
+| `Hash` | 16 | Transposition table size in MB, rounded down to a power of two. Raise it along with `Threads`. |
 
 `go` accepts `depth`, `movetime`, `wtime`/`btime`/`winc`/`binc` and `perft N`. Without a depth or a time it searches to depth 6. A search blocks the command loop, so `stop`, `go infinite` and pondering are not supported.
 

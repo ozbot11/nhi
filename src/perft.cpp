@@ -7,7 +7,7 @@
 uint64_t perft(Board& board, int depth) {
     if (depth == 0) return 1ULL;
 
-    std::vector<Move> moves = generateMoves(board);
+    MoveList moves = generateMoves(board);
     if (depth == 1) return moves.size();
 
     uint64_t nodes = 0;

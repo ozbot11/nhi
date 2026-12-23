@@ -1,4 +1,5 @@
 #pragma once
+#include <cstddef>
 #include <cstdint>
 #include <string>
 #include <vector>
@@ -45,11 +46,15 @@ static constexpr int CR_BK = 2;
 static constexpr int CR_BQ = 3;
 
 struct Move {
-    int   from         = 0;
-    int   to           = 0;
-    Piece promotion    = EMPTY;  // EMPTY = no promotion
-    bool  isCastling   = false;
-    bool  isEnPassant  = false;
+    uint8_t from         = 0;
+    uint8_t to           = 0;
+    Piece   promotion    = EMPTY;  // EMPTY = no promotion
+    bool    isCastling   = false;
+    bool    isEnPassant  = false;
+
+    Move() = default;
+    Move(int f, int t, Piece promo = EMPTY, bool castling = false, bool ep = false)
+        : from((uint8_t)f), to((uint8_t)t), promotion(promo), isCastling(castling), isEnPassant(ep) {}
 
     bool operator==(const Move& o) const {
         return from == o.from && to == o.to &&
@@ -61,6 +66,27 @@ struct Move {
 };
 
 static const Move NULL_MOVE{};
+
+// Move list with fixed storage, so generating moves allocates no memory. No
+// chess position has more than 218 legal moves.
+struct MoveList {
+    MoveList() {}   // leaves the storage uninitialised on purpose
+    void   push_back(const Move& m) { moves_[n_++] = m; }
+    void   pop_back()               { --n_; }
+    size_t size()  const            { return n_; }
+    bool   empty() const            { return n_ == 0; }
+    Move&       operator[](size_t i)       { return moves_[i]; }
+    const Move& operator[](size_t i) const { return moves_[i]; }
+    Move*       begin()       { return moves_; }
+    Move*       end()         { return moves_ + n_; }
+    const Move* begin() const { return moves_; }
+    const Move* end()   const { return moves_ + n_; }
+
+    static constexpr size_t MAX = 256;
+private:
+    size_t n_ = 0;
+    union { Move moves_[MAX]; };
+};
 
 // Piece values (centipawns)
 static constexpr int PIECE_VALUE[13] = {

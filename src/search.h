@@ -10,13 +10,16 @@
 Move iterativeDeepening(Board& board, int maxDepth, int timeLimitMs = -1,
                         int softLimitMs = -1);
 
+// Number of search threads (default 1). Clears what the threads had learned.
+void setSearchThreads(int n);
+
 // Clear the TT, killers, countermoves and history tables (on ucinewgame).
 void clearSearchState();
 
 // Suppress "info" output (used by bench).
 void setSearchSilent(bool silent);
 
-// Nodes searched by the last iterativeDeepening call.
+// Nodes searched by the last iterativeDeepening call, all threads together.
 uint64_t lastSearchNodes();
 
 // Store the game moves as (from, to) pairs. The search does not read them: the

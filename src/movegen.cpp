@@ -168,7 +168,7 @@ inline int kingSquare(const Board& b, Color c) {
     return k ? __builtin_ctzll(k) : -1;
 }
 
-inline void addPromos(std::vector<Move>& mv, int from, int to, Color us) {
+inline void addPromos(MoveList& mv, int from, int to, Color us) {
     if (us == WHITE) {
         mv.push_back({from, to, WQ, false, false}); mv.push_back({from, to, WR, false, false});
         mv.push_back({from, to, WB, false, false}); mv.push_back({from, to, WN, false, false});
@@ -231,9 +231,8 @@ bool seeGE(const Board& b, const Move& m, int threshold) {
     return res;
 }
 
-std::vector<Move> generateMoves(Board& board, bool capturesOnly) {
-    std::vector<Move> moves;
-    moves.reserve(64);
+MoveList generateMoves(Board& board, bool capturesOnly) {
+    MoveList moves;
 
     const Color us = board.sideToMove(), them = opponent(us);
     const int base = (us == WHITE) ? WP : BP;

@@ -25,7 +25,7 @@ struct Board {
     int      enPassantSquare;     // -1 if none
     int      halfMoveClock;
     int      fullMoveNumber;
-    uint64_t zobristHash;         // updated incrementally
+    uint64_t zobristHash;         // updated incrementally by makeMove
 
     // Bitboards, kept in sync with squares[]: bit sq set = piece on sq.
     uint64_t bb[13];              // per piece (bb[EMPTY] unused)

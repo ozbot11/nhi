@@ -66,7 +66,7 @@ def build(on):
     if not os.path.exists(exe):
         os.makedirs(d, exist_ok=True)
         shutil.copy(args.net, os.path.join(d, "nn.bin"))
-        cmd = ["g++", "-std=c++17", *args.cxxflags.split(), "-I" + os.path.join(REPO, "src"),
+        cmd = ["g++", "-std=c++17", "-pthread", *args.cxxflags.split(), "-I" + os.path.join(REPO, "src"),
                *[f"-D{f}={int(f in on)}" for f in FEATURES],
                *[s for s in sources if s.endswith(".cpp")], "-o", exe + ".tmp"]
         subprocess.run(cmd, check=True)

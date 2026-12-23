@@ -358,7 +358,7 @@ static Move decodePolyMove(const Board& board, uint16_t polyMove) {
         promoPiece = white ? wPromo[promo] : bPromo[promo];
     }
 
-    std::vector<Move> legal = generateMoves(const_cast<Board&>(board));
+    MoveList legal = generateMoves(const_cast<Board&>(board));
     for (const Move& m : legal) {
         if (m.from == fromSq && m.to == toSq && m.promotion == promoPiece)
             return m;

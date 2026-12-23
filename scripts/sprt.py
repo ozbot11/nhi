@@ -4,6 +4,11 @@ Usage:
   sprt.py --new DIR --base DIR [--name NAME] [--tc 8+0.08] [--conc 28]
           [--elo0 0] [--elo1 5] [--alpha 0.05] [--beta 0.05]
           [--max-games 20000] [--openings scripts/openings.epd] [--pgn FILE]
+          [--new-options "Threads=4 Hash=64"] [--base-options "Hash=64"] [--fixed]
+
+With engines that use several threads, lower --conc so that games times threads
+stays within the number of physical cores. --fixed plays all --max-games instead
+of stopping at a verdict, for an unbiased Elo estimate.
 
 Each DIR holds chess_engine and nn.bin (and no book.bin, so the engines search
 every move). Every opening is played twice with colours swapped; the pair
@@ -45,6 +50,9 @@ p.add_argument("--max-games", type=int, default=20000)
 p.add_argument("--openings", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "openings.epd"))
 p.add_argument("--pgn", default=None)
 p.add_argument("--seed", type=int, default=None)
+p.add_argument("--new-options", default="", help='UCI options, e.g. "Threads=4 Hash=64"')
+p.add_argument("--base-options", default="")
+p.add_argument("--fixed", action="store_true", help="play all games, ignore the SPRT bounds")
 args = p.parse_args()
 
 BASE_T, INC = (float(x) for x in args.tc.split("+"))
@@ -102,14 +110,18 @@ def status(final=False):
     return elo, err, llr
 
 
-def make_engine(d):
+def make_engine(name):
+    d = args.new if name == "new" else args.base
     e = chess.engine.SimpleEngine.popen_uci(os.path.join(d, "chess_engine"), cwd=d, timeout=30)
+    options = args.new_options if name == "new" else args.base_options
+    if options:
+        e.configure(dict(o.split("=", 1) for o in options.split()))
     return e
 
 
 def engines():
     if not hasattr(local, "e"):
-        local.e = {"new": make_engine(args.new), "base": make_engine(args.base)}
+        local.e = {"new": make_engine("new"), "base": make_engine("base")}
     return local.e
 
 
@@ -118,7 +130,7 @@ def restart(name):
         local.e[name].quit()
     except Exception:
         pass
-    local.e[name] = make_engine(args.new if name == "new" else args.base)
+    local.e[name] = make_engine(name)
 
 
 def note(key):
@@ -226,19 +238,20 @@ def worker(_):
             n = sum(penta)
             _, _, llr = status() if n % 50 == 0 else stats()
             # The variance estimate is unreliable for the first pairs; don't stop on it.
-            if n >= 100 and (llr >= UPPER or llr <= LOWER) and not stop.is_set():
+            if not args.fixed and n >= 100 and (llr >= UPPER or llr <= LOWER) and not stop.is_set():
                 # Decide here: pairs still in flight would move the LLR again
                 decided.append("H1 (accept)" if llr >= UPPER else "H0 (reject)")
                 stop.set()
 
 
 print(f"[{args.name}] new={args.new} base={args.base} tc={args.tc} conc={args.conc} "
-      f"SPRT elo0={args.elo0} elo1={args.elo1} alpha={args.alpha} beta={args.beta} openings={len(openings)}", flush=True)
+      f"SPRT elo0={args.elo0} elo1={args.elo1} alpha={args.alpha} beta={args.beta} openings={len(openings)} "
+      f"new options [{args.new_options}] base options [{args.base_options}]", flush=True)
 with ThreadPoolExecutor(args.conc) as ex:
     list(ex.map(worker, range(args.conc)))
 
 elo, err, llr = status(final=True)
-verdict = decided[0] if decided else "inconclusive"
+verdict = decided[0] if decided else "fixed length" if args.fixed else "inconclusive"
 print(f"[{args.name}] RESULT {verdict}: Elo {elo:+.1f} +-{err:.1f}, LLR {llr:+.2f}, {sum(wdl)} games "
       f"(+{wdl[0]} ={wdl[1]} -{wdl[2]}), {(time.time() - t_start) / 60:.0f} min", flush=True)
 if pgn_file:

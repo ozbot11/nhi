@@ -4,9 +4,10 @@
 #include "eval.h"
 #include "movegen.h"
 #include "search.h"
-#include "perft.h"
 #include "tt.h"
+#include "perft.h"
 #include <algorithm>
+#include <cstdlib>
 #include <chrono>
 #include <iostream>
 #include <sstream>
@@ -58,7 +59,7 @@ Move stringToMove(Board& board, const std::string& s) {
         }
     }
 
-    std::vector<Move> moves = generateMoves(board);
+    MoveList moves = generateMoves(board);
     for (const Move& m : moves) {
         if (m.from == from && m.to == to && m.promotion == promo)
             return m;
@@ -302,6 +303,8 @@ void uciLoop() {
             std::cout << "id author Me\n";
             std::cout << "option name UseNNUE type check default true\n";
             std::cout << "option name EvalFile type string default nn.bin\n";
+            std::cout << "option name Threads type spin default 1 min 1 max 256\n";
+            std::cout << "option name Hash type spin default 16 min 1 max 65536\n";
             std::cout << "uciok\n";
         } else if (cmd == "isready") {
             std::cout << "readyok\n";
@@ -322,6 +325,11 @@ void uciLoop() {
                     std::cout << "info string NNUE loaded: " << value << "\n";
                 else
                     std::cout << "info string could not load " << value << "\n";
+            } else if (name == "Threads") {
+                setSearchThreads(std::max(1, std::min(256, std::atoi(value.c_str()))));
+            } else if (name == "Hash") {
+                if (!TT::resize(std::max(1, std::min(65536, std::atoi(value.c_str())))))
+                    std::cout << "info string not enough memory for Hash " << value << "\n";
             }
         } else if (cmd == "eval") {
             std::cout << "eval " << evaluate(board)

@@ -36,3 +36,6 @@ add_executable(chess_engine
 )
 
 target_include_directories(chess_engine PRIVATE src)
+
+find_package(Threads REQUIRED)
+target_link_libraries(chess_engine PRIVATE Threads::Threads)

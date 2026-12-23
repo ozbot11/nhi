@@ -4,7 +4,7 @@
 
 // Returns all legal moves for the side to move. With capturesOnly, only
 // captures (en passant included) and promotions.
-std::vector<Move> generateMoves(Board& board, bool capturesOnly = false);
+MoveList generateMoves(Board& board, bool capturesOnly = false);
 
 bool isSquareAttacked(const Board& board, int square, Color byColor);
 

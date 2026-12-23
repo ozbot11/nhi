@@ -9,7 +9,7 @@
 | `uci.*`, `book.*` | UCI loop, time allocation, bench, Polyglot book |
 | `train/`, `scripts/` | Self-play data, training, network check, SPRT |
 
-The engine is single-threaded and keeps its search state in file-level globals.
+The search runs on one or more threads (Lazy SMP). Each thread's state is in a `Worker`; they share only the transposition table.
 
 ## Board
 
@@ -98,7 +98,13 @@ A move into a position already seen, in the game or on the search path, scores -
 
 ### Transposition table
 
-2^20 entries of 32 bytes, one per index, with the full key stored for verification. An entry is replaced by a different position, by an equal or deeper search, or by an exact score. There is no aging. Mate scores are stored relative to the node rather than the root. When a search fails low without a best move, the TT move found earlier is kept.
+16-byte entries, one per index, in a table of `Hash` MB (16 by default, 2^20 entries). An entry is a data word and the key XOR that word. Threads read and write without locks: if two write the same entry at once, the halves don't match and it reads as a miss. An entry is replaced by a different position, by an equal or deeper search, or by an exact score. There is no aging. Mate scores are stored relative to the node rather than the root. When a search fails low without a best move, the TT move found earlier is kept.
+
+### Threads
+
+The main thread runs iterative deepening as with one thread. Each helper searches its own copy of the board and skips some depths in its own pattern, so that threads spread out instead of repeating the same work. When the main thread is done, the helpers stop. A helper's move is played if it finished at least as deep with a better score, or deeper with a score no worse.
+
+Self-play at 8+0.08 on a Ryzen 9950X3D: 4 threads scored +144 ± 20 Elo against 1, and 8 threads +177 ± 30.
 
 ### Time
 
