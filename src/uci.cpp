@@ -216,7 +216,8 @@ static void handleGo(Board& board, const std::string& line) {
     // the remaining time plus most of the increment, and a hard limit (abort the
     // search) of up to 4x that, never more than a quarter of the clock. With
     // fewer than 25 moves to the next time control, the clock is split between
-    // those moves instead, with one move's share left over as a reserve.
+    // those moves instead, with one move's share left over as a reserve. The
+    // overhead is then set aside for every move still to play, not just this one.
     int timeLimit = movetime;
     int softLimit = -1;
     if (timeLimit < 0) {
@@ -225,8 +226,13 @@ static void handleGo(Board& board, const std::string& line) {
         if (myTime > 0) {
             const int moves = movestogo > 0 ? std::min(movestogo + 1, 25) : 25;
             const int share = movestogo > 0 ? std::min(movestogo + 1, 4) : 4;
-            softLimit = myTime / moves + myInc * 3 / 4;
-            timeLimit = std::min(softLimit * 4, myTime / share + myInc);
+            int usable = myTime;
+            if (movestogo > 0) {
+                const long long reserve = (long long)g_moveOverhead * (std::min(movestogo, 100) + 2);
+                usable = (int)std::max<long long>(myTime - reserve, myTime / 2);
+            }
+            softLimit = usable / moves + myInc * 3 / 4;
+            timeLimit = std::min(softLimit * 4, usable / share + myInc);
             timeLimit = std::max(1, std::min(timeLimit, myTime - g_moveOverhead));
             softLimit = std::min(softLimit, timeLimit);
         }
