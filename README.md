@@ -42,7 +42,7 @@ Two optional files are read from the **working directory**, which is not necessa
 | File | Contents |
 |------|----------|
 | `nn.bin` | NNUE network, format v2 or v3. Used instead of the built-in network, if there is one. Not in the repository; train one as below. |
-| `book.bin` | Opening book in Polyglot format. Not included; any Polyglot book works. |
+| `book.bin` | Opening book in Polyglot format. Build one as [below](#build-an-opening-book), or use any other Polyglot book. |
 
 At startup the engine reports on stderr whether it found them.
 
@@ -100,6 +100,21 @@ python train/train.py --data train/selfplay.csv --out nn_512b8.bin \
 python scripts/check_net.py --engine build/chess_engine --net nn_512b8.bin
 ```
 
+## Build an opening book
+
+```bash
+pip install chess
+python scripts/make_book.py /path/to/engine book.bin --conc 28 --starts book_starts.epd
+```
+
+The directory holds `chess_engine` and `nn.bin`. The book comes only from the engine's own searches, starting from the initial position; no other book or game collection goes in. `--positions` sets its size, and `--depth` and `--verify-depth` how carefully it is searched. Every result is saved in `book.bin.cache.jsonl`, so a run that was stopped continues where it was. The comment at the top of the script explains the method.
+
+To check that a book does not cost strength, play the engine with it against the same engine without it. `/path/to/with_book` is a copy of the engine directory that also holds `book.bin`:
+
+```bash
+python scripts/sprt.py --new /path/to/with_book --base /path/to/engine --openings book_starts.epd --elo0 -5 --elo1 0
+```
+
 ## Test changes
 
 - **Move generation:** `chess_engine perft` must report `ALL PASSED`.
@@ -115,7 +130,7 @@ python scripts/sprt.py --new /path/to/new --base /path/to/base --tc 8+0.08 --con
 
 It plays each opening in `scripts/openings.epd` twice with colours swapped. By default it tests Elo 0 against Elo 5 with 5% error rates, and stops at a verdict or after 20,000 games. Keep `--conc` within the number of physical cores.
 
-`scripts/night_tests.py` runs a queue of SPRTs over the `USE_*` switches in `src/search.cpp`, keeps the ones that pass, and resumes on the next run. `scripts/make_openings.py` rebuilds the opening set.
+`scripts/night_tests.py` runs a queue of SPRTs over the `USE_*` switches in `src/search.cpp`, keeps the ones that pass, and resumes on the next run. `scripts/make_openings.py` rebuilds the opening set from a Polyglot book.
 
 ## License
 

@@ -7,7 +7,7 @@
 | `search.*`, `tt.*` | Search, move ordering, time checks, transposition table |
 | `eval.*`, `nnue.*` | Handcrafted evaluation, NNUE inference |
 | `uci.*`, `book.*` | UCI loop, time allocation, bench, Polyglot book |
-| `train/`, `scripts/` | Self-play data, training, network check, SPRT |
+| `train/`, `scripts/` | Self-play data, training, network check, opening book, SPRT |
 
 The search runs on one or more threads (Lazy SMP). Each thread's state is in a `Worker`; they share only the transposition table.
 
