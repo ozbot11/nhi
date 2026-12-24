@@ -19,11 +19,15 @@ build() {  # compiler, -march level, file name, extra flags
     echo "built $3"
 }
 
-# avx2: Intel since 2013 (Haswell), AMD since 2015. sse4: any x86-64 since 2009.
+# avx512: AMD since Zen 4, Intel servers and 11th generation Core. avx2: Intel since
+# 2013 (Haswell), AMD since 2015. sse4: any x86-64 since 2009.
+build g++ x86-64-v4 "nhi-$version-linux-avx512"
 build g++ x86-64-v3 "nhi-$version-linux-avx2"
 build g++ x86-64-v2 "nhi-$version-linux-sse4"
 # GCC does not keep 32-byte stack alignment on Windows (bug 54412), so aligned
 # AVX moves could crash there; have the assembler emit unaligned ones.
+build x86_64-w64-mingw32-g++-posix x86-64-v4 "nhi-$version-windows-avx512.exe" \
+    -Wa,-muse-unaligned-vector-move
 build x86_64-w64-mingw32-g++-posix x86-64-v3 "nhi-$version-windows-avx2.exe" \
     -Wa,-muse-unaligned-vector-move
 build x86_64-w64-mingw32-g++-posix x86-64-v2 "nhi-$version-windows-sse4.exe"

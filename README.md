@@ -10,8 +10,9 @@ The [releases page](https://github.com/ozbot11/nhi/releases) has programs for 64
 
 | File | For |
 |------|-----|
+| `…-avx512` | The fastest, for processors with AVX-512: AMD Ryzen 7000 and newer, some Intel. |
 | `…-avx2` | Most PCs: Intel Core since 2013 (Haswell), AMD since 2015 (Excavator, Ryzen). |
-| `…-sse4` | Older or low-end processors, or if the other one does not start. Plays the same, but slower. |
+| `…-sse4` | Older or low-end processors, or if the others do not start. The slowest. |
 
 Nhi has no board of its own. Add it as a UCI engine in a chess program such as Cute Chess, Arena or BanksiaGUI, and set `Threads` and `Hash` there. On Linux, make the file executable first: `chmod +x nhi-*`.
 
@@ -26,7 +27,7 @@ cmake --build build -j
 
 The default build type is Release. It compiles with `-march=native`, which the NNUE needs for its AVX2/AVX-512 paths; pass `-DNATIVE=OFF` to build a binary for other machines. Pass `-DEMBED_NET=nn.bin` to build a network into the program.
 
-`scripts/build_release.sh NET VERSION` builds the four release downloads. It cross-compiles the Windows ones with MinGW-w64.
+`scripts/build_release.sh NET VERSION` builds the release downloads. It cross-compiles the Windows ones with MinGW-w64.
 
 ## Run
 
