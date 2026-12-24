@@ -3,6 +3,7 @@
 #include "eval.h"
 #include "nnue.h"
 #include "tt.h"
+#include "tune.h"
 #include "zobrist.h"
 #include "uci.h"
 #include <algorithm>
@@ -18,6 +19,14 @@
 #include <vector>
 
 static constexpr int MAX_PLY = 64;
+
+#ifdef TUNE
+namespace Tune {
+#define X(name, value, lo, hi, step) int name = value;
+SEARCH_PARAMS(X)
+#undef X
+}
+#endif
 
 // Feature switches. Each can be turned off at compile time (-DUSE_X=0) so SPRT
 // can measure it alone.
@@ -82,13 +91,31 @@ static size_t pawnIndex(const Board& board) {
 
 // Late move reductions by [depth][move number]
 static int g_lmr[64][64];
-static struct LmrInit {
-    LmrInit() {
-        for (int d = 0; d < 64; ++d)
-            for (int m = 0; m < 64; ++m)
-                g_lmr[d][m] = (d && m) ? (int)(0.75 + std::log(d) * std::log(m) / 2.25) : 0;
-    }
-} g_lmrInit;
+static void initLmr() {
+    for (int d = 1; d < 64; ++d)
+        for (int m = 1; m < 64; ++m)
+            g_lmr[d][m] = (int)(Tune::LmrBase / 100.0 +
+                                std::log(d) * std::log(m) / (Tune::LmrDiv / 100.0));
+}
+static struct LmrInit { LmrInit() { initLmr(); } } g_lmrInit;
+
+#ifdef TUNE
+void tunePrintOptions() {
+#define X(name, value, lo, hi, step) \
+    std::cout << "option name " #name " type spin default " << value \
+              << " min " << lo << " max " << hi << "\n";
+    SEARCH_PARAMS(X)
+#undef X
+}
+
+bool tuneSet(const std::string& option, int v) {
+#define X(name, value, lo, hi, step) \
+    if (option == #name) { Tune::name = std::max(lo, std::min(hi, v)); initLmr(); return true; }
+    SEARCH_PARAMS(X)
+#undef X
+    return false;
+}
+#endif
 
 // Repetition detection: the game up to and including the root. Only read during
 // the search, so all threads share it.
@@ -214,7 +241,7 @@ struct Worker {
     }
     void updateCorrection(const Board& board, int depth, int error) {
         int& c = corrHist[board.sideToMove()][pawnIndex(board)];
-        const int w = std::min(depth + 1, 16);
+        const int w = std::min(depth + 1, Tune::CorrWeight);
         error = std::max(-CORR_MAX, std::min(CORR_MAX, error * CORR_GRAIN));
         c = (c * (256 - w) + error * w) / 256;
     }
@@ -463,12 +490,12 @@ int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
     // Reverse futility pruning. Far enough above beta at low depth: assume the
     // opponent can't catch up.
     if (!isPV && !inCheck && !singularSearch && depth <= 8 && std::abs(beta) < MATE_BOUND &&
-        staticEval - 80 * (depth - improving) >= beta)
+        staticEval - Tune::RfpMargin * (depth - improving) >= beta)
         return staticEval;
 
     // Razoring. Far below alpha at low depth: unless a capture helps, give up here.
     if (USE_RAZORING && !isPV && !inCheck && !singularSearch && depth <= 3 &&
-        std::abs(alpha) < MATE_BOUND && staticEval + 250 * depth + 100 <= alpha) {
+        std::abs(alpha) < MATE_BOUND && staticEval + Tune::RazorMul * depth + Tune::RazorBase <= alpha) {
         const int q = quiescence(board, alpha, beta, ply);
         if (q <= alpha) return q;
     }
@@ -489,7 +516,7 @@ int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
             }
 
             moveStack[ply] = {EMPTY, 0};
-            const int R = 3 + depth / 3;
+            const int R = (Tune::NmpBase + Tune::NmpDepth * depth) / 1024;
             int score = -alphaBetaSearch(board, depth - 1 - R, -beta, -beta + 1,
                                          true, ply + 1, extLeft);
 
@@ -539,13 +566,14 @@ int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
         // Quiet move pruning at shallow depth (non-PV, not in check)
         if (!isPV && !inCheck && isQuiet && moveIdx > 0 && alpha > -MATE_BOUND) {
             // Late move pruning: enough quiet moves tried already
-            if (depth <= 6 && moveIdx >= (3 + depth * depth) / (2 - improving)) continue;
+            if (depth <= 6 &&
+                moveIdx >= (Tune::LmpBase + Tune::LmpMul * depth * depth) / (100 * (2 - improving))) continue;
             // Futility pruning: even a good quiet move won't reach alpha
-            if (depth <= 6 && staticEval + 100 + 100 * depth <= alpha) continue;
+            if (depth <= 6 && staticEval + Tune::FutBase + Tune::FutMul * depth <= alpha) continue;
         }
         // SEE pruning: moves that lose too much material at shallow depth
         if (!isPV && !inCheck && moveIdx > 0 && alpha > -MATE_BOUND && depth <= 8 &&
-            !seeGE(board, m, isQuiet ? -50 * depth : -100 * depth))
+            !seeGE(board, m, -(isQuiet ? Tune::SeeQuiet : Tune::SeeCapture) * depth))
             continue;
 
         // Singular extension. If every other move fails low against a bound a
@@ -554,7 +582,7 @@ int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
         if (USE_SINGULAR && !singularSearch && m == ttMove && depth >= 8 &&
             ttDepth >= depth - 3 && ttFlag != TT_UPPERBOUND &&
             std::abs(ttScore) < MATE_BOUND && ply < 2 * rootDepth) {
-            const int sBeta = ttScore - 2 * depth;
+            const int sBeta = ttScore - Tune::SingMargin * depth / 16;
             excluded[ply] = m;
             // The callee adds the check extension again, so take it off here
             const int s = alphaBetaSearch(board, (depth - 1) / 2 - inCheck, sBeta - 1, sBeta,
@@ -611,7 +639,7 @@ int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
                 if (isInCheck(board, board.sideToMove())) --reduction;
                 int hist = history[(int)movingPiece][(int)m.to];
                 if (USE_CONT_HIST_LMR) hist += contHistScore(cont1, cont2, movingPiece, m.to);
-                reduction -= hist / 8192;
+                reduction -= hist / Tune::LmrHist;
                 reduction = std::max(0, std::min(reduction, depth - 2));
             }
 
@@ -645,7 +673,7 @@ int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
                     killers[ply][0] = m;
                 }
                 // Reward the cutoff move, penalise the quiets tried before it
-                const int bonus = std::min(1500, 150 * depth);
+                const int bonus = std::min(Tune::HistBonusMax, Tune::HistBonusMul * depth);
                 updateHistory(history[(int)movingPiece][(int)m.to], bonus);
                 updateContHist(cont1, movingPiece, m.to, bonus);
                 updateContHist(cont2, movingPiece, m.to, bonus);
@@ -828,7 +856,7 @@ void Worker::run(Board& board, int maxDepth, int softLimitMs) {
 
         // Aspiration window around the previous iteration's score; widen on
         // a fail low / fail high and search again.
-        int delta = 25;
+        int delta = Tune::AspDelta;
         int alpha = -INF_SCORE, beta = INF_SCORE;
         if (depth >= 4) {
             alpha = std::max(-INF_SCORE, prevScore - delta);

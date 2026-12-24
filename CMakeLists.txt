@@ -50,5 +50,11 @@ endif()
 
 target_include_directories(chess_engine PRIVATE src)
 
+# Search constants as UCI options, for scripts/spsa.py
+option(TUNE "Make the search constants adjustable" OFF)
+if(TUNE)
+    target_compile_definitions(chess_engine PRIVATE TUNE)
+endif()
+
 find_package(Threads REQUIRED)
 target_link_libraries(chess_engine PRIVATE Threads::Threads)
