@@ -35,6 +35,19 @@ add_executable(chess_engine
     src/nnue.cpp
 )
 
+# Build a network into the binary, so that it runs without an nn.bin next to it:
+#   cmake -S . -B build -DEMBED_NET=nn.bin
+set(EMBED_NET "" CACHE FILEPATH "Network file to build into the binary")
+if(EMBED_NET)
+    get_filename_component(EMBED_NET_PATH "${EMBED_NET}" ABSOLUTE BASE_DIR "${CMAKE_SOURCE_DIR}")
+    if(NOT EXISTS "${EMBED_NET_PATH}")
+        message(FATAL_ERROR "EMBED_NET: ${EMBED_NET_PATH} does not exist")
+    endif()
+    set_source_files_properties(src/nnue.cpp PROPERTIES
+        COMPILE_DEFINITIONS "EMBED_NET=\"${EMBED_NET_PATH}\""
+        OBJECT_DEPENDS "${EMBED_NET_PATH}")
+endif()
+
 target_include_directories(chess_engine PRIVATE src)
 
 find_package(Threads REQUIRED)

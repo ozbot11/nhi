@@ -7,6 +7,9 @@
 // returns false and keeps the current network, if any.
 bool nnueLoad(const std::string& path);
 
+// Load the network built into the binary. False if it was built without one.
+bool nnueLoadEmbedded();
+
 // True if a network is loaded and NNUE is enabled.
 bool nnueLoaded();
 

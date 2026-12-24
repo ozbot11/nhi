@@ -142,6 +142,8 @@ Material, piece-square tables, bishop pair, doubled, isolated and passed pawns, 
 
 **File format.** Little-endian float32. Version 3 stores the width, bucket count, mirroring flag and the bucket map itself, so bucket layouts can change without touching the engine. Version 2 has 1 bucket and no mirroring. H must be a multiple of 16 and at most 1024, with at most 32 buckets.
 
+**Built-in network.** With `EMBED_NET`, the assembler copies the network file into the binary (`.incbin` in `nnue.cpp`). It is loaded at startup unless the working directory has an `nn.bin`.
+
 **Accumulator.** The first layer is kept as a stack indexed by `history.size()`. Entries are marked stale on `makeMove()` and filled in only when a position is evaluated, starting from the nearest valid ancestor within 16 plies. The two perspectives are tracked separately: when a king changes bucket or board half, only its own side is recomputed.
 
 **Quantization.** Weights are converted to int16 at load time, so training and the file format stay in float. Both scales are chosen per network:

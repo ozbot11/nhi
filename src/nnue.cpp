@@ -6,6 +6,9 @@
 #include <cstring>
 #include <fstream>
 #include <functional>
+#include <istream>
+#include <new>
+#include <streambuf>
 #include <vector>
 #if defined(__AVX2__)
 #include <immintrin.h>
@@ -97,6 +100,11 @@ static inline int kingSquare(const Board& b, int c) {
 // made at i. The two perspectives are tracked separately, since a king move
 // refreshes only its own side. Values are stored contiguously, H int16 per
 // perspective (no padding to the largest width), to keep the working set small.
+static int16_t* newAcc(size_t values) {
+    return static_cast<int16_t*>(::operator new(values * sizeof(int16_t), std::align_val_t(64)));
+}
+static void freeAcc(int16_t* p) { ::operator delete(p, std::align_val_t(64)); }
+
 struct AccMeta {
     PerspKey key[2];
     bool ok[2] = { false, false };
@@ -106,7 +114,7 @@ struct NnueStack {
     int16_t* accData = nullptr;
     size_t   accCap  = 0;      // entries allocated
     int      accH    = 0;      // width the buffer was allocated for
-    ~NnueStack() { std::free(accData); }
+    ~NnueStack() { freeAcc(accData); }
 };
 
 // Each search thread works on its own stack; the main thread has this one.
@@ -118,11 +126,10 @@ void nnueFreeStack(NnueStack* s)      { delete s; }
 void nnueUseStack(NnueStack* s)       { t_stack = s ? s : &g_mainStack; }
 
 static void allocAcc(size_t cap) {
-    const size_t bytes = ((cap * 2 * (size_t)g_H * sizeof(int16_t)) + 63) / 64 * 64;
-    int16_t* p = static_cast<int16_t*>(std::aligned_alloc(64, bytes));
+    int16_t* p = newAcc(cap * 2 * (size_t)g_H);
     if (t_stack->accData && t_stack->accH == g_H)
         std::memcpy(p, t_stack->accData, t_stack->accCap * 2 * (size_t)g_H * sizeof(int16_t));
-    std::free(t_stack->accData);
+    freeAcc(t_stack->accData);
     t_stack->accData = p;
     t_stack->accCap  = cap;
     t_stack->accH    = g_H;
@@ -286,15 +293,12 @@ static bool quantize() {
 //   version 3 only: u32 NB, u32 mirror, i32 bucketMap[64]
 //   f32 W1[NB*768][H], B1[H], W2[2H][32], B2[32], W3[32], B3
 template <typename T>
-static bool readVec(std::ifstream& f, std::vector<T>& v, size_t n) {
+static bool readVec(std::istream& f, std::vector<T>& v, size_t n) {
     v.resize(n);
     return (bool)f.read(reinterpret_cast<char*>(v.data()), sizeof(T) * n);
 }
 
-bool nnueLoad(const std::string& path) {
-    std::ifstream f(path, std::ios::binary);
-    if (!f) return false;
-
+static bool loadNet(std::istream& f) {
     char magic[4];
     if (!f.read(magic, 4) || std::memcmp(magic, "NNUE", 4) != 0) return false;
 
@@ -341,6 +345,47 @@ bool nnueLoad(const std::string& path) {
     nnueResetAccumulators();
     return true;
 }
+
+bool nnueLoad(const std::string& path) {
+    std::ifstream f(path, std::ios::binary);
+    return f && loadNet(f);
+}
+
+#ifdef EMBED_NET
+// The network file named by EMBED_NET, copied into the binary by the assembler.
+#define NNUE_STR2(x) #x
+#define NNUE_STR(x) NNUE_STR2(x)
+#define NNUE_SYM(name) NNUE_STR(__USER_LABEL_PREFIX__) name
+#if defined(_WIN32)
+#define NNUE_SECTION ".section .rdata,\"dr\"\n"
+#elif defined(__APPLE__)
+#define NNUE_SECTION ".const\n"
+#else
+#define NNUE_SECTION ".section .rodata\n"
+#endif
+__asm__(NNUE_SECTION
+        ".balign 64\n"
+        ".globl " NNUE_SYM("nnueNetStart") "\n"
+        NNUE_SYM("nnueNetStart") ":\n"
+        ".incbin \"" EMBED_NET "\"\n"
+        ".globl " NNUE_SYM("nnueNetEnd") "\n"
+        NNUE_SYM("nnueNetEnd") ":\n"
+        ".byte 0\n"
+        ".text\n");
+extern "C" const char nnueNetStart[], nnueNetEnd[];
+
+bool nnueLoadEmbedded() {
+    struct MemBuf : std::streambuf {
+        MemBuf(const char* b, const char* e) {
+            setg(const_cast<char*>(b), const_cast<char*>(b), const_cast<char*>(e));
+        }
+    } buf(nnueNetStart, nnueNetEnd);
+    std::istream f(&buf);
+    return loadNet(f);
+}
+#else
+bool nnueLoadEmbedded() { return false; }
+#endif
 
 bool nnueLoaded() { return g_loaded && g_enabled; }
 void nnueSetEnabled(bool on) { g_enabled = on; }

@@ -21,6 +21,12 @@
 #include <vector>
 
 static std::vector<std::pair<int,int>> g_gameMoves;
+static const char* const ENGINE_NAME   = "Nhi 1.0";
+static const char* const ENGINE_AUTHOR = "ozbot11";
+
+// EvalFile value that stands for the network built into the binary
+static const char* const EMBEDDED_NET = "<built-in>";
+
 static bool g_ownBook = true;
 static int  g_moveOverhead = 30;   // ms kept back on the clock for GUI and OS delays
 
@@ -313,9 +319,16 @@ static const char* BENCH_FENS[] = {
     "2k3rr/2p2p2/2ppp3/8/4P2p/3PKN2/PP3N2/R7 b - - 0 25",
 };
 
+// nn.bin in the working directory wins over the built-in network, so that
+// another network can be tested without a rebuild. Returns what was loaded.
+static const char* loadDefaultNet() {
+    if (nnueLoad("nn.bin")) return "nn.bin";
+    return nnueLoadEmbedded() ? EMBEDDED_NET : nullptr;
+}
+
 void runBench(int depth) {
     if (depth <= 0) depth = 10;
-    if (!nnueLoaded()) nnueLoad("nn.bin");
+    if (!nnueLoaded()) loadDefaultNet();
     setSearchSilent(true);
     uint64_t total = 0;
     auto t0 = std::chrono::steady_clock::now();
@@ -368,14 +381,15 @@ void uciLoop() {
     Board board;
     board.reset();
 
-    // Both files are looked up in the working directory
+    // The files are looked up in the working directory
     if (bookLoad("book.bin"))
         std::cerr << "info string Book loaded: book.bin\n";
     else
         std::cerr << "info string No book found, playing without book\n";
 
-    if (nnueLoad("nn.bin"))
-        std::cerr << "info string NNUE loaded: nn.bin\n";
+    const char* const defaultNet = loadDefaultNet();
+    if (defaultNet)
+        std::cerr << "info string NNUE loaded: " << defaultNet << "\n";
     else
         std::cerr << "info string No NNUE found, using handcrafted eval\n";
 
@@ -387,11 +401,11 @@ void uciLoop() {
         ss >> cmd;
 
         if (cmd == "uci") {
-            std::cout << "id name MyEngine\n";
-            std::cout << "id author Me\n";
+            std::cout << "id name " << ENGINE_NAME << "\n";
+            std::cout << "id author " << ENGINE_AUTHOR << "\n";
             std::cout << "option name OwnBook type check default true\n";
             std::cout << "option name UseNNUE type check default true\n";
-            std::cout << "option name EvalFile type string default nn.bin\n";
+            std::cout << "option name EvalFile type string default " << (defaultNet ? defaultNet : "nn.bin") << "\n";
             std::cout << "option name Threads type spin default 1 min 1 max 256\n";
             std::cout << "option name Hash type spin default 16 min 1 max 65536\n";
             std::cout << "option name Move Overhead type spin default 30 min 0 max 5000\n";
@@ -417,7 +431,7 @@ void uciLoop() {
             if (name == "OwnBook") g_ownBook = (value == "true");
             else if (name == "UseNNUE") nnueSetEnabled(value == "true");
             else if (name == "EvalFile") {
-                if (nnueLoad(value))
+                if (value == EMBEDDED_NET ? nnueLoadEmbedded() : nnueLoad(value))
                     std::cout << "info string NNUE loaded: " << value << "\n";
                 else
                     std::cout << "info string could not load " << value << "\n";

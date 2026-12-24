@@ -1,8 +1,19 @@
-# Chess Engine
+# Nhi
 
-A UCI chess engine in C++17: magic bitboard move generation, a principal variation search, and an NNUE evaluation trained on the engine's own self-play games. Without a network file it falls back to a handcrafted evaluation.
+Nhi is a UCI chess engine in C++17: magic bitboard move generation, a principal variation search, and an NNUE evaluation trained on the engine's own self-play games. Without a network file it falls back to a handcrafted evaluation.
 
 Implementation details are in [ARCHITECTURE.md](ARCHITECTURE.md).
+
+## Download
+
+The [releases page](https://github.com/ozbot11/chessengine/releases) has programs for 64-bit Windows and Linux, with the network built in. There is nothing to install and no other file is needed.
+
+| File | For |
+|------|-----|
+| `…-avx2` | Most PCs: Intel Core since 2013 (Haswell), AMD since 2015 (Excavator, Ryzen). |
+| `…-sse4` | Older or low-end processors, or if the other one does not start. Plays the same, but slower. |
+
+Nhi has no board of its own. Add it as a UCI engine in a chess program such as Cute Chess, Arena or BanksiaGUI, and set `Threads` and `Hash` there. On Linux, make the file executable first: `chmod +x nhi-*`.
 
 ## Build
 
@@ -13,7 +24,9 @@ cmake -S . -B build
 cmake --build build -j
 ```
 
-The default build type is Release. It compiles with `-march=native`, which the NNUE needs for its AVX2/AVX-512 paths; pass `-DNATIVE=OFF` to build a binary for other machines.
+The default build type is Release. It compiles with `-march=native`, which the NNUE needs for its AVX2/AVX-512 paths; pass `-DNATIVE=OFF` to build a binary for other machines. Pass `-DEMBED_NET=nn.bin` to build a network into the program.
+
+`scripts/build_release.sh NET VERSION` builds the four release downloads. It cross-compiles the Windows ones with MinGW-w64.
 
 ## Run
 
@@ -27,7 +40,7 @@ Two optional files are read from the **working directory**, which is not necessa
 
 | File | Contents |
 |------|----------|
-| `nn.bin` | NNUE network, format v2 or v3. Not in the repository; train one as below. |
+| `nn.bin` | NNUE network, format v2 or v3. Used instead of the built-in network, if there is one. Not in the repository; train one as below. |
 | `book.bin` | Polyglot opening book, included in the repository root. |
 
 At startup the engine reports on stderr whether it found them.
@@ -38,7 +51,7 @@ At startup the engine reports on stderr whether it found them.
 |--------|---------|---|
 | `OwnBook` | `true` | `false` turns `book.bin` off, for testers and tournaments that supply their own openings. |
 | `UseNNUE` | `true` | `false` selects the handcrafted evaluation. |
-| `EvalFile` | `nn.bin` | Loads another network. The path must not contain spaces. |
+| `EvalFile` | `<built-in>` | Loads another network. `<built-in>` goes back to the one in the program. Without a built-in network the default is `nn.bin`. The path must not contain spaces. |
 | `Threads` | 1 | Search threads. Best set to the number of physical cores you can spare. |
 | `Hash` | 16 | Transposition table size in MB, rounded down to a power of two. Raise it along with `Threads`. |
 | `Move Overhead` | 30 | Milliseconds kept back when playing on a clock, for delays outside the engine. Raise it when playing over a network. |
