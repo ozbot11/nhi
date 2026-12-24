@@ -41,7 +41,7 @@ Two optional files are read from the **working directory**, which is not necessa
 | File | Contents |
 |------|----------|
 | `nn.bin` | NNUE network, format v2 or v3. Used instead of the built-in network, if there is one. Not in the repository; train one as below. |
-| `book.bin` | Polyglot opening book, included in the repository root. |
+| `book.bin` | Opening book in Polyglot format. Not included; any Polyglot book works. |
 
 At startup the engine reports on stderr whether it found them.
 
@@ -49,7 +49,7 @@ At startup the engine reports on stderr whether it found them.
 
 | Option | Default | |
 |--------|---------|---|
-| `OwnBook` | `true` | `false` turns `book.bin` off, for testers and tournaments that supply their own openings. |
+| `OwnBook` | `true` | Play from `book.bin` if there is one. `false` turns it off, for testers and tournaments that supply their own openings. |
 | `UseNNUE` | `true` | `false` selects the handcrafted evaluation. |
 | `EvalFile` | `<built-in>` | Loads another network. `<built-in>` goes back to the one in the program. Without a built-in network the default is `nn.bin`. The path must not contain spaces. |
 | `Threads` | 1 | Search threads. Best set to the number of physical cores you can spare. |
