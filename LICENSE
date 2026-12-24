@@ -1,0 +1,16 @@
+Copyright 2026 ozbot11. All rights reserved.
+
+You may download and run the released programs for free, including for testing,
+tournaments and rating lists, and you may read the source code. You may not
+copy, modify or redistribute the code or the programs without written
+permission from the author.
+
+The programs are provided "as is", without warranty of any kind. The author is
+not liable for any damage that comes from using them.
+
+The released Linux programs contain the GNU C Library, which is licensed under
+the GNU LGPL 2.1 or later (https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html).
+As that license requires, you may modify and relink those programs for your own
+use with a changed version of that library, and reverse engineer them to debug
+such changes. The restrictions above do not apply to third-party components,
+which stay under their own licenses.

@@ -6,7 +6,7 @@ Implementation details are in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Download
 
-The [releases page](https://github.com/ozbot11/chessengine/releases) has programs for 64-bit Windows and Linux, with the network built in. There is nothing to install and no other file is needed.
+The [releases page](https://github.com/ozbot11/nhi/releases) has programs for 64-bit Windows and Linux, with the network built in. There is nothing to install and no other file is needed.
 
 | File | For |
 |------|-----|
@@ -115,3 +115,7 @@ python scripts/sprt.py --new /path/to/new --base /path/to/base --tc 8+0.08 --con
 It plays each opening in `scripts/openings.epd` twice with colours swapped. By default it tests Elo 0 against Elo 5 with 5% error rates, and stops at a verdict or after 20,000 games. Keep `--conc` within the number of physical cores.
 
 `scripts/night_tests.py` runs a queue of SPRTs over the `USE_*` switches in `src/search.cpp`, keeps the ones that pass, and resumes on the next run. `scripts/make_openings.py` rebuilds the opening set.
+
+## License
+
+Copyright 2026 ozbot11. All rights reserved. You may run the released programs and read the source code, but not copy, modify or redistribute them. See [LICENSE](LICENSE).
