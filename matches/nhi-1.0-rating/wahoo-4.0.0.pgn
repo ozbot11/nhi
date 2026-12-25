@@ -1,0 +1,2800 @@
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nc3 b5 2. Bb3 d6 3. Nd5 Na5 4. Nxe7 Qxe7 5. d4 O-O 6. Bg5 h6 7. Bh4 exd4 8. Qxd4 g5 9. Nxg5 hxg5 10. Bxg5 Nxb3 11. cxb3 Kg7 12. f4 c5 13. Qc3 Re8 14. Rf3 Kf8 15. Bxf6 Qxe4 16. Bg7+ Kg8 17. Rg3 Kh7 18. Bf6 Rg8 19. Rxg8 Kxg8 20. Re1 Qxf4 21. Re8+ Kh7 22. g3 b4 23. Qc2+ Bf5 24. gxf4 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqk2r/pp1p1ppp/4pn2/2p5/2PP4/1Qb5/PP2PPPP/R1B1KBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. bxc3 O-O 2. Nf3 b6 3. Bg5 Nc6 4. e4 h6 5. Bh4 g5 6. Nxg5 hxg5 7. Bxg5 cxd4 8. Rd1 dxc3 9. Rd3 d5 10. Rg3 Kh7 11. cxd5 Nd4 12. Qxc3 e5 13. Bd3 Kh8 14. O-O Qd6 15. Qd2 Nh7 16. f4 Nxg5 17. Rxg5 f5 18. Qe3 Qh6 19. fxe5 Kh7 20. exf5 Bxf5 21. e6 a5 22. e7 Rf6 23. h4 Qxh4 24. Bxf5+ Nxf5 25. Rfxf5 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "r1bqk2r/pppp1ppp/2n4n/8/1b1NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bxh6 gxh6 2. Bc4 Rg8 3. O-O d6 4. Nxc6 bxc6 5. f4 Qh4 6. Kh1 Rb8 7. Qd3 Bc5 8. a3 Rxb2 9. g3 Qh5 10. f5 Rb8 11. Rae1 Qg5 12. e5 d5 13. Ba6 Qd8 14. Bxc8 Qxc8 15. Na4 Bf8 16. e6 f6 17. Qc3 Be7 18. Nc5 Kf8 19. Nd7+ Kg7 20. Nxb8 Qxb8 21. Qxc6 Qb6 22. Qxd5 a5 23. Rb1 Rd8 24. Rxb6 Rxd5 25. Rc6 Bd6 26. c4 Re5 27. Rc1 Rc5 28. Rxc5 Bxc5 29. Rd1 Bxa3 30. Rd7+ Kf8 31. Rxc7 Be7 32. c5 h5 33. c6 Bd6 34. Rxh7 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnb1kb1r/pp1q1ppp/2p1pn2/2Pp4/3P4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bg5 b6 2. Bxf6 gxf6 3. e4 bxc5 4. exd5 cxd5 5. Bb5 Nc6 6. dxc5 a6 7. Ba4 Bb7 8. b4 Bg7 9. Ne2 O-O 10. O-O Qc7 11. Ng3 Ne7 12. Rc1 e5 13. Nh4 Bc8 14. Qh5 Rd8 15. Nhf5 Nxf5 16. Nxf5 Bxf5 17. Qxf5 Rab8 18. Bc2 e4 19. Bb3 Re8 20. Qxd5 Rxb4 21. c6 Rb5 22. Qd7 Re7 23. Rfd1 Rb8 24. Qg4 Rd8 25. Rxd8+ Qxd8 26. Rd1 Qe8 27. Ba4 Qb8 28. g3 e3 29. fxe3 Rxe3 30. Rd7 Qb1+ 31. Kg2 Qxa2+ 32. Kh3 Re8 33. c7 h5 34. Qf5 Qxa4 35. Rd8 Qc6 36. c8=Q 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbq1b1r/pp1kpppp/2p2n2/8/2pP4/2N2N2/PP1KPPPP/R1BQ1B1R w - - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. e4 b5 2. e5 Nd5 3. a4 Nxc3 4. bxc3 e6 5. Ke1 Ke8 6. Ng5 h6 7. Ne4 Qd5 8. Qg4 b4 9. Nd6+ Bxd6 10. exd6 Kf8 11. cxb4 Nd7 12. Bd2 e5 13. Rc1 exd4 14. Bxc4 Qxd6 15. Kd1 Ne5 16. Qe4 f5 17. Qh4 Nxc4 18. Rxc4 Be6 19. Rxd4 Bd5 20. Re1 Kg8 21. Rd3 Rf8 22. Qf4 Qf6 23. Rg3 Qf7 24. Bc3 Rh7 25. Kc1 Rd8 26. Qh4 Re8 27. Rxe8+ Qxe8 28. Qd4 Qe7 29. h4 h5 30. b5 Kh8 31. Rg6 Bg8 32. bxc6 Qf7 33. Rd6 Qc7 34. Qc5 f4 35. Rd7 Qc8 36. Qd6 Bf7 37. Rd8+ Qxd8 38. Qxd8+ 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "0-1"]
+[FEN "r1bqkb1r/pp1pppp1/2n5/2pnP2p/6P1/2P2N2/PP1P1P1P/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. g5 d6 2. d4 cxd4 3. Nxd4 dxe5 4. Nxc6 bxc6 5. Bg2 Qc7 6. g6 fxg6 7. Qa4 Kf7 8. O-O Bf5 9. Nd2 Nf4 10. Be4 Nh3+ 11. Kg2 Ng5 12. Bxf5 gxf5 13. Nc4 Ne6 14. Rd1 Kf6 15. f3 g6 16. Re1 e4 17. fxe4 f4 18. Kh1 Bh6 19. Qc2 Kg7 20. Qa4 Rhf8 21. Rg1 f3 22. Qc2 Bxc1 23. Raxc1 f2 24. Rgf1 Qf4 25. Qe2 Qh4 26. Qe3 Rad8 27. Ne5 Ng5 28. Rc2 Nxe4 29. Re2 Rf4 30. c4 c5 31. b4 cxb4 32. Nc6 Rdf8 33. Nd4 R8f6 34. c5 Rg4 35. c6 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "r1bqkb1r/p1p2ppp/1pn1pn2/3p4/3PP3/5N1P/PPPN1PP1/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. e5 Nd7 2. c3 Ne7 3. Bd3 c5 4. Nf1 Bb7 5. Ng3 g6 6. O-O Bg7 7. h4 h5 8. Ng5 Rc8 9. Qf3 Rf8 10. Nxh5 gxh5 11. Qxh5 Rc6 12. b4 a6 13. a4 cxb4 14. cxb4 b5 15. axb5 axb5 16. Bxb5 Rb6 17. Bd3 Bc8 18. Ra7 Bf6 19. exf6 Nxf6 20. Qh6 Neg8 21. Qh8 Qd6 22. Rxf7 Rxf7 23. Bg6 Rb7 24. Nxf7 Rxf7 25. Bg5 Kf8 26. Bxf7 Kxf7 27. Bxf6 Nxf6 28. Qxc8 Qxb4 29. Qc7+ Qe7 30. Qxe7+ Kxe7 31. f3 Nh5 32. g4 Nf4 33. Kf2 Kf6 34. Ra1 Nd3+ 35. Ke3 Nb4 36. Ra7 Nc2+ 37. Kf4 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1/2-1/2"]
+[FEN "r1bqk2r/pppp1ppp/2nb1n2/1B2p3/4P3/4QN2/PPPP1PPP/RNB1K2R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "THREEFOLD_REPETITION"]
+
+1. O-O O-O 2. Nc3 b6 3. d3 h6 4. Ba4 Ne7 5. Nh4 c6 6. Qg3 Kh7 7. d4 Nh5 8. Qd3 a5 9. Qf3 Nf6 10. Bxh6 Kxh6 11. Qh3 Nh5 12. Ne2 Ba6 13. Ng3 g6 14. Rfd1 exd4 15. Nxh5 gxh5 16. Rxd4 Qb8 17. Rad1 Bc5 18. Qe3+ Kh7 19. Qg5 Be2 20. Nf5 Qe5 21. Qh6+ Kg8 22. Qg5+ Ng6 23. Rd6 Bxd6 24. Rxd6 Qxb2 25. f3 Rae8 26. Rxg6+ fxg6 27. Qxg6+ Kh8 28. Qxh5+ Kg8 29. Qg6+ Kh8 30. Qh6+ Kg8 31. Bb3+ d5 32. Qg6+ Kh8 33. Qh6+ Kg8 34. Bxd5+ cxd5 35. Qg6+ Kh8 36. Qh6+ Kg8 37. Qg6+ Kh8 38. Kf2 Rf7 39. Qxf7 Bb5 40. Qh5+ Kg8 41. Qg6+ Kh8 42. Qh6+ Kg8 43. Qg6+ Kh8 44. Qh6+ Kg8 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqk2r/ppp1ppbp/6p1/3p4/2PP1Pn1/6P1/PP2P1BP/RNBQK1NR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. cxd5 c5 2. dxc6 Nxc6 3. e3 Qa5+ 4. Nc3 O-O 5. Nf3 Qa6 6. h3 Nf6 7. Qe2 Nb4 8. Qxa6 bxa6 9. O-O Rb8 10. Bd2 Be6 11. b3 Rfc8 12. g4 Nbd5 13. Nxd5 Bxd5 14. Rfc1 Ne4 15. Ng5 Nf6 16. Rxc8+ Rxc8 17. Rc1 Rxc1+ 18. Bxc1 h6 19. Nf3 Ne4 20. Ba3 e6 21. Ne5 Bf8 22. Bxe4 Bxe4 23. Bc5 Bb1 24. a3 Bg7 25. b4 Bxe5 26. dxe5 g5 27. Bxa7 Bc2 28. Kf2 Kg7 29. Kf3 Kg6 30. Bc5 Ba4 31. Be7 Bc6+ 32. e4 gxf4 33. Kxf4 Bb5 34. Ke3 Ba4 35. Kd4 Bc6 36. h4 Kh7 37. Kc5 Bxe4 38. a4 Bf3 39. b5 h5 40. gxh5 a5 41. b6 Be4 42. Kd6 Bg2 43. Kc7 Kg8 44. b7 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rn2kbnr/pp3ppp/2p1pq2/3p4/1P4b1/5NP1/P1PPPPBP/RNBQ1RK1 w kq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. c3 Nd7 2. Qb3 h5 3. d4 Bxf3 4. Bxf3 h4 5. Nd2 Be7 6. Re1 e5 7. e4 exd4 8. cxd4 Qxd4 9. Rb1 Ngf6 10. exd5 hxg3 11. hxg3 Nxd5 12. Nc4 Qf6 13. Bb2 Qh6 14. Ne3 N5f6 15. Nf1 a6 16. Ba3 Kf8 17. Rbd1 g6 18. Rxe7 Kxe7 19. b5+ c5 20. Bxb7 Ra7 21. Qc3 Qg5 22. f4 Qf5 23. Bf3 Kf8 24. b6 Nxb6 25. Bxc5+ Kg7 26. Bxb6 Rc8 27. Qb2 Rb8 28. Rd6 Rd7 29. Rc6 Rxb6 30. Qxb6 Qd3 31. Rxf6 Qxf3 32. Rd6 Rxd6 33. Qxd6 Qe2 34. Qe5+ Qxe5 35. fxe5 f6 36. exf6+ Kxf6 37. Kf2 Ke5 38. Ke3 a5 39. a4 Kd5 40. Kd3 Kc5 41. Kc3 Kd5 42. Nd2 Kc5 43. Nb3+ Kb6 44. Kd4 g5 45. g4 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "r1bqkb1r/1ppn1ppp/4pn2/p2p4/2PP3B/5N2/PP2PPPP/RN1QKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. e3 Be7 2. Nc3 O-O 3. Qc2 c5 4. Rd1 cxd4 5. Rxd4 h6 6. Be2 b6 7. cxd5 exd5 8. O-O Bb7 9. Bd3 Bc5 10. Rf4 Be7 11. Rd1 g5 12. Nxg5 hxg5 13. Bxg5 Kg7 14. Qe2 Rh8 15. Rf5 Bc8 16. Bf4 Nc5 17. Qf3 Bxf5 18. Bxf5 Kf8 19. e4 d4 20. Nb5 d3 21. e5 Nd5 22. Bg3 Nb4 23. Nd6 Bxd6 24. exd6 Ra7 25. a3 Nba6 26. Be5 f6 27. Bxd3 Kg7 28. Bc3 Nxd3 29. Qg3+ Kf7 30. Qxd3 Nc5 31. Qd5+ Kg7 32. g4 Kf8 33. b4 Na4 34. Ba1 axb4 35. axb4 Rh3 36. Bxf6 Qxf6 37. d7 Qd8 38. Qf5+ Kg7 39. g5 Rf3 40. Qxf3 Rxd7 41. Qf6+ Qxf6 42. gxf6+ Kxf6 43. Rxd7 Kf5 44. Rb7 Kg5 45. Kg2 Kg6 46. Kg3 Kh5 47. f4 Nc3 48. Rxb6 Ne4+ 49. Kf3 Nd2+ 50. Ke2 Nb3 51. Ke3 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqk1nr/p4ppp/1p2p3/2ppP3/1b1P4/2N5/PPPB1PPP/R2QKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nb5 Bxd2+ 2. Qxd2 Kf8 3. Nd6 Ne7 4. Nf3 h6 5. c4 Nbc6 6. cxd5 exd5 7. Bb5 Be6 8. Rc1 c4 9. b3 Na5 10. bxc4 Nxc4 11. Bxc4 dxc4 12. O-O Qc7 13. Rc2 a6 14. a4 Qc6 15. Rb1 Kg8 16. Rb4 a5 17. Rbxc4 Bxc4 18. Rxc4 Qd5 19. Rc7 Qe6 20. Rb7 Kh7 21. Qc2+ Qg6 22. Qb3 Nf5 23. Nxf5 Qxf5 24. Rxf7 Qe4 25. h4 Rhf8 26. Rxf8 Rxf8 27. d5 b5 28. Qxb5 Rc8 29. Qb3 Rc1+ 30. Kh2 Rb1 31. Qc3 Rd1 32. d6 Qf4+ 33. g3 Qxa4 34. e6 Rxd6 35. Qc5 Rd8 36. Qf5+ Kg8 37. Qf7+ Kh7 38. e7 Rb8 39. Ne5 Qe8 40. Qf5+ g6 41. Qf6 h5 42. g4 Kg8 43. gxh5 gxh5 44. Qe6+ Kg7 45. Nd7 Ra8 46. Nf6 Qf7 47. e8=Q Rxe8 48. Nxe8+ Kf8 49. Qxf7+ Kxf7 50. Nd6+ Kf6 51. Nc4 Kf5 52. Kg3 a4 53. Kf3 a3 54. Nxa3 Ke5 55. Nc2 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rn1qkb1r/pbpp1pp1/1p2pn2/7p/2P5/5NP1/PP1PPPBP/RNBQ1RK1 w kq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. d4 Nc6 2. Re1 Na5 3. Nbd2 c5 4. d5 exd5 5. cxd5 Nxd5 6. Nb3 Nc7 7. Nxa5 bxa5 8. Qb3 Bd5 9. Qc2 Be7 10. Bd2 h4 11. Bxa5 hxg3 12. hxg3 Rb8 13. Red1 Be6 14. Nd4 Qc8 15. Nf5 Bxf5 16. Qxf5 Ne6 17. Bc3 Rh6 18. Rac1 Kf8 19. b4 Kg8 20. Rd5 Bg5 21. Rcd1 cxb4 22. Be5 Rb7 23. Qe4 Qc6 24. Bd6 Rb6 25. Bxb4 f5 26. Qb1 Qa4 27. a3 f4 28. g4 Be7 29. Rxd7 Bxb4 30. axb4 Rxb4 31. Qf5 Rf6 32. Rd8+ Nxd8 33. Rxd8+ Kf7 34. Qd5+ Ke7 35. g5 Re6 36. Rc8 Qa1+ 37. Bf1 Qe5 38. Qd8+ Kf7 39. Qf8+ Kg6 40. Qxb4 a5 41. Qc4 Qe4 42. e3 Qxc4 43. Bxc4 Rd6 44. exf4 Rd4 45. Kg2 Rxf4 46. Kg3 Kxg5 47. Rc5+ Rf5 48. f4+ Kf6 49. Rxf5+ Kxf5 50. Bb5 Kg6 51. Kg4 Kf6 52. Ba4 Kg6 53. Bb3 Kf6 54. Bd1 Kg6 55. Bc2+ Kf6 56. Kh4 a4 57. Bxa4 Kf5 58. Kg3 Ke6 59. Kg4 Kf6 60. Bc2 Ke6 61. Kg5 Kd5 62. Kg6 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqkbnr/pppp3p/4p1p1/5p2/Q1P5/5N2/PP1PPPPP/RNB1KB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. d4 Nf6 2. Bg5 Bg7 3. e3 O-O 4. Nc3 h6 5. Bxf6 Qxf6 6. c5 a6 7. Be2 Nc6 8. O-O d5 9. cxd6 cxd6 10. Qa3 d5 11. Na4 Qd8 12. Rac1 g5 13. Qb3 g4 14. Ne1 b5 15. Nc5 Ne7 16. a4 bxa4 17. Qxa4 Qd6 18. Ned3 Ng6 19. Rc2 h5 20. f4 Rb8 21. b4 Qd8 22. Nxa6 Ra8 23. b5 Kh7 24. Rfc1 Rf7 25. Ndb4 Rb7 26. Nc6 Qf8 27. Qa5 Bf6 28. b6 Bd7 29. Ne5 Nxe5 30. Rc7 Rc8 31. dxe5 Be7 32. Rxc8 Bxc8 33. Nc5 Bxc5 34. Rxc5 Rg7 35. Bd3 Bb7 36. Rc7 h4 37. Qa7 Rxc7 38. bxc7 Bc8 39. Qb8 g3 40. Bf1 Kg7 41. Qa8 Kf7 42. Kh1 Qg8 43. Qb8 Qe8 44. Kg1 Qf8 45. Qa8 Kg7 46. Kh1 Kf7 47. h3 Qe8 48. Qb8 Qf8 49. Kg1 Qe8 50. Qb5 Qe7 51. Qa5 Kg7 52. Bd3 Qf8 53. Kf1 Bb7 54. Ke2 Kf7 55. Kd2 Qc8 56. Be2 Qf8 57. Kc3 Qe7 58. Kd4 Qd7 59. Bb5 Qe7 60. Bc6 Bc8 61. Qc5 Kf8 62. Qd6 Kf7 63. Kc5 Kf8 64. Kb6 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "1rbqkb1r/ppp2ppp/2n2n2/3pp3/2P5/2N2NPB/PP1PPP1P/R1BQK2R w KQk - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bxc8 Rxc8 2. cxd5 Nxd5 3. O-O Be7 4. d4 exd4 5. Nxd4 Nxc3 6. bxc3 Nxd4 7. cxd4 Qd7 8. Qb3 b6 9. Rd1 h5 10. Qf3 h4 11. e4 Qh3 12. Bf4 g5 13. Be3 hxg3 14. hxg3 g4 15. Qg2 c5 16. Rab1 c4 17. Qxh3 Rxh3 18. Rb5 f6 19. Rc1 Kf7 20. Kf1 Ba3 21. Rc2 Rh1+ 22. Ke2 Bd6 23. Bd2 Rh2 24. Ke3 Bf8 25. Rf5 Kg6 26. Ke2 Bd6 27. Bf4 Bf8 28. Rb5 Rh1 29. e5 Rh5 30. a4 fxe5 31. Bxe5 Rh1 32. a5 bxa5 33. Ke3 Bh6+ 34. Ke4 a4 35. Ra5 Re1+ 36. Kd5 c3 37. Ra6+ Kh5 38. f4 gxf3 39. Rh2+ Kg4 40. Rh4+ Kf5 41. Rf6+ Kg5 42. Rhxh6 Rxe5+ 43. Kxe5 Re8+ 44. Kd5 c2 45. Rhg6+ Kh5 46. g4+ Kh4 47. Rh6+ Kg5 48. Rfg6+ Kf4 49. Rc6 Rd8+ 50. Ke6 Re8+ 51. Kf6 f2 52. Rh1 Rh8 53. Rxc2 Rxh1 54. Rxf2+ Kxg4 55. d5 Rd1 56. Ke6 Re1+ 57. Kd7 a5 58. d6 a3 59. Rc2 Rb1 60. Kc7 a2 61. Rxa2 Rc1+ 62. Kd8 Kf5 63. d7 Kg6 64. Rxa5 Kf7 65. Ra8 Rc5 66. Rc8 Rd5 67. Kc7 Ke6 68. d8=Q Rxd8 69. Rxd8 Ke5 70. Rd7 Ke4 71. Kd6 Kd4 72. Re7 Kc4 73. Kc6 Kd4 74. Re8 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1-0"]
+[FEN "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Re1 b5 2. Bb3 d6 3. c3 O-O 4. a4 Bg4 5. d3 Qd7 6. h3 Bh5 7. Nbd2 Rfb8 8. a5 b4 9. Ba4 Rb5 10. Bxb5 axb5 11. Nf1 bxc3 12. bxc3 Nxa5 13. Ng3 Bg6 14. d4 Bf8 15. dxe5 dxe5 16. Nxe5 Qxd1 17. Rxd1 Bxe4 18. Ng4 Bc2 19. Nxf6+ gxf6 20. Rd7 Ba4 21. Be3 c6 22. Nh5 f5 23. Bf4 Rc8 24. Rd3 Nc4 25. Rg3+ Kh8 26. Bg5 h6 27. Bf6+ Kh7 28. Bd4 Bd6 29. Nf6+ Kh8 30. Nd7+ f6 31. Bxf6+ Kh7 32. Rg7+ Kh8 33. Rg4+ Kh7 34. Rxc4 c5 35. Rh4 Kg6 36. Re1 Bb3 37. Ne5+ Bxe5 38. Bxe5 h5 39. Re3 Bd1 40. Rd3 Be2 41. Rd2 b4 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "r1bqkb1r/p1p2ppp/1pn1pn2/3p4/3PP3/5N1P/PPPN1PP1/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. e5 Nd7 2. c4 Ne7 3. Bd3 Nb8 4. cxd5 Nxd5 5. O-O Qd7 6. a3 Nc6 7. Ne4 Bb7 8. b4 Nce7 9. Bd2 Ng6 10. Re1 Be7 11. g3 f5 12. exf6 gxf6 13. a4 O-O 14. Qb3 a6 15. a5 Kh8 16. Kg2 e5 17. dxe5 fxe5 18. Bb1 Bxb4 19. Ra2 Bxd2 20. Nfxd2 b5 21. Kh2 c5 22. Rb2 Rad8 23. Qa3 c4 24. Rc1 Bc8 25. g4 Nh4 26. Kh1 Nf4 27. Re1 Bb7 28. Kh2 Bxe4 29. Rxe4 Nd3 30. Bxd3 Rxf2+ 31. Kg3 Rg2+ 32. Kxh4 Qg7 33. Rxe5 Qxe5 34. Bf5 Qf6+ 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rn2kbnr/pp3ppp/2p1pq2/3p4/1P4b1/5NP1/P1PPPPBP/RNBQ1RK1 w kq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. c3 Nd7 2. d4 Qd8 3. a4 Ngf6 4. Nbd2 Bd6 5. Re1 O-O 6. e4 e5 7. exd5 cxd5 8. h3 Bxf3 9. Nxf3 e4 10. Nh4 g6 11. Bd2 Rc8 12. Bf1 Re8 13. a5 Nf8 14. b5 Ne6 15. Ng2 Bc7 16. Qa4 Bb8 17. Qa2 Qd7 18. Be2 Ng7 19. Bg5 Ngh5 20. Ne3 Qxh3 21. Bxh5 Nxh5 22. Nxd5 Bd6 23. Rac1 h6 24. Bxh6 Re6 25. Qd2 g5 26. Bxg5 Kg7 27. Be7 Rg6 28. Bxd6 Rh8 29. Ne3 Nxg3 30. Bf8+ Kxf8 31. fxg3 Qh1+ 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbq1b1r/pp1kpppp/2p2n2/8/2pP4/2N2N2/PP1KPPPP/R1BQ1B1R w - - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. e4 Ke8 2. Bxc4 b5 3. Bd3 b4 4. Ne2 e6 5. Ke1 Nbd7 6. Ng3 Qb6 7. Bf4 Be7 8. Rc1 Bb7 9. Kf1 c5 10. Ne5 Nxe5 11. dxe5 Nd7 12. h4 Rd8 13. Kg1 Ba6 14. Bxa6 Qxa6 15. Qg4 g6 16. Qe2 Qxa2 17. Nf1 Nb6 18. Ne3 Qa4 19. Bg5 Rd4 20. Bxe7 Kxe7 21. Nc2 Rc4 22. Qf3 Rxc2 23. Qf6+ Kd7 24. Rd1+ Kc7 25. Qxh8 Rxb2 26. Qd8+ Kb7 27. Rh3 Ra2 28. Rd6 Ra3 29. Qe7+ Ka6 30. Qc7 Kb5 31. Qxf7 Rxh3 32. gxh3 b3 33. Qxe6 b2 34. Qe8+ Kb4 35. Qxa4+ Nxa4 36. Rd1 Nc3 37. Re1 Ne2+ 38. Kg2 Nd4 39. h5 c4 40. hxg6 hxg6 41. Rd1 Ne6 42. Rb1 c3 43. f4 Nxf4+ 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "r1bqk2r/pppp1ppp/2n4n/8/1b1NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. Bc4 d6 2. Bxh6 gxh6 3. O-O Rg8 4. Nce2 Nxd4 5. Qxd4 Bc5 6. Qc3 Qe7 7. Ng3 Bd7 8. b4 Bb6 9. Nf5 Bxf5 10. exf5 Qg5 11. Rae1+ Kf8 12. Qh3 Rd8 13. c3 d5 14. Bd3 Qf6 15. Bc2 Kg7 16. Qf3 c6 17. h3 Bc7 18. g3 h5 19. h4 Kh8 20. Kg2 Rg4 21. Re3 Rdg8 22. Rfe1 Rxh4 23. Re8 Rg4 24. b5 Bd6 25. Bd3 h6 26. Rxg8+ Kxg8 27. Re8+ Kh7 28. bxc6 bxc6 29. Rc8 Be5 30. c4 Rd4 31. cxd5 cxd5 32. Qe2 Rg4 33. Rc5 Kg7 34. Rxd5 Rd4 35. Rxd4 Bxd4 36. Qxh5 Qc6+ 37. Kg1 Qc1+ 38. Bf1 Qg5 39. Qf3 h5 40. Kg2 h4 41. Qd5 Qd2 42. f6+ Kh6 43. Be2 Qxe2 44. Qxd4 hxg3 45. Qxa7 gxf2 46. Qxf2 Qe4+ 47. Kg1 Qc4 48. Qb2 Kg6 49. Qg2+ Kxf6 50. Qf1+ Qxf1+ 51. Kxf1 Ke5 52. Kg2 Kd5 53. Kf3 Kd4 54. Kf4 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1-0"]
+[FEN "rnbqk2r/pp1p1ppp/4pn2/2p5/2PP4/1Qb5/PP2PPPP/R1B1KBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. bxc3 O-O 2. Nf3 Nc6 3. dxc5 Ne4 4. Ba3 Qe7 5. Rd1 Nxc5 6. g3 b6 7. Bg2 Ba6 8. Nd2 Na5 9. Qa4 Rad8 10. Nb3 Nxa4 11. Bxe7 Nxc4 12. Bxd8 Rxd8 13. Rc1 Na3 14. Be4 Rc8 15. Bd3 Bc4 16. Kd2 Bd5 17. Rhe1 Kf8 18. e4 Bb7 19. Ke3 Nb2 20. Nd2 b5 21. g4 d6 22. h4 a5 23. g5 Ba6 24. Bf1 a4 25. Kf4 Bb7 26. Be2 d5 27. e5 d4 28. cxd4 Nc2 29. Rf1 b4 30. Ne4 a3 31. Bb5 b3 32. axb3 Nxd4 33. Rxc8+ Bxc8 34. Bc4 Nxc4 35. bxc4 Nb3 36. Nc3 Ba6 37. Rd1 Ke8 38. Rd6 Bxc4 39. Rc6 Bf1 40. Rc8+ Kd7 41. Ra8 Nc5 42. Rxa3 Nd3+ 43. Ke4 Ne1 44. Ra7+ Ke8 45. h5 Bg2+ 46. Ke3 Nc2+ 47. Kf4 Nd4 48. g6 hxg6 49. hxg6 fxg6 50. Rxg7 Kf8 51. Rxg6 Ba8 52. Kg5 Kf7 53. Rf6+ Kg7 54. Kf4 Kg8 55. Ne4 Bd5 56. Ng5 Kh8 57. Ke3 Nc2+ 58. Kd3 Nb4+ 59. Kc3 Nc6 60. f4 Kg7 61. Nxe6+ Kg8 62. Rf8+ Kh7 63. Nd4 Kg7 64. Rf6 Ne7 65. f5 Ba2 66. Kd3 Bb1+ 67. Kc4 Ng8 68. Rb6 Ba2+ 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "r1bqkb1r/pp1pppp1/2n5/2pnP2p/6P1/2P2N2/PP1P1P1P/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. gxh5 d6 2. d4 cxd4 3. Nxd4 Nxd4 4. cxd4 e6 5. Nc3 dxe5 6. dxe5 Nxc3 7. Qxd8+ Kxd8 8. bxc3 Rxh5 9. Bf4 Bd7 10. Be2 Rh3 11. Rd1 Rxc3 12. Bb5 Rc7 13. Be3 b6 14. Rg1 Ke7 15. Ba6 Ke8 16. Ke2 Rc2+ 17. Rd2 Rxd2+ 18. Bxd2 Bc6 19. Bg5 Bc5 20. Be3 Bxe3 21. Kxe3 Ke7 22. Rc1 Kd7 23. Rd1+ Bd5 24. Bb5+ Kc7 25. Rc1+ Kb7 26. Bc4 Bxc4 27. Rxc4 Rc8 28. Rf4 Rc7 29. a4 a5 30. Kd3 b5 31. axb5 Kb6 32. h4 Kxb5 33. Rd4 a4 34. Rd8 a3 35. Rb8+ Ka4 36. Ra8+ Kb3 37. Rb8+ Ka2 38. h5 Ka1 39. Rb4 a2 40. f4 Rc1 41. Rb7 Rb1 42. Rxf7 Kb2 43. Rb7+ Kc1 44. Rc7+ Kd1 45. Rxg7 Ke1 46. Ra7 a1=Q 47. Rxa1 Rxa1 48. f5 exf5 49. Ke3 Ra4 50. h6 Re4+ 51. Kf3 Rxe5 52. Kf4 Re6 53. Kg5 Rxh6 54. Kxh6 f4 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1-0"]
+[FEN "r1bqkb1r/1ppn1ppp/4pn2/p2p4/2PP3B/5N2/PP2PPPP/RN1QKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. e3 Be7 2. Nc3 O-O 3. Rc1 a4 4. Nxa4 c5 5. Nc3 Ne4 6. cxd5 Nxc3 7. Bxe7 Nxd1 8. Bxd8 Rxd8 9. Rxd1 exd5 10. dxc5 Nxc5 11. a3 Rd6 12. Bb5 Bg4 13. Rc1 Ne6 14. Ke2 Bh5 15. Rhd1 Rdd8 16. h3 f5 17. Bd3 g6 18. Bb1 Ra5 19. Ba2 Rb5 20. b4 Kg7 21. Rd3 Kh6 22. Rcd1 Nc7 23. R1d2 Rb6 24. Bxd5 Nxd5 25. Rxd5 Ra8 26. R5d3 Raa6 27. Rc3 Ra8 28. Rd4 Bxf3+ 29. Kxf3 Kg5 30. h4+ Kh5 31. g3 Rb5 32. Rd7 h6 33. Rcc7 Ra7 34. Rh7 Rxa3 35. Rxb7 Rxb7 36. Rxb7 Ra2 37. Rb8 Rb2 38. b5 Rb4 39. b6 Rb2 40. b7 Rb4 41. Kg2 Rb3 42. e4 fxe4 43. Kh3 g5 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1-0"]
+[FEN "rnbqk2r/ppp1ppbp/6p1/3p4/2PP1Pn1/6P1/PP2P1BP/RNBQK1NR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. cxd5 c5 2. h3 Nf6 3. dxc5 Qa5+ 4. Qd2 Qxc5 5. e4 Na6 6. Ne2 e6 7. d6 e5 8. a3 Qb6 9. Nbc3 Be6 10. b4 O-O 11. Bb2 Rfe8 12. Rf1 Bb3 13. fxe5 Rxe5 14. Na4 Bxa4 15. Bxe5 Nxe4 16. Bxe4 Bxe5 17. Rc1 Rf8 18. Rf3 Kg7 19. Qd5 Bxd6 20. Qxb7 Nb8 21. Qxb6 axb6 22. Re3 Re8 23. Kf2 Be5 24. Bf3 Bd7 25. Kg2 Re7 26. Nd4 Kf8 27. Rce1 Bf6 28. Rxe7 Bxe7 29. b5 Bd6 30. a4 Bb4 31. Rd1 Ke7 32. Bd5 f5 33. Nf3 Bc8 34. Ne5 Bc5 35. h4 Kf6 36. Re1 Bb4 37. Re2 Bd7 38. Nc6 Bd6 39. a5 bxa5 40. Nxa5 Be5 41. Nc4 Bc3 42. b6 Bb4 43. Ra2 Bb5 44. Ra8 Bxc4 45. Bxc4 Bd6 46. Ra7 h6 47. Rf7+ Ke5 48. Bb5 h5 49. Be8 Bc5 50. Rb7 Na6 51. Bxg6 Ke6 52. Bxh5 Be3 53. Rh7 Bd4 54. Bf7+ Ke5 55. Bc4 Nc5 56. b7 Nxb7 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnb1kb1r/pp1q1ppp/2p1pn2/2Pp4/3P4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bf4 Be7 2. e3 Qd8 3. Bd3 Nh5 4. Be5 Nd7 5. O-O f6 6. Bd6 Bxd6 7. cxd6 f5 8. a4 Nb8 9. a5 Qxd6 10. Qc2 O-O 11. Rfc1 a6 12. Qb3 Nf6 13. Qa3 Qd8 14. Ne2 Nbd7 15. h3 Re8 16. b3 Ne4 17. Ne5 Qh4 18. Bxe4 fxe4 19. Ng4 e5 20. Nxe5 Nxe5 21. dxe5 Bxh3 22. gxh3 Qxh3 23. Qb2 Qg4+ 24. Kf1 Rf8 25. e6 Rf3 26. Ng1 Rf6 27. e7 Re8 28. Qe5 Qd7 29. Ne2 Rxe7 30. Qb8+ Re8 31. Qh2 Rf3 32. Nd4 Rh3 33. Qg2 Rf8 34. Ke1 Rf6 35. Rc2 Rg6 36. Qf1 Rh2 37. b4 Rgg2 38. Re2 Qd6 39. Rb1 Qf6 40. Kd2 Rxf2 41. Qg1 Qxd4+ 42. exd4 Rxe2+ 43. Kc1 Rc2+ 44. Kd1 Rhd2+ 45. Ke1 Rg2 46. Qe3 Rh2 47. Kd1 Ra2 48. Qe1 e3 49. Qxe3 Rh1+ 50. Qe1 Rxe1+ 51. Kxe1 h5 52. Rb3 g5 53. Re3 Kf7 54. Re5 Kg6 55. Kf1 h4 56. Re6+ Kf5 57. Rh6 Kf4 58. Rh7 Kg3 59. b5 axb5 60. Ke1 h3 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "r1bqk2r/pppp1ppp/2nb1n2/1B2p3/4P3/4QN2/PPPP1PPP/RNB1K2R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. O-O O-O 2. c3 Re8 3. Qe2 Ne7 4. d4 Ng6 5. Bd3 c6 6. h3 Nh5 7. dxe5 Bc5 8. Qd1 d6 9. b4 Bb6 10. exd6 Nhf4 11. Bc2 Nxh3+ 12. gxh3 Bxh3 13. Na3 Qd7 14. Nh2 Bxf1 15. Nxf1 Qh3 16. Qd3 Qg4+ 17. Qg3 Qe2 18. Bd2 Ne5 19. Bh6 Ng6 20. Bg5 Re6 21. Bd1 Qxe4 22. Bc2 Qe2 23. Rd1 Ne5 24. Kg2 h6 25. Rd2 Qh5 26. Bf4 Ng6 27. Bd1 Nxf4+ 28. Qxf4 Qg6+ 29. Ng3 Rf6 30. Qc4 Rd8 31. d7 Qg5 32. Nb1 Rf4 33. Qd3 g6 34. a4 Kg7 35. Bf3 h5 36. a5 Bc7 37. Kf1 h4 38. Ne4 Qe5 39. Nc5 h3 40. Nxb7 Rh8 41. Re2 Qf6 42. Bh1 h2 43. Nd2 Rg4 44. Re1 Rg1+ 45. Ke2 Qe5+ 46. Ne4 f5 47. d8=R Bxd8 48. Nxd8 Re8 49. Qd7+ Re7 50. Qxc6 Kh7 51. Kd2 Qf4+ 52. Kc2 Rxe1 53. Nf6+ Kg7 54. Nd5 Qe5 55. Kb3 Rxh1 56. Nxe7 Rb1+ 57. Ka2 Qxe7 58. Ne6+ Qxe6+ 59. Qxe6 h1=Q 60. Qe5+ Kh7 61. Qe7+ Kh6 62. Qf8+ Kh5 63. Qh8+ Kg5 64. Qd8+ Kg4 65. Qd4+ f4 66. Qd7+ Kf3 67. Qb7+ Kxf2 68. Qxa7+ Kg3 69. Qd4 Ra1+ 70. Kb3 Qd1+ 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "rnbqk1nr/p4ppp/1p2p3/2ppP3/1b1P4/2N5/PPPB1PPP/R2QKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. Nb5 Bxd2+ 2. Qxd2 Kf8 3. Nd6 Nc6 4. Nf3 Nxd4 5. Nxd4 cxd4 6. Qxd4 Ne7 7. c4 Nc6 8. Qf4 f6 9. exf6 Qxf6 10. Qxf6+ gxf6 11. cxd5 exd5 12. Rc1 Bd7 13. Bb5 Ke7 14. Bxc6 Bxc6 15. Nf5+ Kd7 16. Kd2 Rae8 17. f3 Bb7 18. Rc3 Re5 19. Nd4 Rc8 20. Rxc8 Bxc8 21. Rc1 Rh5 22. h3 Rh6 23. Rc3 Bb7 24. Ra3 a6 25. Rb3 Kc7 26. Rc3+ Kd7 27. a4 a5 28. f4 Rg6 29. g4 h5 30. gxh5 Rh6 31. Rb3 f5 32. Nxf5 Rxh5 33. Rxb6 Rxf5 34. Rxb7+ Kc6 35. Rb5 Rxf4 36. Rxa5 Rh4 37. Ra6+ Kc5 38. a5 Rxh3 39. Rb6 Rh2+ 40. Kd3 Rh3+ 41. Kc2 Rh2+ 42. Kb3 Rh1 43. Rb8 Ra1 44. Kc3 d4+ 45. Kd3 Rd1+ 46. Kc2 Rh1 47. a6 Ra1 48. b4+ Kc4 49. b5 d3+ 50. Kd2 Ra2+ 51. Ke3 Re2+ 52. Kf3 Re7 53. b6 d2 54. Rd8 Re8 55. Rxd2 Kb5 56. Ra2 Kxb6 57. Ra1 Ra8 58. Rb1+ Kxa6 59. Ke4 Rh8 60. Kd5 Ka5 61. Kd4 Ka4 62. Kc4 Ka3 63. Kd5 Ka2 64. Rb7 Rd8+ 65. Ke4 Rh8 66. Ke3 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "1rbqkb1r/ppp2ppp/2n2n2/3pp3/2P5/2N2NPB/PP1PPP1P/R1BQK2R w KQk - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bxc8 Rxc8 2. cxd5 Nxd5 3. O-O Nb6 4. d3 Be7 5. a4 Bb4 6. a5 Nxa5 7. Nxe5 O-O 8. e4 Re8 9. Bf4 Qe7 10. Ng4 Nc6 11. Ne3 Qd7 12. Ncd5 Bc5 13. Nf5 Kh8 14. Nc3 Red8 15. Qg4 g6 16. Bg5 Bd4 17. Nh6 f6 18. Be3 Qg7 19. Qe6 Rd7 20. Bxd4 Nxd4 21. Qh3 Nc6 22. f4 Rxd3 23. f5 g5 24. Ng4 Nc4 25. Nd5 Rf8 26. Qh5 N4e5 27. Nf2 Rd2 28. b4 Nd4 29. Rfd1 Ndf3+ 30. Kg2 Rxd1 31. Rxd1 Rd8 32. Nd3 c6 33. Nxe5 Nxe5 34. Nf4 Rxd1 35. Qxd1 Qd7 36. Qxd7 Nxd7 37. Ne6 c5 38. b5 a6 39. bxa6 bxa6 40. Kf2 a5 41. Ke2 a4 42. Kd2 Kg8 43. Kc3 Kf7 44. Kb2 Ke7 45. Ka3 Kd6 46. Kxa4 Ke5 47. Kb5 Kxe4 48. Kc6 Ne5+ 49. Kxc5 h5 50. h3 Nd3+ 51. Kd6 Kxf5 52. Ke7 Nf2 53. Nd4+ Kg6 54. Ke6 Nxh3 55. Nc6 g4 56. Nd4 h4 57. gxh4 Nf4+ 58. Ke7 g3 59. Nf3 Kf5 60. Ng1 Ng6+ 61. Kf7 Nxh4 62. Ne2 g2 63. Ke7 Kg5 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbqkbnr/pppp3p/4p1p1/5p2/Q1P5/5N2/PP1PPPPP/RNB1KB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. d4 Be7 2. Nc3 Nf6 3. g3 O-O 4. Bg2 d5 5. O-O c6 6. Bf4 Nbd7 7. cxd5 exd5 8. e3 Ne4 9. h4 Ndf6 10. Ne5 Qb6 11. Qc2 Be6 12. f3 Nd6 13. Na4 Qd8 14. Nc5 Bc8 15. Kh2 Nh5 16. Bh6 f4 17. g4 Bxh4 18. Bxf8 Bg3+ 19. Kg1 Qh4 20. Bh1 Nf5 21. gxf5 fxe3 22. Be7 Qxd4 23. Qc3 Qf4 24. Ne4 Qxe5 25. Qxe5 Bxe5 26. Nd6 Bxf5 27. Nxf5 gxf5 28. Bg5 f4 29. Bh4 Re8 30. Rab1 e2 31. Rfe1 Bg7 32. Rbc1 d4 33. Rc2 d3 34. Rd2 Bd4+ 35. Kg2 Re3 36. Bf2 Bb6 37. a3 c5 38. Bxe3 fxe3 39. Rxd3 Nf4+ 40. Kg3 Nxd3 41. Rxe2 Bc7+ 42. f4 Nxf4 43. Rxe3 Nd5+ 44. Kf2 Nxe3 45. Kxe3 b6 46. Ke4 h5 47. Kf5 h4 48. Bg2 Kf7 49. Bf1 Bg3 50. Ke4 Ke6 51. a4 Kd6 52. b3 a5 53. Kd3 Ke5 54. Ke3 Bf4+ 55. Kf3 Bh2 56. Kg4 Bg3 57. Bc4 Kd4 58. Kf3 Kc3 59. Bd5 Kb4 60. Be6 b5 61. axb5 c4 62. bxc4 a4 63. c5 Kxb5 64. Ke4 a3 65. Kd3 Kxc5 66. Kc3 Bd6 67. Kb3 Kd4 68. Bh3 Ke5 69. Ka2 Kf4 70. Be6 Kg3 71. Bd5 h3 72. Kb3 Kh2 73. Be6 Kg2 74. Kc2 h2 75. Bd5+ Kg1 76. Be4 h1=Q 77. Bxh1 Kxh1 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbq1rk1/pppp1p1p/4pnp1/8/1bPP4/2N1B3/PPQ1PPPP/R3KBNR w KQ - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bg5 c5 2. dxc5 Bxc5 3. Nf3 h6 4. Bh4 Be7 5. e4 Nc6 6. e5 Ne8 7. Bg3 Ng7 8. Qd2 Nf5 9. Bd3 Re8 10. Bxf5 exf5 11. O-O g5 12. Nd5 b6 13. Rfe1 Bb7 14. h4 f4 15. Bxf4 gxf4 16. Qxf4 Nb4 17. Nf6+ Bxf6 18. exf6 Kh7 19. Ng5+ hxg5 20. Qxg5 Rxe1+ 21. Rxe1 Qh8 22. Re3 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1-0"]
+[FEN "rn1qkb1r/pbpp1pp1/1p2pn2/7p/2P5/5NP1/PP1PPPBP/RNBQ1RK1 w kq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. d4 Na6 2. Nc3 Ne4 3. Qb3 Nxc3 4. bxc3 Qc8 5. a4 Be7 6. a5 Nb8 7. d5 Na6 8. Rd1 Nc5 9. Qc2 O-O 10. Ng5 f5 11. Be3 e5 12. h4 Bd6 13. Ra3 Qe8 14. Rb1 Qg6 15. Rba1 Rab8 16. axb6 axb6 17. Ra7 Kh8 18. Kh2 Qe8 19. Bh3 Qg6 20. Kg1 Qf6 21. Qb1 Qg6 22. Bg2 Kg8 23. Qb5 Qe8 24. Qb2 Kh8 25. Qb1 Qg6 26. Qb5 Qe8 27. Qb2 Qg6 28. Qc2 Be7 29. Rb1 Bd6 30. Bh3 Qf6 31. Rd1 Qg6 32. Kh2 e4 33. Rb1 Qf6 34. Bd4 Qg6 35. Qb2 Be7 36. Qc1 Bd6 37. Qc2 Be7 38. Rb2 Bd6 39. Qb1 Kg8 40. Kg2 Qe8 41. Kg1 Qg6 42. Kh2 Qh6 43. Bg2 Ba6 44. Bxc5 Bxc5 45. Rxa6 Bxf2 46. Nh3 Bc5 47. Qe1 f4 48. gxf4 Rxf4 49. Rba2 Rg4 50. Ra8 Rxa8 51. Rxa8+ Kf7 52. Ng5+ Ke7 53. e3 Qf6 54. Kh1 Bd6 55. Kg1 Bc5 56. Qf2 Rf4 57. Qg3 Rg4 58. d6+ Bxd6 59. Qf2 Rf4 60. Qe1 Rg4 61. Rh8 Be5 62. Rxh5 Qg6 63. Rh8 Bf6 64. Qf2 Bxg5 65. hxg5 Qxg5 66. Rc8 Kd6 67. Qd2+ Ke7 68. Rxc7 Qf5 69. Ra7 Rg5 70. Qd4 Qe6 71. Ra6 Rg6 72. Ra2 Rg5 73. Rf2 Kd8 74. Rf4 Kc7 75. Kf2 Ra5 76. Rxe4 Qf6+ 77. Rf4 Qe7 78. Bd5 Ra2+ 79. Kf3 Ra1 80. Ke2 Qg5 81. Bf3 Qg6 82. Qe5+ Qd6 83. Qxd6+ Kxd6 84. Rg4 Ra2+ 85. Kd3 Rf2 86. Rg6+ Kc5 87. Rg5+ Kd6 88. Bh5 Kc6 89. Rxg7 Rh2 90. Bg4 Rh4 91. Bxd7+ Kd6 92. Bb5 Ke5 93. Re7+ Kf6 94. Rb7 Ke5 95. Rxb6 Rh1 96. c5 Rh8 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqkb1r/p2p1ppp/1p3n2/2pp4/2P5/2N1P3/PP3PPP/R1BQKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. cxd5 Bd6 2. Nf3 O-O 3. Be2 a6 4. e4 Re8 5. O-O Bb7 6. Bg5 h6 7. Bh4 b5 8. Re1 g5 9. e5 b4 10. exf6 bxc3 11. Qb3 cxb2 12. Rad1 Bc8 13. Nxg5 hxg5 14. Bxg5 a5 15. Qh3 c4 16. Qg4 Bxh2+ 17. Kxh2 d6 18. Qh5 Re5 19. f4 Rf5 20. Bg4 Qf8 21. Re3 b1=N 22. Rxb1 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqkbnr/pp2p1pp/3p4/2p2p2/3P2P1/5N2/PPP1PP1P/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. gxf5 Bxf5 2. dxc5 Nc6 3. cxd6 e5 4. Rg1 Nf6 5. c3 Ne4 6. Be3 Nxd6 7. Na3 Qf6 8. Bg5 Qe6 9. Qb3 h6 10. Be3 Qf6 11. Nd2 Be6 12. Nac4 Qf7 13. Nxd6+ Bxd6 14. Qa4 Rd8 15. O-O-O e4 16. Nxe4 Bxh2 17. Rxd8+ Kxd8 18. Rg2 Be5 19. Nc5 Bd5 20. Rg1 Kc7 21. c4 Bxc4 22. Bg2 Ra8 23. Nxb7 Bd5 24. Bxd5 Qxd5 25. Nc5 Rd8 26. Kb1 Rd6 27. Rc1 g5 28. b4 Bg7 29. b5 Qe5 30. Nd3 Rxd3 31. Rxc6+ Kd8 32. Qa5+ Kd7 33. Kc2 Rd5 34. Qxa7+ Ke8 35. Rc8+ Rd8 36. Rxd8+ Kxd8 37. Qb6+ Ke8 38. Qc6+ Kf7 39. Qc4+ Kg6 40. Qd3+ Kh5 41. Qb3 Qe4+ 42. Kd2 Bd4 43. b6 Bxe3+ 44. fxe3 Qb7 45. e4 Kh4 46. Qe3 Qa6 47. Ke1 Qxa2 48. e5 g4 49. Kf2 g3+ 50. Qxg3+ Kh5 51. Qf3+ Kh4 52. Qf4+ 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbq1rk1/pppp1ppp/4p3/7n/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQ - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. e4 Nf6 2. e5 Ne4 3. Qb3 c5 4. Bd3 d5 5. exd6 Nxd6 6. Nf3 Nc6 7. O-O cxd4 8. Nxd4 Nxd4 9. Qxb4 a5 10. Qc5 N6f5 11. Rd1 Bd7 12. Bf4 b6 13. Qc7 Rc8 14. Qxd8 Rfxd8 15. Rd2 Nh4 16. Rad1 Ndf3+ 17. gxf3 Nxf3+ 18. Kg2 Nxd2 19. Rxd2 f5 20. Bg5 Bc6+ 21. Kg3 Rd7 22. Be2 Rxd2 23. Bxd2 e5 24. f4 Rd8 25. Bc1 g5 26. fxe5 f4+ 27. Kg4 Re8 28. Kf5 Bg2 29. Ne4 f3 30. Nf6+ Kf7 31. Bxf3 Bxf3 32. Nxe8 Kxe8 33. Be3 Be2 34. b3 Bd3+ 35. Kxg5 b5 36. cxb5 Bxb5 37. Kf6 Bc6 38. h4 h5 39. Kg5 Bf3 40. Bd2 a4 41. bxa4 Ke7 42. a5 Be2 43. a4 Ke6 44. Bc3 Kd7 45. a6 Ke6 46. a7 Bf3 47. a8=Q Bxa8 48. Kxh5 Kf5 49. a5 Bf3+ 50. Kh6 Bb7 51. Kg7 Ke6 52. h5 Kd5 53. h6 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1/2-1/2"]
+[FEN "rnbqk1nr/pp2p1bp/3p1pp1/2pP4/2P1P3/8/PP2KPPP/RNBQ1BNR w kq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "THREEFOLD_REPETITION"]
+
+1. Ke1 f5 2. h4 Nf6 3. e5 dxe5 4. Be2 h6 5. Nc3 O-O 6. Kf1 Ne8 7. g4 Nd6 8. Nh3 a6 9. Ke1 b5 10. Rg1 bxc4 11. h5 g5 12. Nxg5 hxg5 13. Bxg5 Kh7 14. Bh4 e4 15. g5 f4 16. g6+ Kg8 17. Bg5 f3 18. h6 Bd4 19. Be3 Bxe3 20. g7 Re8 21. h7+ Kxh7 22. fxe3 Kg8 23. Bxf3 exf3 24. Rh1 Qb6 25. Qxf3 Bf5 26. e4 Qxb2 27. exf5 Qxa1+ 28. Kd2 Qb2+ 29. Kd1 Rc8 30. Qh5 Qa1+ 31. Kc2 Qxh1 32. Qxh1 Nf7 33. Qe1 Ra7 34. Qe6 Nd7 35. Qxe7 Rb7 36. Ne4 Rcb8 37. Nd6 Nxd6 38. Qxd6 Kxg7 39. Qg6+ Kf8 40. f6 Nb6 41. Qh5 Kg8 42. Qg6+ Kf8 43. Qh6+ Ke8 44. Qg6+ 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1/2-1/2"]
+[FEN "rnbqkb1r/pp1p1p1p/2p2np1/8/1PP1p3/2N2NP1/P2PPP1P/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. Nd4 Bg7 2. Bg2 d5 3. cxd5 a5 4. Bb2 axb4 5. Nxe4 Nxe4 6. Bxe4 cxd5 7. Bg2 O-O 8. Qb3 Na6 9. a4 Qb6 10. a5 Qc5 11. Qe3 Bd7 12. Rc1 Qd6 13. O-O Nc7 14. Ra1 b6 15. a6 Rxa6 16. Rxa6 Nxa6 17. Qb3 Rc8 18. Ra1 b5 19. e3 Nc7 20. Nc2 Bf8 21. Nd4 h5 22. Nf3 Ra8 23. Rc1 Bg7 24. Bxg7 Kxg7 25. Qb2+ f6 26. Nd4 Ra3 27. Bf1 Ne6 28. Nxb5 Bxb5 29. Bxb5 Ng5 30. h4 Nf3+ 31. Kg2 d4 32. Be2 dxe3 33. Bxf3 exd2 34. Rd1 Qd3 35. Rxd2 Qxf3+ 36. Kh2 Rd3 37. Qxb4 Rxd2 38. Qxd2 Qf5 39. Qd4 Kh6 40. Qe3+ g5 41. hxg5+ fxg5 42. Qb6+ Qg6 43. Qd4 Qe6 44. Kg2 Kg6 45. Kg1 Qf5 46. Qd6+ Qf6 47. Qd3+ Qf5 48. Qc4 Kf6 49. Qc3+ Kg6 50. Qc6+ Kg7 51. Qc7+ Kf6 52. Qd8+ Kg6 53. Qg8+ Kh6 54. Qc4 Kg7 55. Kg2 Kg6 56. Qg8+ Kh6 57. Qh8+ Kg6 58. Qe8+ Kh6 59. Qc6+ Kh7 60. Qb7+ Kh6 61. Qb6+ Kh7 62. Qc7+ Kg6 63. Qc6+ Kh7 64. Qa4 Qd5+ 65. Kg1 Kg6 66. Qa6+ Kg7 67. Qa1+ Kg6 68. Qb1+ Qf5 69. Qb4 Qd3 70. Qb6+ Kf7 71. Qh6 Qd1+ 72. Kg2 Qd5+ 73. Kh2 Qf3 74. Qh7+ Kf6 75. Qh8+ Kf7 76. Qd4 Kg6 77. Kg1 Qf6 78. Qe4+ Qf5 79. Qe8+ Kh6 80. Qa4 Kg7 81. Qa7+ Kg6 82. Qb6+ Qf6 83. Qe3 h4 84. g4 Kh6 85. Kf1 Qc6 86. Qd4 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rn1qkb1r/ppp2ppp/8/3npb2/8/2N3PP/PP1PPP2/R1BQKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bg2 Nxc3 2. bxc3 Nc6 3. Nf3 Be7 4. Qb3 Qd7 5. g4 Bg6 6. Qxb7 Rb8 7. Nxe5 Rxb7 8. Bxc6 Qxc6 9. Nxc6 Be4 10. Nxe7 Bxh1 11. Nf5 g6 12. Nd4 h5 13. g5 h4 14. Kf1 c5 15. Nb3 c4 16. Nc5 Rb5 17. Ba3 Bc6 18. d4 cxd3 19. exd3 Kd8 20. c4 Rb6 21. d4 Bd7 22. Nxd7 Kxd7 23. Rd1 Ra6 24. Rd3 Rh5 25. Rf3 Rxg5 26. Rxf7+ Ke6 27. Re7+ Kf6 28. Re3 Re6 29. Rc3 Rb6 30. d5 Rb1+ 31. Ke2 Re5+ 32. Kd3 Rh1 33. Kd4 Rf5 34. Kc5 Rxf2 35. d6 Rd1 36. Kc6 Ke6 37. Re3+ Kf5 38. c5 Kf4 39. Rc3 Ke5 40. Kc7 Rf7+ 41. Kb8 Kd4 42. Rc2 Kd3 43. Rc1 Rf8+ 44. Kc7 Rd2 45. c6 Rxa2 46. Bc5 Kd2 47. d7 Rf7 48. Rc4 Kd3 49. Rd4+ Kc3 50. Kb7 Ra5 51. Bb4+ Kxd4 52. Bxa5 Kc4 53. Bc7 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqk2r/pp1p1ppp/3bpn2/8/N1Pp4/5N2/PP2PPPP/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nxd4 O-O 2. e3 Nc6 3. Be2 b6 4. Nb5 Be5 5. O-O d5 6. cxd5 exd5 7. Nd4 Bb7 8. Nf3 Qe7 9. Bd2 d4 10. exd4 Nxd4 11. Nxd4 Bxd4 12. Bc3 Bxc3 13. Nxc3 Rfe8 14. Bb5 Red8 15. Qe2 Qc5 16. Rad1 Rxd1 17. Rxd1 a6 18. Bd3 b5 19. Qd2 b4 20. Ne2 g6 21. Qf4 Kg7 22. Bc4 Re8 23. Ng3 Qe5 24. Qxe5 Rxe5 25. f3 Rc5 26. Rd4 a5 27. Nf1 Nd5 28. Kf2 Bc6 29. Ne3 Nxe3 30. Kxe3 Bb5 31. b3 Bxc4 32. Rxc4 Re5+ 33. Kd3 h5 34. Rc2 g5 35. Re2 Rf5 36. Kc4 Kf6 37. Re8 h4 38. Re3 Kg6 39. h3 Kf6 40. Re4 Re5 41. Kd4 Rxe4+ 42. Kxe4 Ke6 43. f4 f5+ 44. Kf3 gxf4 45. Kxf4 Kf6 46. g3 hxg3 47. Kxg3 Ke5 48. Kf3 f4 49. h4 Kf5 50. h5 Kg5 51. h6 Kxh6 52. Kxf4 Kh5 53. Ke5 Kg4 54. Kd5 Kf3 55. Kc5 Ke3 56. Kb5 Kd4 57. Kxa5 Kc5 58. Ka4 Kd6 59. Kxb4 Kd5 60. Kb5 Kd6 61. Kb6 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rn1qkbnr/1p3ppp/p1p1p3/3pPb2/3P4/3Q1N2/PPP2PPP/RNB1KB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Qb3 Qc7 2. c4 Nd7 3. Be3 Ne7 4. Nc3 h6 5. Rc1 dxc4 6. Bxc4 Qb6 7. O-O Nd5 8. Nxd5 exd5 9. Qxb6 Nxb6 10. Bb3 Nc4 11. Bc2 Bc8 12. Rb1 Nxe3 13. fxe3 a5 14. Ne1 g6 15. Nd3 h5 16. Nf4 Bh6 17. Bd3 h4 18. Rfc1 h3 19. g3 Bg4 20. Rf1 Rg8 21. Rbc1 Ke7 22. Rc3 Bg5 23. Kf2 Rh8 24. Rb3 b5 25. Rc3 Bxf4 26. gxf4 Bd7 27. Rfc1 Rh4 28. Be2 a4 29. Kg3 Rhh8 30. Bg4 Ra6 31. Rc5 b4 32. Bxd7 Kxd7 33. Kg4 b3 34. axb3 axb3 35. R1c3 Rb8 36. Kg5 Ra2 37. Kf6 Ke8 38. e4 dxe4 39. Rxh3 Kd7 40. d5 cxd5 41. Rxd5+ Kc6 42. Rd2 Kc5 43. Kxf7 Ra7+ 44. Kf6 Rf8+ 45. Kg5 Rf5+ 46. Kxg6 Rxf4 47. Rc3+ Kb4 48. Rd4+ Kb5 49. Rxb3+ Kc5 50. Rd8 Rf3 51. Rc3+ Rxc3 52. bxc3 Kc4 53. Rd4+ Kxc3 54. Rxe4 Kd3 55. Re1 Kd2 56. Rg1 Ra8 57. Kf7 Ra7+ 58. Kf6 Kc3 59. h4 Ra2 60. h5 Rf2+ 61. Kg6 Rf8 62. Rg5 Rg8+ 63. Kf6 Rf8+ 64. Kg7 Ra8 65. e6 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1/2-1/2"]
+[FEN "rnbqkb1r/ppp2p1p/3p4/6p1/4n1P1/5N2/PPPP1P1P/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. d3 Nc5 2. Nc3 Bxg4 3. Rg1 h5 4. h3 Bxf3 5. Qxf3 g4 6. hxg4 Nc6 7. Be3 hxg4 8. Qxg4 Qd7 9. O-O-O O-O-O 10. d4 Qxg4 11. Rxg4 Nd7 12. Rf4 f6 13. Rf3 Bh6 14. Bh3 Rdf8 15. Nd5 Kd8 16. Bxd7 Kxd7 17. Rxf6 Rxf6 18. Nxf6+ Ke6 19. Ng4 Bxe3+ 20. fxe3 Nb4 21. c3 Nd5 22. e4 Nf6 23. Nxf6 Kxf6 24. Kc2 b5 25. Rd2 Rh4 26. Kb3 Rxe4 27. Kb4 c6 28. Ka5 Ke6 29. Ka6 Kd7 30. Kxa7 Kc7 31. Rf2 c5 32. Ka6 cxd4 33. cxd4 b4 34. Rc2+ Kd7 35. Rc4 b3 36. axb3 d5 37. Ra4 Re2 38. b4 Rxb2 39. b5 Kc7 40. Ra5 Rb4 41. Ka7 Rb2 42. b6+ Rxb6 43. Rc5+ Rc6 44. Rxc6+ Kxc6 45. Ka6 Kc7 46. Kb5 Kb7 47. Kc5 Kc7 48. Kxd5 Kd7 49. Ke5 Ke7 50. Ke4 Kd6 51. d5 Kc7 52. Ke5 Kd7 53. d6 Kd8 54. Kd5 Kd7 55. Kc5 Kd8 56. Kc6 Kc8 57. Kd5 Kd8 58. Ke6 Ke8 59. Kd5 Kd7 60. Kc4 Kxd6 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1/2-1/2"]
+[FEN "r2qkb1r/pbpp1ppp/1pn1pn2/8/2PP4/5NP1/PP1NPP1P/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "THREEFOLD_REPETITION"]
+
+1. e4 Be7 2. d5 exd5 3. cxd5 Nb8 4. Bc4 O-O 5. O-O a5 6. Nd4 Bc5 7. Nf5 Re8 8. b3 d6 9. Bb2 c6 10. Nf3 b5 11. Qc1 Nxe4 12. Bd3 f6 13. Nxg7 Kxg7 14. Bxe4 Rxe4 15. Qg5+ Kf8 16. Qh6+ Ke8 17. Bxf6 Qc7 18. Ng5 cxd5 19. Rfd1 Na6 20. Rac1 Re5 21. Qh5+ Kd7 22. Bxe5 dxe5 23. Ne4 Rc8 24. a3 d4 25. Qxh7+ Kd8 26. Qg8+ Kd7 27. Nxc5+ Nxc5 28. Qf7+ Kd8 29. Qf8+ Kd7 30. Qf5+ Kd8 31. b4 Qc6 32. Qf8+ Kd7 33. Qf5+ Kd8 34. Qg5+ Kd7 35. Qg7+ Kd8 36. Qg8+ Kd7 37. Qh7+ Kd8 38. Qg8+ Kd7 39. Qg7+ Kd8 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbq1rk1/pppp1ppp/3bpn2/8/Q1PP4/2N2P2/PP2P1PP/R1B1KBNR w KQ - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. e4 e5 2. Nb5 exd4 3. Nxd6 cxd6 4. Bg5 Qe7 5. Qc2 Nc6 6. Ne2 h6 7. Bh4 a5 8. O-O-O Nb4 9. Qd2 d5 10. cxd5 Nxa2+ 11. Kb1 Nb4 12. Nxd4 d6 13. Bb5 Qd8 14. Rhe1 Kh7 15. Rc1 Rg8 16. Rc4 g5 17. Bg3 Bd7 18. Bxd7 Nxd7 19. Rc3 Nb6 20. Rec1 Rg6 21. Rc7 Nd7 22. Rxb7 Qe8 23. Nf5 Nc5 24. Rxc5 dxc5 25. Qc3 Rc8 26. Bf2 h5 27. Be3 Rb8 28. Re7 Qf8 29. Bxc5 Na6 30. Ba7 Re8 31. Qe5 Rc8 32. Bd4 Nb4 33. Bc3 Nd3 34. Qd4 Nb4 35. Qa7 Kg8 36. Qxa5 Nd3 37. d6 Ra8 38. d7 Rxa5 39. Bxa5 Ra6 40. Re8 Ra8 41. Rxa8 Qxa8 42. d8=Q+ Qxd8 43. Bxd8 g4 44. Be7 gxf3 45. gxf3 Ne5 46. b4 Nd7 47. b5 f6 48. Nd6 Kg7 49. Kc2 h4 50. f4 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqkb1r/ppp2ppp/5n2/3p4/2PNP3/8/PP3PPP/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. exd5 c6 2. Nc3 Bb4 3. Bd3 O-O 4. O-O Bxc3 5. bxc3 cxd5 6. Re1 Nc6 7. Nxc6 bxc6 8. cxd5 cxd5 9. Be3 Qd6 10. Qa4 Bd7 11. Qh4 h6 12. Bd4 Ne4 13. Rad1 Nc5 14. Bc2 Rfe8 15. Re3 Rxe3 16. Bxe3 Rc8 17. h3 Ne6 18. Bb3 Bc6 19. Bxa7 Qe5 20. c4 dxc4 21. Qxc4 Qg5 22. Qg4 Qxg4 23. hxg4 Ra8 24. Be3 Ba4 25. Bd5 Bxd1 26. Bxa8 Bxg4 27. a4 Nc7 28. Bb7 Be2 29. f4 Ba6 30. Bxa6 Nxa6 31. Kf2 Kf8 32. Kf3 Ke7 33. Ke4 Ke6 34. f5+ Kd6 35. f6 g6 36. a5 h5 37. Kf4 Ke6 38. Kg5 Ke5 39. Bf2 Nb4 40. Bg3+ Ke6 41. Bh4 Na6 42. Kh6 Kf5 43. Kg7 Ke6 44. Bg5 Nc7 45. Kg8 Na6 46. Kf8 Nc7 47. Bh4 Na6 48. Kg7 Nc7 49. Bg3 Na6 50. Be1 Nc7 51. Bh4 Na6 52. Bf2 Nc7 53. Bd4 Ne8+ 54. Kh8 Nc7 55. Bb6 Na6 56. Kg7 Nb8 57. Bf2 Na6 58. Bd4 Nc7 59. Bf2 Na6 60. Be3 Nc7 61. Bf4 Na6 62. Bd2 Nc7 63. Bg5 Na6 64. Kg8 Nb4 65. Kf8 Na6 66. g3 Nc5 67. Kg7 Na6 68. Be3 Nc7 69. Bf4 Na6 70. Bh6 Nc5 71. Bd2 Na6 72. Bf4 Nc5 73. Be3 Na6 74. Bb6 Nb4 75. Bf2 Na6 76. Ba7 Nc7 77. Bb6 Na6 78. Bf2 Nc7 79. Bd4 Na6 80. Bc3 Nc7 81. Kh6 Kd5 82. Bd2 Ke6 83. Bf4 Na6 84. Bg5 Nc7 85. Kh7 Kf5 86. Kg7 Ke6 87. Kg8 Na6 88. Bh4 Nc5 89. Kf8 Na6 90. Ke8 Nc7+ 91. Kd8 Kd6 92. g4 Na6 93. Ke8 Ke6 94. g5 Nc5 95. Kf8 Na6 96. Bg3 Nb4 97. Ke8 Nd5 98. a6 Nb6 99. Bf2 Na8 100. Kd8 h4 101. Bxh4 Kf5 102. Bf2 Kxg5 103. Kc8 Kf4 104. Kb7 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqkbnr/1p2pppp/p2p4/2p5/4P3/5N2/PPPPBPPP/RNBQ1RK1 w kq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. d4 cxd4 2. Qxd4 Nc6 3. Qc4 Be6 4. Qd3 Nf6 5. Na3 g6 6. Ng5 Bd7 7. Qb3 e6 8. Qe3 b5 9. c4 b4 10. Nc2 a5 11. Nd4 Nxd4 12. Qxd4 h6 13. Nf3 e5 14. Qd3 Qc7 15. Be3 Bc6 16. c5 dxc5 17. Nd2 Be7 18. Rfd1 Kf8 19. Rac1 Bb7 20. Nb3 Nxe4 21. Bf3 Rd8 22. Qb5 Kg7 23. Nxa5 Ba8 24. Nb3 Rxd1+ 25. Bxd1 Rb8 26. Qe2 f5 27. Qc2 Rc8 28. Be2 f4 29. Bd2 Nf6 30. Bf1 Be4 31. Qd1 Qb6 32. a4 bxa3 33. bxa3 Bd5 34. Na5 c4 35. Nxc4 Qd4 36. Nb2 Rxc1 37. Qxc1 Ne4 38. Be1 Bxa3 39. Qc7+ Kf6 40. Nd3 Bd6 41. Qh7 Ng5 42. Qh8+ Kf7 43. h4 Ne6 44. Qc8 Nc5 45. Bb4 Be6 46. Qd8 Nd7 47. Bxd6 Qxd6 48. Qh8 e4 49. Qh7+ Kf6 50. Nc1 e3 51. Qh8+ Ke7 52. Nd3 Bf5 53. Qg7+ Ke8 54. Qh8+ Nf8 55. Ne5 exf2+ 56. Kh2 Bd7 57. Be2 Bc6 58. Bf1 f3 59. g3 h5 60. Qg7 Bd5 61. Bb5+ Kd8 62. Nf7+ Bxf7 63. Qxf7 Ne6 64. Qxg6 Qd5 65. Qe8+ Kc7 66. Qe7+ Kb6 67. Bf1 Qe5 68. Qb4+ Kc7 69. Qc4+ Kd8 70. Qd3+ Nd4 71. Qd2 Ke8 72. Qxf2 Ke7 73. Bd3 Kf6 74. Ba6 Qe4 75. Qd2 Qe5 76. Bc4 Kg7 77. Bf1 Ne6 78. Qb4 Kf6 79. Qa3 Qe4 80. Qc3+ Nd4 81. Kg1 Kg7 82. Kf2 Qe5 83. Bd3 Kf6 84. Qc8 Ke7 85. Qb7+ Kf6 86. Bc4 Ne6 87. Qxf3+ Kg6 88. Kg2 Qb2+ 89. Kh3 Qe5 90. Bd3+ Kg7 91. Qb7+ Kf8 92. Kh2 Qe3 93. Qd5 Qf2+ 94. Kh3 Ng7 95. Qd6+ Kg8 96. Bc4+ Kh7 97. Qd5 Qe1 98. Bd3+ Kh8 99. Bg6 Qf1+ 100. Qg2 Qa6 101. Qe4 Qc8+ 102. Kh2 Qg8 103. Qg2 Qe6 104. Qa8+ Qg8 105. Qa5 Qc4 106. Bxh5 Qc2+ 107. Kh3 Qe4 108. Qd8+ Kh7 109. Qd1 Qe6+ 110. Bg4 Qf6 111. Bf3 Ne6 112. Be4+ Kg7 113. Qg4+ Kf7 114. Qf5 Nd4 115. Qxf6+ Kxf6 116. Kg4 Ne6 117. Kh5 Nd4 118. g4 Ke5 119. Bb1 Ne6 120. g5 Nc5 121. Kh6 Nd7 122. g6 Nf6 123. g7 Ng8+ 124. Kg6 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1/2-1/2"]
+[FEN "rn1qkb1r/ppp1pp1p/6p1/3n4/3P2b1/2N1B3/PP2PPPP/R2QKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. Bd2 Bg7 2. h3 Bf5 3. e3 O-O 4. Qb3 Nxc3 5. Bxc3 Be4 6. Nf3 a5 7. Be2 a4 8. Qb4 Nc6 9. Qb5 Qd7 10. O-O Qd5 11. Qxd5 Bxd5 12. Rfc1 a3 13. b4 Na7 14. Ne5 Rfd8 15. b5 f6 16. Nf3 c6 17. bxc6 Nxc6 18. Nd2 e5 19. Nc4 exd4 20. exd4 Bf7 21. d5 Ne7 22. d6 Nd5 23. Ba5 b6 24. Bxb6 Nxb6 25. Nxb6 Rab8 26. Nc4 Rb2 27. Bf1 f5 28. Rd1 Kf8 29. Nxa3 Rb6 30. Rac1 Rbxd6 31. Rxd6 Rxd6 32. Nc4 Rc6 33. a4 Bf6 34. a5 Ra6 35. g3 Bxc4 36. Rxc4 Rxa5 37. Rc7 Be7 38. Kg2 Rc5 39. Rd7 Kf7 40. Rd2 Ke6 41. Be2 Kf6 42. h4 Rc1 43. Bf3 Bc5 44. Bd5 h6 45. Ba2 g5 46. Re2 Bd4 47. Re6+ Kg7 48. hxg5 hxg5 49. Re2 g4 50. Rd2 Bc5 51. Be6 Kf6 52. Bd7 Be7 53. Rd4 Rc5 54. Rb4 Kg5 55. Rd4 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbq1rk1/pppp1p1p/4pnp1/8/1bPP4/2N1B3/PPQ1PPPP/R3KBNR w KQ - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nf3 d5 2. Bg5 c5 3. a3 Bxc3+ 4. Qxc3 dxc4 5. dxc5 Ne4 6. Bxd8 Nxc3 7. Be7 Re8 8. Bd6 Ne4 9. Nd2 Nxd6 10. cxd6 c3 11. bxc3 Rd8 12. g3 Nd7 13. Bg2 Nc5 14. Nc4 Bd7 15. Rd1 Rac8 16. Ne5 Bb5 17. f4 f6 18. Ng4 Kg7 19. Rd4 a5 20. Rd1 b6 21. Kf2 Na4 22. Rd2 Rxc3 23. Ra1 Rb3 24. Ne3 f5 25. Rc1 Nc5 26. Ra1 Ba6 27. Raa2 Kf8 28. Nc2 Rb1 29. Ne3 h5 30. Bf3 Kf7 31. h3 a4 32. Rd4 Bb5 33. Rc2 Rb3 34. Ra2 Rc8 35. Rdd2 Ke8 36. Nc2 Bc4 37. Ra1 Kd7 38. Nd4 Rc3 39. Rdd1 Ne4+ 40. Bxe4 fxe4 41. e3 Bd3 42. h4 b5 43. Kg1 R8c5 44. Kf2 Kxd6 45. g4 hxg4 46. Rg1 Rd5 47. Rg3 Rxd4 48. exd4 Kc6 49. Rxg4 Kd5 50. Ke3 Bc4+ 51. Kf2 e3+ 52. Kf3 e2+ 53. Kf2 Ke4 54. f5+ Kxf5 55. Rg3 Rxg3 56. Kxg3 Ke4 57. Kf2 Kxd4 58. Rg1 Kc3 59. Rxg6 Kd2 60. Rg1 e5 61. h5 e4 62. Ra1 e3+ 63. Kf3 Bg8 64. Kf4 e1=Q 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "rnbqkb1r/p2p1ppp/1p3n2/2pp4/2P5/2N1P3/PP3PPP/R1BQKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. cxd5 Bd6 2. Nf3 O-O 3. e4 Re8 4. Bd3 c4 5. Bc2 Bc5 6. O-O d6 7. Qe2 Ba6 8. Be3 Nbd7 9. Nd4 b5 10. b4 cxb3 11. axb3 Qb6 12. Rfd1 Rac8 13. Bb1 Nb8 14. Qf3 Nbd7 15. Qg3 Nh5 16. Qg5 g6 17. Ra2 Nhf6 18. Qh4 Nh5 19. Kh1 Ne5 20. f4 Bb7 21. Ncxb5 Nd7 22. Bf2 a5 23. Qh3 Nhf6 24. Nc3 Bxd5 25. Nxd5 Nxd5 26. Qxd7 Nc3 27. Qg4 Nxb1 28. Qf3 Na3 29. f5 Nb5 30. Nxb5 Qxb5 31. h3 Qb7 32. Bxc5 Rxc5 33. f6 Re6 34. Kh2 h6 35. Re2 Kh7 36. Re3 Qb8 37. Rd5 Qb4 38. Red3 Rc1 39. R3d4 Qe1 40. Rd1 Rxd1 41. Rxd1 Qb4 42. Rc1 Qb8 43. Qc3 d5+ 44. Qc7 Qxc7+ 45. Rxc7 dxe4 46. Rxf7+ Kg8 47. Re7 Rxe7 48. fxe7 Kf7 49. Kg3 Kxe7 50. Kf4 Ke6 51. Kxe4 Kd6 52. h4 Kc6 53. Kd4 g5 54. hxg5 hxg5 55. Kc4 Kb6 56. g3 Kc6 57. g4 Kb6 58. Kd4 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbqk1nr/pp2p1bp/3p1pp1/2pP4/2P1P3/8/PP2KPPP/RNBQ1BNR w kq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Ke1 f5 2. exf5 Bxf5 3. g4 Bd7 4. g5 e6 5. Qe2 Ne7 6. dxe6 Bc6 7. Nf3 O-O 8. Bg2 Na6 9. Nc3 d5 10. cxd5 Nxd5 11. Bd2 Nac7 12. Rd1 Re8 13. Bh3 Qd6 14. Kf1 Rad8 15. Ne4 Qe7 16. Nc3 Nxc3 17. bxc3 Nxe6 18. Re1 Qf7 19. Bxe6 Rxe6 20. Qxe6 Qxe6 21. Rxe6 Bxf3 22. Rg1 Rxd2 23. Rg3 Rd3 24. Re8+ Kf7 25. Re3 Rxe3 26. fxe3 Bd5 27. Rh3 Bxa2 28. Rxh7 a5 29. Ke2 a4 30. Kd2 b5 31. Rh4 a3 32. Rf4+ Ke6 33. Re4+ Be5 34. Kc2 Bd5 35. Rg4 a2 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "rnbqkbnr/pp2p1pp/3p4/2p2p2/3P2P1/5N2/PPP1PP1P/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. gxf5 Bxf5 2. dxc5 d5 3. c4 Nf6 4. cxd5 Qxd5 5. Qxd5 Nxd5 6. Nd4 Bd7 7. Bg2 Nc6 8. Bxd5 Nxd4 9. Bxb7 Rb8 10. Be4 g6 11. Nc3 Bg7 12. f3 Bf5 13. Kf2 Rf8 14. Rg1 Rf7 15. Rd1 Bxe4 16. Nxe4 Rb4 17. Ng3 Nf5 18. Nxf5 Rxf5 19. Be3 Bxb2 20. Rab1 Ba3 21. Rxb4 Bxb4 22. c6 Bd6 23. Bxa7 Ra5 24. Bb6 Ra6 25. c7 Kd7 26. Bc5 Kxc7 27. Bxd6+ exd6 28. Rd2 Kd7 29. Kg3 Ke6 30. Kf4 Ra4+ 31. e4 Ra5 32. Rb2 d5 33. Rb6+ Kf7 34. exd5 Rxd5 35. Ra6 Rh5 36. Kg3 Rg5+ 37. Kh3 Rh5+ 38. Kg2 Rg5+ 39. Kh1 Rf5 40. Ra7+ Kf6 41. a4 Rxf3 42. Rxh7 Ra3 43. Ra7 Kf5 44. a5 Kg4 45. a6 Ra1+ 46. Kg2 Ra2+ 47. Kg1 g5 48. Ra8 Kf3 49. Rf8+ Ke4 50. Rf6 g4 51. Kf1 Ke5 52. Rh6 Kf4 53. Ke1 Kg5 54. Rb6 Kf5 55. Kf1 Kf4 56. Ke1 Kf3 57. Rf6+ 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbqkb1r/pp1p1p1p/2p2np1/8/1PP1p3/2N2NP1/P2PPP1P/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nd4 Bg7 2. b5 O-O 3. Ba3 Re8 4. Bd6 a6 5. a4 Ng4 6. e3 Qf6 7. Bf4 axb5 8. Qxg4 b4 9. Bg5 Qe5 10. Nd1 c5 11. Nb3 d6 12. Qh4 Qf5 13. g4 Qe6 14. Rb1 Rxa4 15. Bh6 Bh8 16. g5 Ra3 17. Nc1 Bd7 18. Ne2 Nc6 19. Nf4 Ne5 20. Qg3 Nf3+ 21. Qxf3 exf3 22. Nxe6 Bxe6 23. h4 Rea8 24. h5 Ra1 25. Bd3 Rxb1 26. Bxb1 Ra1 27. Bd3 b3 28. Rh4 b2 29. Bc2 Rc1 30. Bd3 b5 31. hxg6 hxg6 32. Bc2 Rxc2 33. Nxb2 Bxb2 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rn1qkb1r/ppp2ppp/8/3npb2/8/2N3PP/PP1PPP2/R1BQKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bg2 Nxc3 2. bxc3 Nc6 3. d3 Bc5 4. Nf3 O-O 5. O-O Bb6 6. a4 Re8 7. e4 Bc8 8. Bb2 Be6 9. d4 Bc4 10. Re1 Qf6 11. Qc2 Rad8 12. Rab1 Qd6 13. h4 h6 14. h5 Qf6 15. Rbc1 Kh8 16. Rcd1 Na5 17. Ra1 Qc6 18. Nxe5 Rxe5 19. dxe5 Bd3 20. Qc1 Nb3 21. Qf4 Nxa1 22. Rxa1 Bc4 23. a5 Bc5 24. Bc1 Rd1+ 25. Kh2 Be6 26. Rb1 b5 27. Bh3 Bxh3 28. Kxh3 Qe6+ 29. Qf5 Qc4 30. Qc8+ Kh7 31. f3 Be7 32. Ba3 Rd8 33. Qf5+ g6 34. Qf4 Bxa3 35. Qf6 Rd7 36. e6 Qxe6+ 37. Qxe6 fxe6 38. Rb3 Be7 39. Rxb5 Rd3 40. Rb7 Rxc3 41. Rxa7 gxh5 42. a6 Bd6 43. Kg2 h4 44. gxh4 Kg6 45. Ra8 Ra3 46. Re8 Kf6 47. Rh8 Ke5 48. Rxh6 Rxa6 49. h5 c5 50. Rg6 Ra2+ 51. Kh3 c4 52. h6 Kd4 53. Rxe6 Rh2+ 54. Kg4 Bc5 55. Kg3 Rh1 56. Ra6 c3 57. Ra2 Rxh6 58. e5 Kxe5 59. Ra4 Rg6+ 60. Kh4 Rc6 61. Kh3 Bd4 62. Ra5+ Rc5 63. Ra1 c2 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbqk2r/pp1p1ppp/3bpn2/8/N1Pp4/5N2/PP2PPPP/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nxd4 Nc6 2. e3 Nxd4 3. exd4 b6 4. Nc3 Bb7 5. Bd3 Qb8 6. h3 Bh2 7. Kf1 Bf4 8. Kg1 Bxc1 9. Rxc1 O-O 10. Qd2 Rc8 11. b3 d5 12. h4 Ba6 13. Ne2 Rc6 14. h5 dxc4 15. bxc4 h6 16. Rc3 Qc7 17. Qc2 Rd8 18. Rh3 e5 19. d5 Rc5 20. f3 Bb7 21. Qc1 b5 22. Rg3 Kh8 23. cxb5 Rxc3 24. Qxc3 Qb6+ 25. Kh1 Rxd5 26. Bc4 Rc5 27. Qb3 Qc7 28. Bxf7 Rc2 29. Ng1 e4 30. f4 e3 31. Bg6 Rxg2 32. Rxg2 Qxf4 33. Qe6 Qf1 34. Qc6 Bxc6 35. bxc6 Qf4 36. Rc2 Nd5 37. a3 Qh4+ 38. Rh2 Qf6 39. Rc2 Nc3 40. c7 Qc6+ 41. Kh2 Qxc7+ 42. Kh3 Qd7+ 43. Kg3 Qe6 44. Ne2 Ne4+ 45. Bxe4 Qxe4 46. Rc1 a5 47. Nf4 Kh7 48. Re1 a4 49. Re2 Qe7 50. Ra2 e2 51. Rxe2 Qxa3+ 52. Kg4 Qb3 53. Ng2 Qc4+ 54. Kf3 a3 55. Ne1 a2 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbq1rk1/pppp1ppp/3bpn2/8/Q1PP4/2N2P2/PP2P1PP/R1B1KBNR w KQ - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. e4 Nh5 2. Nh3 Nc6 3. Bg5 Be7 4. Bxe7 Qxe7 5. O-O-O d6 6. Qa3 e5 7. g4 Nf6 8. d5 Nd4 9. Nb5 Nxb5 10. cxb5 Nd7 11. Nf2 a6 12. h4 Nc5 13. b4 Nd7 14. Kd2 Nb6 15. bxa6 Bd7 16. b5 Ra7 17. Rc1 bxa6 18. bxa6 Rfa8 19. Ke1 Bc8 20. Rc2 Bxa6 21. Qc1 Bc8 22. Qd2 Ra3 23. Be2 Ba6 24. Bxa6 R8xa6 25. Ke2 R6a4 26. Rb1 h6 27. g5 Nc4 28. Qc1 Rxa2 29. Ke1 c6 30. gxh6 Rxc2 31. Qxc2 Qa7 32. Nh3 Ra2 33. Rb8+ Kh7 34. Qb3 gxh6 35. Rb4 Ne3 36. dxc6 Nc2+ 37. Kf1 Nxb4 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "rnbq1rk1/pppp1ppp/4p3/7n/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQ - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. e4 Qh4 2. e5 Qe4+ 3. Be3 Nf4 4. Nf3 Bxc3+ 5. bxc3 h6 6. h4 f6 7. g3 Ng6 8. Bd3 Qg4 9. Be2 fxe5 10. Nxe5 Qe4 11. Bf3 Rxf3 12. Qxf3 Qxf3 13. Nxf3 b6 14. g4 Bb7 15. Ke2 Ne7 16. h5 Nbc6 17. g5 Kh7 18. gxh6 gxh6 19. Rh4 Ba6 20. Nd2 Nf5 21. Rg4 Na5 22. Kd3 Nxc4 23. Nxc4 Nd6 24. Rg6 Bxc4+ 25. Kd2 Nf5 26. a4 a5 27. Bf4 Rf8 28. Rag1 d6 29. Ra1 c6 30. Rg4 Re8 31. Rgg1 Ra8 32. Kc2 Rf8 33. Bd2 Ne7 34. Rab1 b5 35. Ra1 Ra8 36. Bf4 Nf5 37. Rg6 Bd5 38. axb5 cxb5 39. Kb2 Bc4 40. Rag1 Rf8 41. Rd1 Bd5 42. Ra1 Ra8 43. Rag1 Rf8 44. Bd2 Rf7 45. Ra1 Ra7 46. Kc2 b4 47. cxb4 Rc7+ 48. Kd3 Bc4+ 49. Ke4 Bd5+ 50. Kf4 axb4 51. Bxb4 Nxd4 52. Bd2 Nf3 53. Ke3 Nh4 54. Rg4 Nf5+ 55. Ke2 e5 56. Rga4 Bf7 57. Kd3 Bxh5 58. Ra7 Rxa7 59. Rxa7+ Kg6 60. Ra6 Kf7 61. f4 exf4 62. Bxf4 Ke6 63. Ra1 Bf3 64. Re1+ Kd5 65. Re8 h5 66. Bg5 Bg4 67. Re4 Bh3 68. Rb4 Bf1+ 69. Kd2 Bh3 70. Ke2 Ke5 71. Rb8 Nd4+ 72. Kd3 Ne6 73. Bh4 Kf4 74. Rb4+ Kf3 75. Kc4 Nf4 76. Kd4 Be6 77. Be7 Ne2+ 78. Kd3 d5 79. Kd2 Nf4 80. Bd6 Ng6 81. Rb3+ Kf2 82. Bc5+ Kg2 83. Rb1 Nh4 84. Ke3 Bf5 85. Rd1 Be4 86. Kf4 Nf3 87. Ra1 h4 88. Ra2+ Kf1 89. Bd6 Ne1 90. Bb8 Nc2 91. Kg4 d4 92. Ra4 d3 93. Bf4 Bc6 94. Ra2 Kf2 95. Kxh4 Bd5 96. Ra5 Bf7 97. Ra7 Be8 98. Re7 Bb5 99. Kg4 Na3 100. Re5 Ba4 101. Bg3+ Kf1 102. Re1+ Kg2 103. Bf4 Bd7+ 104. Kg5 Kf2 105. Rd1 Bb5 106. Kf5 Ke2 107. Rd2+ Kf3 108. Bh6 Bd7+ 109. Kf6 Ke4 110. Ke7 Bg4 111. Rf2 Kd5 112. Rf1 Nc4 113. Rf8 Ne5 114. Rd8+ Ke4 115. Kf6 Bd7 116. Bd2 Bb5 117. Bb4 Nf3 118. Ba5 Ba4 119. Ra8 Bc2 120. Re8+ Kd4 121. Rc8 Ke3 122. Re8+ Kf2 123. Rd8 Kf1 124. Rc8 Kf2 125. Kf5 Nd4+ 126. Kf4 Ne2+ 127. Ke5 Nc1 128. Kd5 Nb3 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqkb1r/ppp1pp1p/3p1np1/8/2PPP3/2NQ4/PP3PPP/R1B1KBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Be2 Bg7 2. Bg5 Na6 3. Nf3 h6 4. Bf4 c5 5. d5 O-O 6. O-O g5 7. Be3 e6 8. dxe6 Bxe6 9. Ne1 Ng4 10. Bxg4 Bxg4 11. f4 Bh5 12. fxg5 hxg5 13. Qd2 f6 14. h4 Nc7 15. Nc2 Ne6 16. hxg5 fxg5 17. Rxf8+ Qxf8 18. Rf1 Qd8 19. Rf5 Bf7 20. Nd5 Bxb2 21. Ne1 Bg7 22. Bxg5 Nxg5 23. Rxg5 Rb8 24. Nf3 Kh8 25. Nh4 Bd4+ 26. Kh1 Qf8 27. Nf5 Bxd5 28. Rh5+ Kg8 29. Qg5+ Bg7 30. Nxg7 Qd8 31. Qg4 Kf7 32. cxd5 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqkr2/p1pp1ppp/1p2pn2/6N1/1bPP4/2N5/PP2PPPP/R1BQKB1R w KQq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. e4 h6 2. e5 hxg5 3. Qf3 Nc6 4. Bxg5 Bb7 5. exf6 gxf6 6. Bh4 Rb8 7. Bxf6 Be7 8. Bxe7 Qxe7 9. Qe3 f5 10. O-O-O Kd8 11. h4 f4 12. Qd2 Kc8 13. h5 Qf7 14. h6 e5 15. dxe5 Nxe5 16. h7 Rh8 17. Nb5 d6 18. Qc3 Bc6 19. Nxa7+ Kb7 20. Nxc6 Kxc6 21. Bd3 Nxd3+ 22. Qxd3 Rbe8 23. Qd5+ Qxd5 24. Rxd5 Re2 25. Rg5 Re7 26. Rgh5 Rf7 27. Kd2 Re7 28. Kd3 Rg7 29. b4 Rxg2 30. Ke4 Rxf2 31. b5+ Kd7 32. R5h2 Rxh2 33. Rxh2 Ke6 34. Kxf4 d5 35. Rh6+ Kf7 36. cxd5 Kg7 37. Kg5 Rd8 38. h8=Q+ Rxh8 39. Rxh8 Kxh8 40. Kf6 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "r2qkb1r/pbpp1ppp/1pn1pn2/8/2PP4/5NP1/PP1NPP1P/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. e4 Bb4 2. Bd3 O-O 3. O-O Be7 4. e5 Ng4 5. h3 Nh6 6. d5 Nb4 7. Bb1 f5 8. a3 Na6 9. Qe2 Qe8 10. Nd4 Qg6 11. N2f3 Nc5 12. Qd1 Rae8 13. Ne2 Ne4 14. Be3 Nf7 15. Nf4 Qh6 16. h4 Bc5 17. Bxc5 bxc5 18. Qb3 Ba8 19. Rd1 exd5 20. cxd5 Nxe5 21. Bxe4 fxe4 22. Nxe5 Rxe5 23. Rac1 e3 24. fxe3 Qb6 25. Rc3 d6 26. Rd2 Rfe8 27. Qd1 c6 28. dxc6 Qxc6 29. Kh2 d5 30. b3 a5 31. Qc1 Qd7 32. Rxc5 Rxe3 33. Rxa5 Qg4 34. Rg2 Rxb3 35. Ra7 Rbb8 36. Qc7 d4 37. Nh5 Bb7 38. Rxb7 Rxb7 39. Qxb7 Qxh5 40. Qd7 Qe5 41. Rd2 Qe3 42. Kh3 Rf8 43. Rxd4 Qxa3 44. Rg4 Qa1 45. Qd5+ Kh8 46. Rf4 Rg8 47. g4 Qa6 48. Qe4 Qd6 49. g5 Qd7+ 50. Kg3 Re8 51. h5 Qc8 52. Qc4 Qd8 53. Qc5 Rg8 54. Kh2 Qb8 55. Qf5 Qd6 56. g6 Qd8 57. Kg2 Re8 58. Rf3 h6 59. Qc5 Qa8 60. Kg3 Rd8 61. Qe7 Qb8+ 62. Rf4 Rd3+ 63. Kg2 Rd2+ 64. Rf2 Qa8+ 65. Kg1 Rd1+ 66. Rf1 Rd8 67. Qb4 Qc8 68. Kg2 Qa8+ 69. Rf3 Qd5 70. Kf2 Qa2+ 71. Kg3 Qa8 72. Qc5 Qb8+ 73. Rf4 Rc8 74. Qe3 Rc2 75. Qa3 Rc8 76. Kg4 Kg8 77. Qf3 Rc5 78. Rf5 Qc8 79. Qb3+ Kh8 80. Qf7 Rc4+ 81. Kg3 Qb8+ 82. Rf4 Qb3+ 83. Kh4 Qb8 84. Kg4 Qd8 85. Kh3 Rc3+ 86. Rf3 Rc8 87. Re3 Rb8 88. Qe6 Ra8 89. Qe5 Qd7+ 90. Kg3 Qc6 91. Re4 Rd8 92. Qf5 Ra8 93. Re2 Qb6 94. Kg2 Qd8 95. Qe5 Qd7 96. Kg3 Rd8 97. Qe7 Qc8 98. Qe4 Qb8+ 99. Qf4 Qc8 100. Re7 Rd3+ 101. Re3 Rd8 102. Qe5 Qa8 103. Qe4 Qc8 104. Rf3 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "rn1qkb1r/ppp1pp1p/6p1/3n4/3P2b1/2N1B3/PP2PPPP/R2QKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. Bd2 Bg7 2. h3 Bf5 3. e3 O-O 4. Nf3 c5 5. Be2 cxd4 6. Nxd4 Bxd4 7. exd4 Nc6 8. Bh6 Qa5 9. O-O Rfd8 10. g4 Be6 11. Qd2 Nb6 12. Be3 Rd7 13. Bb5 Rd6 14. a3 Nc4 15. Bxc4 Bxc4 16. Rfd1 Rad8 17. Qe1 Bb3 18. Rd2 h5 19. Ne4 Nxd4 20. Kg2 Nc2 21. Rxc2 Qd5 22. Rc7 Qxe4+ 23. f3 Qd5 24. Qf2 Bd1 25. Rc5 Qe6 26. Rac1 b6 27. R5c4 f5 28. gxh5 gxh5 29. R1c3 Kf7 30. Kh2 Rd3 31. Rc6 Qe5+ 32. f4 Qe4 33. R6c4 Qd5 34. Rxd3 Qxd3 35. Rd4 Rxd4 36. Bxd4 h4 37. Qe3 Qc2+ 38. Qf2 Qe4 39. Qe3 Ke6 40. Qxe4+ fxe4 41. Kg1 Kf5 42. Be3 Bh5 43. Bd2 e5 44. fxe5 Kxe5 45. Be3 Be8 46. Kf1 Bd7 47. Kg2 Bb5 48. Bf2 Be2 49. Bxh4 e3 50. Bg3+ Kd4 51. h4 Kd3 52. Be5 Bh5 53. Kg3 Kc2 54. Bc3 Kd1 55. Kg2 a5 56. Kg3 e2 57. Kf2 a4 58. Bb4 Bg6 59. Be1 Bf7 60. Bc3 Be8 61. Bb4 Bh5 62. Bc3 Bg6 63. Be1 b5 64. Ba5 Bh5 65. Bc3 Be8 66. Be1 Bf7 67. Bb4 Bg8 68. h5 Bh7 69. h6 Bg8 70. Be1 Bh7 71. Bc3 Bg6 72. Be1 Bd3 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "rnbqkbnr/1p2pppp/p2p4/2p5/4P3/5N2/PPPPBPPP/RNBQ1RK1 w kq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. d4 cxd4 2. Nxd4 Nf6 3. Nc3 e6 4. Be3 Be7 5. f4 O-O 6. a4 Nc6 7. Nxc6 bxc6 8. a5 c5 9. Bf2 Bb7 10. Bf3 Rb8 11. Qd3 d5 12. e5 Nd7 13. b3 Qc7 14. Qe2 Bc6 15. g3 Rfc8 16. Rfb1 Rb7 17. h4 Ra8 18. Be1 Rc8 19. Bg2 Rbb8 20. Bf2 Rb4 21. Qxa6 Ra8 22. Qf1 Rxa5 23. Rxa5 Qxa5 24. Ra1 Qc7 25. Qe2 Rb8 26. Bf3 h6 27. Kg2 Qc8 28. Ra7 Ra8 29. Nb5 Qb8 30. Rxa8 Qxa8 31. h5 Qa2 32. Nd6 Bxd6 33. exd6 Qa8 34. g4 Qf8 35. Qa6 Qxd6 36. g5 hxg5 37. fxg5 Kh7 38. Bg3 e5 39. Kh2 Qe6 40. Bg2 f5 41. gxf6 Nxf6 42. Bh3 Qe8 43. Bf5+ Kh6 44. Bg6 Qe6 45. Qe2 Qg4 46. Qxe5 Nxh5 47. Bxh5 Qxh5+ 48. Qxh5+ Kxh5 49. Bd6 c4 50. bxc4 dxc4 51. Kg3 g5 52. c3 Kg6 53. Kf2 Kf5 54. Ke3 Bd7 55. Kd4 Be6 56. Ke3 Bd5 57. Kd4 Bg8 58. Ke3 Be6 59. Bc7 Bd7 60. Kd4 Bb5 61. Kc5 Ba6 62. Kb6 Bc8 63. Kc5 Ke4 64. Kxc4 Be6+ 65. Kb5 Kd3 66. Kb4 g4 67. Bg3 Bg8 68. Bh2 Bf7 69. Bg3 Be6 70. Bb8 Bc4 71. Bc7 Ba6 72. Bg3 Bc4 73. Bc7 Bd5 74. Bg3 Bf7 75. Bc7 Bc4 76. Bb8 Ba6 77. Bg3 Bb7 78. c4 Bc6 79. c5 Ke4 80. Ka5 Be8 81. Kb6 Kd5 82. Bf2 Bc6 83. Bh4 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqk2r/pp1p1pp1/4pn1p/2p5/1bPP4/2N2N1P/PP2PPP1/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. e3 d5 2. Be2 cxd4 3. exd4 O-O 4. O-O Nc6 5. c5 b6 6. Na4 bxc5 7. a3 Ba5 8. Nxc5 Bc7 9. Bb5 Qd6 10. Re1 Rb8 11. Bxc6 Qxc6 12. b4 Ne4 13. Ne5 Bxe5 14. Nxe4 dxe4 15. dxe5 Bb7 16. Qg4 Kh7 17. Be3 Qa6 18. Qh5 Kg8 19. Bxh6 gxh6 20. Qxh6 Rbd8 21. Re3 Rd3 22. Qg5+ Kh7 23. Qh4+ Kg8 24. Rg3+ Rxg3 25. Qxg3+ Kh7 26. Qh4+ Kg8 27. Qg5+ Kh7 28. Qe7 Rg8 29. Rd1 Qc6 30. Qxf7+ Kh8 31. Rd7 Qc1+ 32. Kh2 Qh6 33. Rxb7 Rf8 34. Qc7 Rxf2 35. Rb8+ Rf8 36. Rxf8+ Qxf8 37. Qc1 Qf5 38. Qh6+ Kg8 39. Qf6 e3 40. Qxf5 exf5 41. Kg3 Kf7 42. Kf3 f4 43. g3 fxg3 44. Kxg3 Ke6 45. Kf3 Kxe5 46. Kxe3 Kd5 47. Kd3 a6 48. h4 Ke5 49. Kc4 Kd6 50. h5 Ke6 51. a4 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1/2-1/2"]
+[FEN "rnbqkb1r/pp2pp1p/6p1/2pn4/3P4/2N4N/PP2PPPP/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. e3 Nc6 2. Nxd5 Qxd5 3. Nf4 Qd6 4. d5 Ne5 5. Be2 Bg7 6. Bd2 O-O 7. Bc3 Rd8 8. O-O Bf5 9. Rc1 a6 10. Qa4 b5 11. Qa5 Rac8 12. b3 c4 13. Rfd1 Nd3 14. Nxd3 Bxd3 15. Bf3 Bxc3 16. Rxc3 Qf6 17. h3 h5 18. Re1 Kg7 19. Rec1 Re8 20. Rd1 b4 21. Rcc1 cxb3 22. axb3 Rxc1 23. Rxc1 Qb2 24. Rc7 Qb1+ 25. Kh2 Qxb3 26. Qa1+ Kg8 27. Qd4 Bb5 28. d6 Qe6 29. d7 Rd8 30. Bb7 Bxd7 31. Bc6 Qa2 32. Bxd7 Qxf2 33. Qe5 h4 34. Rb7 Kh7 35. Qf4 Qxf4+ 36. exf4 a5 37. Ba4 Rd4 38. Rxe7 Rxf4 39. Bb3 Kh6 40. Re5 Rf5 41. Rxf5 gxf5 42. g3 Kg5 43. gxh4+ Kxh4 44. Bxf7 a4 45. Be8 a3 46. Bf7 Kg5 47. Kg3 f4+ 48. Kf3 Kf6 49. Ba2 Kf5 50. h4 Ke5 51. Bg8 Kf5 52. Bb3 Ke5 53. Kg4 Ke4 54. h5 f3 55. Kg3 Kf5 56. Kxf3 Kg5 57. Ke3 Kxh5 58. Kd4 Kg5 59. Kc4 Kh5 60. Ba2 Kg5 61. Kxb4 Kf4 62. Kb3 Ke5 63. Kc3 Kd6 64. Kd4 Kc6 65. Ke3 Kb5 66. Ke4 Kc5 67. Ke5 Kb5 68. Kd5 Kb4 69. Kd4 Kb5 70. Ke5 Kb4 71. Kf5 Kc3 72. Kf4 Kb2 73. Bc4 Kc1 74. Ba2 Kb2 75. Bd5 a2 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1/2-1/2"]
+[FEN "rnbq1rk1/1ppp1ppp/p3pn2/7Q/1bPP4/2N1P3/PP3PPP/R1B1KBNR w KQ - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "THREEFOLD_REPETITION"]
+
+1. Qh4 d5 2. cxd5 exd5 3. Bd3 Nc6 4. Nf3 Ne7 5. O-O Ng6 6. Bxg6 fxg6 7. Ne5 Be7 8. f3 c5 9. Qf2 Bd6 10. Bd2 Qc7 11. Rac1 b5 12. Be1 b4 13. Na4 c4 14. Qc2 a5 15. Bg3 Ba6 16. Rfd1 Rae8 17. b3 c3 18. a3 Bb5 19. Nxc3 bxc3 20. a4 Ba6 21. Qxc3 Qb7 22. Qc6 Ba3 23. Qxb7 Bxb7 24. Rc7 Re7 25. Rxe7 Bxe7 26. Rc1 Bb4 27. Rc7 Ba6 28. Nc6 Bd2 29. Ne7+ Kh8 30. Bf4 Bd3 31. g3 Rb8 32. Nc6 Ra8 33. Kf2 h6 34. h4 Ne8 35. Rb7 Kh7 36. Ne7 Rd8 37. g4 h5 38. gxh5 gxh5 39. Be5 Bc1 40. Rb6 Ba3 41. Nc6 Ra8 42. Rb8 Rxb8 43. Bxb8 Bc2 44. Nxa5 g6 45. Ke2 Bc1 46. Bf4 Ng7 47. Nc6 Bxb3 48. a5 Bc4+ 49. Kd1 Bb2 50. Nb8 Ne6 51. Bg3 Nxd4 52. exd4 Bxd4 53. Nd7 Kg8 54. Kd2 Bb5 55. Nb6 Bc6 56. Bc7 Bb7 57. Nd7 Kf7 58. Bb6 Ke7 59. Bxd4 Kxd7 60. Ke3 Kc6 61. Kf4 Kb5 62. Ke5 Bc6 63. Bb6 d4 64. Kxd4 Bxf3 65. Bd8 Bd1 66. Ke5 Be2 67. Kf6 Bd3 68. Kg5 Be4 69. Kh6 Ka6 70. Bb6 Bf5 71. Kg7 Bb1 72. Kh8 Ba2 73. Bc7 Kb5 74. Kg7 Bb1 75. Bd8 Bf5 76. Kh6 Be4 77. Kg5 Bf5 78. Bb6 Be4 79. Kf6 Bf5 80. Kg7 Ka6 81. Kh8 Kb5 82. Bc7 Be4 83. Bd8 Bd3 84. Kg8 Bf1 85. Kf8 Bd3 86. Bb6 Ka6 87. Bc7 Bf5 88. Kg7 Kb5 89. Kh6 Bd3 90. Bb6 Bf5 91. Kg7 Ka6 92. Kf6 Kb5 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "rnbqkb1r/ppp2ppp/5n2/3p4/2PNP3/8/PP3PPP/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "FIFTY_MOVES"]
+
+1. exd5 Bb4+ 2. Nc3 O-O 3. Be2 Ne4 4. Qd3 Re8 5. O-O Bxc3 6. bxc3 c5 7. Bf3 Nd6 8. Nb5 Bf5 9. Qd1 Nxb5 10. cxb5 Qd6 11. a4 Nd7 12. a5 Ne5 13. Bf4 Nxf3+ 14. Qxf3 Qg6 15. d6 Be4 16. Qg3 Bd3 17. Qxg6 hxg6 18. Rfd1 Bxb5 19. Rd5 Rec8 20. Re5 Bc6 21. Rxc5 f6 22. Rc4 a6 23. Rd4 Kf7 24. Rad1 Rd8 25. Be3 Rd7 26. c4 Re8 27. c5 Re5 28. Rb4 g5 29. h3 Rd8 30. Re1 Ke6 31. Reb1 Rd7 32. Kh2 Kf7 33. Rc1 Rd8 34. Kg3 Ke6 35. Rcb1 Bb5 36. h4 gxh4+ 37. Rxh4 Bc6 38. Rbb4 Kf7 39. Rh1 Ke6 40. Rg4 Kf7 41. Rh7 Rg8 42. Bd4 Re6 43. Rh1 Re2 44. Rb1 g5 45. Rb2 Re1 46. f3 f5 47. Kf2 Rd1 48. Ke2 fxg4 49. Kxd1 gxf3 50. gxf3 Bxf3+ 51. Ke1 Bc6 52. Kf2 Re8 53. Be3 Re5 54. Rb4 Rd5 55. Ke2 Bb5+ 56. Kf3 Bc6 57. Kg4 Re5 58. Rb3 Kg6 59. Kg3 Kf5 60. Rd3 Ke4 61. Rc3 Rf5 62. Bf2 Rf4 63. Rb3 Kf5 64. d7 Bxd7 65. Rxb7 Be6 66. Rb6 Bd5 67. Rd6 Rg4+ 68. Kh3 Bg2+ 69. Kh2 Bf3 70. Bg3 Rc4 71. Kg1 Rc2 72. Kf1 Be2+ 73. Ke1 Kg4 74. Rd2 Rxd2 75. Kxd2 Bb5 76. Bd6 Kf3 77. Kc3 Ke3 78. Kb2 g4 79. Kc3 Bc6 80. Be5 Kf3 81. Bd4 g3 82. Bg1 Ke4 83. Bd4 Bd5 84. Bg1 Ba8 85. Kd2 Bb7 86. Kc3 Kd5 87. Kd3 Bc6 88. Be3 Bb5+ 89. Kc3 Ke4 90. Bg1 Bd7 91. Kd2 Bc6 92. Kc3 Bb5 93. Kd2 Be8 94. Kc3 Ba4 95. Kd2 Ke5 96. Kd3 Bc6 97. Bd4+ Ke6 98. Bc3 g2 99. Bd4 Kd5 100. Bg1 Bb5+ 101. Kc3 Ke5 102. Kc2 Ke4 103. Kd2 Bc6 104. Kc3 Ba8 105. Kd2 Ke5 106. Kc3 Kd5 107. Kb4 Bc6 108. Kc3 Bb5 109. Bd4 Ke4 110. Bg1 Bc6 111. Kd2 Bd5 112. Ke2 Ke5 113. Kd3 Bc6 114. Kc3 Bb7 115. Kc4 Ke4 116. Kc3 Kd5 117. Kb4 Kc6 118. Bd4 Kd7 119. Kb3 Bc6 120. Kb4 Ke6 121. Bg1 Bd7 122. Kb3 Kd5 123. Kc3 Ke5 124. Kc2 Ke4 125. Kd2 Ba4 126. Ke2 Ke5 127. Kd3 Kd5 128. Kc3 Ke4 129. Kd2 Be8 130. Kc2 Kd5 131. Kc3 Bd7 132. Kb3 Kc6 133. Kb4 Bg4 134. Kc4 Be6+ 135. Kb4 Bc8 136. Kc4 Kd7 137. Kb3 Kc7 138. Bh2+ Kc6 139. Kb4 Kd7 140. Kb3 Bb7 141. Bg1 Kc6 142. Kb4 Kd5 143. Kc3 Bc8 144. Kb4 Bg4 145. Kc3 Be6 146. Kb3 Kc6+ 147. Kb4 Bd5 148. Bh2 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "rnbqkb1r/ppp2p1p/3p4/6p1/4n1P1/5N2/PPPP1P1P/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. d3 Nf6 2. Qe2+ Qe7 3. Bxg5 Bg7 4. Qxe7+ Kxe7 5. h3 h5 6. gxh5 Rxh5 7. Nc3 Be6 8. O-O-O Nc6 9. d4 Nb4 10. Be2 Nd5 11. h4 Nxc3 12. bxc3 Rhh8 13. d5 Bd7 14. Nd4 Kf8 15. Bf3 Re8 16. Rde1 Re5 17. Rhg1 Bh6 18. Kd2 Ne8 19. Bxh6+ Rxh6 20. h5 b6 21. Re3 Nf6 22. c4 Rh7 23. Rh1 a5 24. Rh4 Rg5 25. Re1 Rh6 26. Reh1 Ke8 27. a3 Kf8 28. Kc3 Re5 29. Rg1 Ng8 30. Kd3 Bf5+ 31. Kd2 Bd7 32. Be2 Nf6 33. Kd3 Re8 34. f4 Ke7 35. Bf3 Reh8 36. Rg5 Nh7 37. Rg2 Nf6 38. Kc3 Re8 39. Rh1 Kf8 40. Kd3 Ke7 41. Re1+ Kf8 42. Reg1 Rh8 43. Rg5 Nh7 44. R5g3 Nf6 45. Rh1 Rh6 46. Rg5 Nh7 47. Rgg1 Nf6 48. Rh2 Ke7 49. Re2+ Kf8 50. Rg5 Rxe2 51. Kxe2 Rh8 52. Ke3 Ke7 53. Kd3 Kf8 54. c3 Bh3 55. Nb5 Ne8 56. Rg3 Bd7 57. Rg1 Rh6 58. Rh1 Ke7 59. Ke3 Kf8 60. Kd4 Ke7 61. Rg1 Kf8 62. Rg2 Bh3 63. Rh2 Bd7 64. Kd3 Ke7 65. Ke3 Kf8 66. Kd4 Kg7 67. Rh1 Kf6 68. Ke3 Ke7 69. Kf2 Rh8 70. Ke2 Kf6 71. Rg1 Ke7 72. Ke3 Kf8 73. Nd4 Nf6 74. Rg5 Ne8 75. Rg2 Nf6 76. Nb5 Ne8 77. Rg1 Rh6 78. Nd4 Ke7 79. Kd3 Nf6 80. Kc2 Kf8 81. Rg5 Nh7 82. Rg2 Nf6 83. Kd2 Rh8 84. Rg5 Bh3 85. Nb5 Ne8 86. Kd3 Bd7 87. Ke3 Ke7 88. Kd4 Kf6 89. Kd3 Ke7 90. Rg2 Kf6 91. Rg1 Bf5+ 92. Kd4 Bd7 93. Rg5 Bf5 94. Bd1 Bd7 95. a4 Bf5 96. Rg1 Bd7 97. Kd3 Bf5+ 98. Ke3 Bd7 99. Rg5 Bf5 100. Rg2 Bd7 101. Kd3 Ke7 102. Rh2 Rh6 103. Rh1 Bf5+ 104. Kd4 Bd7 105. Rg1 Rh8 106. Rg5 Kd8 107. Na7 Ke7 108. Ke3 Kf6 109. Kd3 Bf5+ 110. Kd2 Bd7 111. Nb5 Ke7 112. Kd3 Kf6 113. Be2 Ke7 114. Bf3 Kf6 115. Kc2 Rh7 116. Be2 Rh8 117. Kb3 Ke7 118. Rg1 Kf6 119. Na3 Rh6 120. Nc2 Rh8 121. Ne3 Ke7 122. Bf3 Nf6 123. Rg5 Re8 124. Nc2 Kf8 125. Rg1 Bf5 126. Nd4 Bd3 127. h6 Re3 128. Bg4 Nxg4 129. Rxg4 Rh3 130. Nb5 Rh2 131. Nxc7 Bb1 132. f5 Bxf5 133. Rf4 Bc2+ 134. Ka3 Rxh6 135. Na8 f5 136. Nxb6 Ke8 137. Nc8 Rg6 138. Na7 Rg4 139. Rf2 Bd3 140. c5 dxc5 141. Nc6 Rg1 142. Nxa5 Kd7 143. Rd2 Ba6 144. d6 f4 145. Nc6 Rg8 146. Ne7 Re8 147. Nd5 Rf8 148. Nb6+ Kd8 149. Rf2 f3 150. a5 Bb5 151. c4 Bc6 152. Kb3 Re8 153. Kc2 Re6 154. Nd5 Bxd5 155. cxd5 Re3 156. a6 Ra3 157. a7 Rxa7 158. Rxf3 Ra4 159. Rf7 Rd4 160. Kb3 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqk2r/ppp1bppp/5n2/3pp3/2P5/5NP1/PP1PPPBP/RNBQKR2 w Qkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nxe5 d4 2. f4 O-O 3. Kf2 Re8 4. d3 Bd6 5. Kg1 Bxe5 6. fxe5 Rxe5 7. Bf4 Re8 8. Na3 a6 9. Nc2 h6 10. Qd2 a5 11. Bxh6 gxh6 12. Qxh6 Ra6 13. Qg5+ Kh8 14. Be4 Nbd7 15. Qh6+ Kg8 16. Bf5 Qe7 17. Rf4 Ne5 18. Qg5+ Ng6 19. Bxc8 Rxc8 20. Raf1 Nh7 21. Qxe7 Nxe7 22. Rxf7 Re8 23. Nxd4 Nc6 24. Nb5 Rxe2 25. Rxc7 Ng5 26. Rf5 Nh3+ 27. Kf1 Rxb2 28. d4 Nb4 29. d5 Rh6 30. Nd4 Rb1+ 31. Ke2 Ng1+ 32. Ke3 Re1+ 33. Kd2 Ra1 34. Ne6 Rxh2+ 35. Ke3 Re2+ 36. Kf4 Rf1+ 37. Kg5 Rxf5+ 38. Kxf5 Nf3 39. Rg7+ Kh8 40. Rxb7 Rxa2 41. Kg6 Ne5+ 42. Kf6 Ng4+ 43. Kf5 Rc2 44. c5 Rc4 45. d6 Nc6 46. d7 a4 47. Rc7 Nge5 48. d8=Q+ Nxd8 49. Nxd8 Ng4 50. Nf7+ Kg8 51. Nd6 Rd4 52. Ra7 a3 53. Ke6 Ne3 54. Rxa3 Nd5 55. Ra8+ Kh7 56. Ra7+ Kg6 57. Nf5 Nc7+ 58. Rxc7 Re4+ 59. Kd5 Re8 60. Re7 Rc8 61. Nd6 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "0-1"]
+[FEN "rn1qkb1r/p1pp1ppp/1p2pn2/8/2P5/4PbP1/PP1P1PBP/RNBQK2R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Qxf3 d5 2. Nc3 c6 3. cxd5 exd5 4. e4 d4 5. e5 Nfd7 6. e6 fxe6 7. Nb5 Bc5 8. Qh5+ g6 9. Qh6 a6 10. Qg7 Rf8 11. Nxd4 Rf7 12. Qg8+ Nf8 13. Nxe6 Bxf2+ 14. Kd1 Qf6 15. Nxf8 Rxf8 16. Qc4 Nd7 17. Qxc6 Qxc6 18. Bxc6 O-O-O 19. Rf1 Bd4 20. Bg2 b5 21. a4 b4 22. d3 Rxf1+ 23. Bxf1 Rf8 24. Bf4 Bxb2 25. Rb1 Bc3 26. d4 a5 27. Ba6+ Kd8 28. Kc2 Rf5 29. Kd3 Rd5 30. Be3 Rd6 31. Bb5 Ne5+ 32. Ke4 Ng4 33. Bg1 Rf6 34. Kd5 Kc7 35. Kc5 Rf5+ 36. d5 Ne5 37. Be3 g5 38. Rd1 Ng4 39. Bd4 Bxd4+ 40. Rxd4 h5 41. Rd3 Nf6 42. Bc6 Ne4+ 43. Kb5 Kd6 44. Kxa5 Kc5 45. Rb3 Nd6 46. Ka6 Rf2 47. Rb1 Nc4 48. Bb5 Na3 49. Rd1 b3 50. d6 Rf6 51. Rc1+ Kb4 52. Rc6 Nxb5 53. axb5 b2 54. d7 Rf8 55. Rd6 b1=Q 56. d8=Q Qa2+ 57. Kb7 Rxd8 58. Rxd8 Kxb5 59. Kc7 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rn2kbnr/pp2pppp/3p4/1qp5/4P3/5N2/PPPPKPPP/RNBQ3R w kq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. d3 Qd7 2. Re1 Nc6 3. c3 Nf6 4. Kf1 g6 5. d4 Bg7 6. d5 Ne5 7. Nxe5 dxe5 8. c4 O-O 9. Nc3 Qc7 10. Kg1 a6 11. Bg5 Rfe8 12. Qe2 Rab8 13. Red1 Nh5 14. Be3 Nf6 15. a4 b6 16. h3 Red8 17. a5 bxa5 18. Ra3 Rb4 19. Rda1 Rdb8 20. Rxa5 Rxb2 21. Qd3 R2b3 22. Qc2 Rb2 23. Qc1 R2b4 24. Rxc5 Qb7 25. Rc6 Ra8 26. Na4 Nxe4 27. Rb6 Rxb6 28. Nxb6 Ra7 29. c5 Nf6 30. c6 Qc7 31. Qc4 a5 32. Na4 Ra8 33. Rb1 Ne8 34. Rb7 Nd6 35. Rxc7 Nxc4 36. Rxe7 Rc8 37. Nb6 Nxb6 38. Bxb6 Bf6 39. Rb7 e4 40. Bxa5 Be5 41. Rd7 Bf6 42. c7 Kf8 43. Rd8+ Bxd8 44. cxd8=Q+ Rxd8 45. Bxd8 Ke8 46. Bc7 Kd7 47. Bg3 Ke7 48. Kf1 Kd7 49. Ke2 Ke7 50. Ke3 f6 51. Kxe4 Kd7 52. h4 Ke7 53. Kd4 g5 54. Kc5 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "rn1qkbnr/1p3ppp/p1p1p3/3pPb2/3P4/3Q1N2/PPP2PPP/RNB1KB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "PLY_CAP"]
+
+1. Qb3 Qc7 2. Bd3 Bxd3 3. cxd3 Ne7 4. Nc3 Nd7 5. O-O Qb6 6. Qxb6 Nxb6 7. b4 Nec8 8. a3 Na7 9. Bd2 Nb5 10. a4 Nxc3 11. Bxc3 Be7 12. h4 O-O 13. Rfb1 Nd7 14. a5 Bd8 15. g3 Bc7 16. Kg2 Rfe8 17. Nd2 Bd8 18. Nb3 Rc8 19. Nc5 Rc7 20. h5 Be7 21. Bd2 Nf8 22. h6 g6 23. Rh1 Nd7 24. Rab1 Nf8 25. g4 Ra8 26. g5 Nd7 27. Na4 Rcc8 28. Kf3 Rcb8 29. Nc5 Nf8 30. Ra1 Ra7 31. Rhe1 Rc8 32. Reb1 Rc7 33. Na4 Ra8 34. Rg1 Rd8 35. Bc3 Nd7 36. Kf4 Ra8 37. Rgb1 Rd8 38. Rb2 Rcc8 39. Nc5 Rc7 40. Rba2 Kf8 41. Na4 Ra8 42. Nb2 Ke8 43. Nd1 Kd8 44. Ne3 Kc8 45. Ng4 Kb8 46. Bd2 Ka7 47. Nf6 Rh8 48. Rg1 Kb8 49. Rb1 Bd8 50. Raa1 Kc8 51. Ng4 Be7 52. Kf3 Rg8 53. Rf1 Rd8 54. Nf6 Nxf6 55. gxf6 Bf8 56. Rg1 Rcd7 57. Rh1 Kc7 58. Ra4 Kc8 59. Ra2 Kb8 60. Rc2 Kc7 61. Rb1 Kb8 62. Rcc1 Ka7 63. Kg4 Re8 64. Ra1 Ka8 65. Rh1 Red8 66. Rab1 Ka7 67. Rb2 Rb8 68. Rc2 Re8 69. Kf4 Ra8 70. Kg3 Rdd8 71. Kf3 Rd7 72. Rhc1 Rdd8 73. Kg4 Re8 74. f3 Rab8 75. Kg5 Ka8 76. Kh4 Red8 77. Kg3 Rbc8 78. Rb1 Rd7 79. Kg4 Rdc7 80. Kg5 Kb8 81. Bf4 Re8 82. Bg3 Kc8 83. Be1 Kd7 84. Ra1 Rd8 85. Bd2 Rcc8 86. Rcc1 Rc7 87. Ra4 Ke8 88. Bc3 Ra8 89. Be1 Rd7 90. Ra2 Kd8 91. Rh2 Ke8 92. Kf4 Rdd8 93. Ra1 Rab8 94. Kg5 Rd7 95. Raa2 Kd8 96. Rhc2 Kc7 97. Rab2 Kd8 98. Rb3 Ke8 99. Rb1 Rdd8 100. Rbb2 Rbc8 101. Ra2 Kd7 102. Ra4 Kc7 103. Bd2 Rd7 104. Rc1 Kb8 105. Raa1 Rcc7 106. Be1 Rd8 107. Rc2 Ka7 108. Bd2 Kb8 109. Rf1 Rcd7 110. Rb1 Re8 111. Kg4 Ka7 112. Rbc1 Ra8 113. Kg5 Rdd8 114. Rh1 Rab8 115. f4 Rd7 116. Ra1 Rbd8 117. Bc3 Rb8 118. Be1 Ra8 119. Rac1 Rdd8 120. Bd2 Rd7 121. Ra2 Rc8 122. Be1 Rdd8 123. Rb2 Ra8 124. Rbc2 Rd7 125. Kg4 Rdd8 126. Rb1 Rd7 127. Bc3 Rdd8 128. Bd2 Rd7 129. Rh1 Rc8 130. Kf3 Ka8 131. Bc3 Rb8 132. Ra1 Ka7 133. Be1 Rdd8 134. Raa2 Re8 135. Ra4 Rec8 136. Kg4 Ka8 137. Kg5 Rd8 138. Ra1 Rd7 139. Rca2 Rc8 140. Rb2 Rcc7 141. Rg2 Ka7 142. Ra4 Kb8 143. Rc2 Rc8 144. Ra1 Rcd8 145. Rb1 Ka7 146. Bd2 Ka8 147. Rcc1 Ka7 148. Ra1 Rc8 149. Rcb1 Rcd8 150. Kg4 Ra8 151. Rh1 Rb8 152. Rhc1 Rdd8 153. Rc2 Rdc8 154. Kg5 Rd8 155. Be1 Ka8 156. Rac1 Rd7 157. Bd2 Rc8 158. Rb2 Rcd8 159. Kg4 Kb8 160. Rh1 Kc7 161. Kg5 Re8 162. Rbb1 Rdd8 163. f5 exf5 164. Ra1 Kc8 165. Rhb1 Rd7 166. Kh4 Re6 167. Kg3 Kc7 168. Kf3 Kb8 169. Rb2 Rd8 170. Rba2 Kc8 171. Ra4 Ree8 172. Rb1 Kd7 173. Bf4 Ke6 174. Rb2 Rb8 175. Rba2 Kd7 176. Ra1 Re6 177. Rb1 Kc8 178. Bd2 Kc7 179. Rba1 Kd7 180. Kg3 Rc8 181. R1a3 Kc7 182. Bf4 Kb8 183. Ra1 Ka8 184. Rb1 Rd8 185. Ra2 Ka7 186. Rc2 Rd7 187. Kh4 Ka8 188. Bd2 Re8 189. Kg3 Ka7 190. Kf3 Re6 191. Bf4 Ka8 192. Ke3 Bd6 193. Kd2 Bb8 194. Be3 Ka7 195. Ke2 Rd8 196. Kf3 Ka8 197. Rcc1 Rde8 198. Rf1 Bc7 199. Rbc1 Rd8 200. Rf2 Ka7 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "r1bqkb1r/pppp1ppp/2n5/1B2p3/8/5N2/PPPP1nPP/RNBQR1K1 w kq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Kxf2 Bc5+ 2. d4 Nxd4 3. Rxe5+ Ne6+ 4. Rxc5 Nxc5 5. Qe1+ Qe7 6. Qxe7+ Kxe7 7. Nc3 d6 8. Bg5+ f6 9. Re1+ Be6 10. Bf4 a6 11. Bf1 a5 12. Nd4 Kd7 13. Na4 Nxa4 14. Nxe6 g5 15. Ng7 gxf4 16. Bb5+ c6 17. Bxa4 b5 18. Bb3 d5 19. c3 b4 20. cxb4 axb4 21. Kf3 h5 22. Re2 h4 23. Kxf4 Rag8 24. Nf5 Re8 25. Rd2 Re4+ 26. Kf3 Re1 27. Kf2 Re5 28. Bc2 h3 29. g4 Ra8 30. Bb3 Rg8 31. Bd1 Kc7 32. Bf3 Kb6 33. Rd3 Rge8 34. a3 bxa3 35. Rxa3 Re1 36. Rb3+ Kc7 37. Rc3 Kd7 38. Ra3 Kc7 39. Ra7+ Kb6 40. Rf7 R1e6 41. Kg3 Rh8 42. Nd4 Rd6 43. Re7 Kc5 44. Nf5 Rdd8 45. Re6 d4 46. Rxf6 Rc8 47. g5 Rhf8 48. Rxf8 Rxf8 49. Kf4 Rg8 50. Bh5 d3 51. g6 d2 52. g7 Kb5 53. Ke3 d1=R 54. Bxd1 Kb4 55. Bh5 Rxg7 56. Nxg7 Kb3 57. Bg4 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbqkr2/p1pp1ppp/1p2pn2/6N1/1bPP4/2N5/PP2PPPP/R1BQKB1R w KQq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. e4 h6 2. e5 hxg5 3. Bxg5 Bb7 4. exf6 gxf6 5. Bh4 Rh8 6. Bg3 Bxc3+ 7. bxc3 d6 8. f3 Nc6 9. Qd2 Qe7 10. Bd3 O-O-O 11. O-O f5 12. Kh1 Qf6 13. Bf2 Rh5 14. Rab1 f4 15. Rb5 e5 16. d5 Rdh8 17. Bg1 Ne7 18. a4 R8h6 19. a5 Nf5 20. Bxf5+ Qxf5 21. axb6 Rxh2+ 22. Bxh2 Qh7 23. Kg1 Rxh2 24. Re1 axb6 25. Kf2 Qh4+ 26. Kf1 Ba6 27. Rb4 Kb7 28. Ra4 Qg3 29. Qf2 Qg6 30. Kg1 Qh7 31. Qd2 f5 32. Rxa6 Rh1+ 33. Kf2 Qh4+ 34. Ke2 Qxe1+ 35. Qxe1 Rxe1+ 36. Kxe1 Kxa6 37. Ke2 b5 38. cxb5+ Kxb5 39. Kf2 Kc4 40. Ke2 Kxd5 41. Kf1 Kc4 42. Kf2 Kxc3 43. g4 fxg3+ 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqk1r1/ppp1bppp/4pn2/3p2B1/3PP3/2N2N2/PPP2PPP/R2QKB1R w KQq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. exd5 exd5 2. Bd3 h6 3. Bf4 a6 4. Ne5 Nc6 5. Nxc6 bxc6 6. O-O Be6 7. Na4 Rb8 8. Qd2 g5 9. Bg3 Ne4 10. Qe3 Qd7 11. Rae1 Rf8 12. b3 f5 13. Be5 f4 14. Qe2 Bb4 15. a3 Bxe1 16. Rxe1 c5 17. Nxc5 Nxc5 18. dxc5 f3 19. Bg6+ Kd8 20. Qxa6 fxg2 21. b4 Rc8 22. Bxc7+ Rxc7 23. Rxe6 Ra7 24. Qb6+ Qc7 25. Rd6+ Ke7 26. Qb5 Rc8 27. Qe2+ Kf8 28. Qe5 Kg8 29. Qxd5+ 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "r1b1k2r/ppppqppp/2n2n2/2b1p3/2B1P3/2P2N2/PPQP1PPP/RNB1K2R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. d3 a5 2. O-O d6 3. Bg5 h6 4. Bh4 O-O 5. Re1 Be6 6. Nbd2 g5 7. Bg3 Nh5 8. Bd5 g4 9. Nh4 Qg5 10. Rad1 a4 11. Nc4 Rfe8 12. Rf1 Nf4 13. Ne3 Bxe3 14. fxe3 Nxd5 15. exd5 Bxd5 16. Rf5 Qg7 17. Rdf1 Ne7 18. Rh5 Be6 19. e4 a3 20. b4 f6 21. Be1 Kf7 22. c4 Rh8 23. Nf5 Bxf5 24. exf5 Ke8 25. Qd1 Kd8 26. Bg3 Kc8 27. Kh1 b6 28. Qe2 Kb7 29. Rc1 Rag8 30. Qe4+ c6 31. b5 Qf7 32. bxc6+ Kc7 33. Bf2 Qxh5 34. Bxb6+ Kxb6 35. c5+ Ka5 36. Rc3 Rb8 37. Rxa3+ Kb5 38. Qc4+ Kxc6 39. cxd6+ Kxd6 40. Qe6+ 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "rnbqkb1r/ppp1pp1p/3p1np1/8/2PPP3/2NQ4/PP3PPP/R1B1KBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "THREEFOLD_REPETITION"]
+
+1. h3 Bg7 2. Be3 O-O 3. Rd1 Nfd7 4. Nf3 c5 5. dxc5 dxc5 6. Bxc5 Nc6 7. Be3 Qa5 8. Be2 Nc5 9. Qc2 Na4 10. Bd2 Nxc3 11. Bxc3 Bxc3+ 12. bxc3 Nd8 13. O-O Be6 14. Nd2 Nc6 15. f4 Rad8 16. Kh1 Qc7 17. f5 Bc8 18. Nb3 Rxd1 19. Rxd1 b6 20. c5 Ne5 21. cxb6 axb6 22. c4 Ba6 23. Rc1 Nd7 24. a4 Ra8 25. c5 Bxe2 26. Qxe2 Nxc5 27. Nxc5 bxc5 28. Qb5 Qf4 29. Rxc5 Qxe4 30. fxg6 hxg6 31. Rc4 Qe1+ 32. Kh2 Kg7 33. Rf4 Ra5 34. Qc4 f5 35. Qd4+ Qe5 36. Qxe5+ Rxe5 37. Rb4 Re2 38. Rb5 f4 39. Kg1 Ra2 40. a5 Kf6 41. Rb6+ Kf5 42. a6 e5 43. h4 e4 44. Kf1 e3 45. Rb5+ Kg4 46. Rg5+ Kxh4 47. Rxg6 Kh5 48. Rb6 Kg4 49. Rg6+ Kf5 50. Rb6 Ra1+ 51. Ke2 Kg5 52. Rc6 Ra2+ 53. Kf1 Rf2+ 54. Kg1 Rd2 55. Kf1 Rd1+ 56. Ke2 Ra1 57. Rc5+ Kh4 58. Rf5 Kg4 59. Rf6 Ra3 60. Rd6 Ra2+ 61. Kf1 Ra1+ 62. Ke2 Ra4 63. Rf6 Ra2+ 64. Kf1 Ra3 65. Ke2 Ra5 66. Rh6 Ra2+ 67. Kf1 Ra4 68. Ke2 Ra3 69. Rf6 Kg5 70. Rc6 Kg4 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "r1bqk2r/ppppbppp/2n2n2/8/3NPB2/8/PPP2PPP/RN1QKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nc3 Bb4 2. Nxc6 bxc6 3. Qd4 Qe7 4. f3 O-O 5. O-O-O Re8 6. Bc4 Nh5 7. Bd2 Bd6 8. Qf2 Nf4 9. Rhe1 Be5 10. g3 Nh3 11. Qf1 d6 12. Na4 a5 13. Be3 g6 14. f4 Bg7 15. f5 Ng5 16. Bd2 Bd7 17. e5 Bxe5 18. h4 Ne4 19. fxg6 hxg6 20. Rxe4 d5 21. Ree1 Bg4 22. Bc3 Bxd1 23. Rxe5 Qd6 24. Qe1 Rxe5 25. Qxe5 Qxe5 26. Bxe5 dxc4 27. Kxd1 Rd8+ 28. Kc1 Rd7 29. a3 Re7 30. Bc3 Re3 31. Bxa5 Rxg3 32. Bxc7 Rg4 33. Nc5 f5 34. a4 f4 35. a5 f3 36. Kd2 Rg2+ 37. Ke3 Rxc2 38. Kxf3 Rxb2 39. a6 c3 40. Ke3 Ra2 41. Bb6 Kg7 42. a7 Kf7 43. Nb7 Ra6 44. Kd3 Kf6 45. Kxc3 Kf5 46. Nc5 Ra1 47. Kb4 Rxa7 48. Bxa7 Kg4 49. Kc3 Kxh4 50. Kd3 Kg5 51. Ke4 Kh4 52. Kf3 Kg5 53. Bb8 Kh4 54. Bf4 g5 55. Bg3+ Kh5 56. Bf2 Kg6 57. Kg4 Kf6 58. Bg3 Kg6 59. Be5 Kh6 60. Bf6 Kg6 61. Bxg5 Kg7 62. Kf5 Kf8 63. Kf6 Ke8 64. Ke6 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbqkb1r/pp2pp1p/6p1/2pn4/3P4/2N4N/PP2PPPP/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. e3 Bg7 2. Nxd5 Qxd5 3. Nf4 Qd6 4. dxc5 Qxd1+ 5. Kxd1 O-O 6. Bc4 Nc6 7. Ke2 Bd7 8. a4 Ne5 9. Bb3 Bf5 10. Bd5 Rab8 11. f3 b6 12. c6 Bc8 13. Kd1 Ba6 14. Bd2 Rbc8 15. Rc1 Rfd8 16. e4 e6 17. Nxe6 Rxd5 18. exd5 fxe6 19. d6 Rxc6 20. Rxc6 Nxc6 21. Kc2 Kf7 22. Bc3 Nd4+ 23. Bxd4 Bxd4 24. Rd1 Bf6 25. Re1 Bb7 26. b4 Bc6 27. b5 Bd5 28. Kd3 Bb2 29. Re2 Ba3 30. Rc2 Bxd6 31. Rc8 Bxh2 32. Rd8 h5 33. Rd7+ Kf6 34. Rxa7 g5 35. a5 bxa5 36. Rxa5 g4 37. b6 h4 38. fxg4 Bxg2 39. Ke2 Bg3 40. Rh5 h3 41. Rh6+ Kg5 42. Rh8 h2 43. Ke3 h1=Q 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbqk2r/pp1p1pp1/4pn1p/2p5/1bPP4/2N2N1P/PP2PPP1/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. e3 O-O 2. a3 Bxc3+ 3. bxc3 d5 4. a4 Qa5 5. Qc2 cxd4 6. exd4 dxc4 7. Bxc4 Bd7 8. Bd3 Bc6 9. Ne5 Qd5 10. f3 Nbd7 11. Ng4 Rad8 12. Ne3 Qd6 13. O-O Rfe8 14. a5 Qc7 15. c4 Nf8 16. Bb2 Nh5 17. a6 b6 18. Rfe1 Ba8 19. Qf2 Nf4 20. Bf1 N8g6 21. Rad1 Ne7 22. Rc1 Qb8 23. g3 Nh5 24. Kh2 Ng6 25. Be2 Rc8 26. Rf1 Qd6 27. c5 Qb8 28. Rb1 Ne7 29. d5 Rxc5 30. dxe6 fxe6 31. f4 Nf6 32. Bxf6 gxf6 33. Bd3 Nd5 34. Rbe1 Kg7 35. Nc2 Qd6 36. Be4 Rc4 37. Qe2 Ne3 38. Nxe3 Rxe4 39. Rc1 h5 40. Rfd1 Qe7 41. Rd3 Rd8 42. Rdc3 Qd6 43. R1c2 Kh6 44. Rc8 Rd4 45. Kg1 Be4 46. R2c3 Ra4 47. Rxd8 Qxd8 48. Rc1 Qd4 49. Re1 b5 50. Rd1 Ra1 51. Kf2 Rxd1 52. Qxd1 Qxd1 53. Nxd1 b4 54. Ke3 Bg2 55. Kd4 Bxh3 56. Kc4 Bf1+ 57. Kxb4 Bxa6 58. Kc5 e5 59. fxe5 fxe5 60. Kd5 Kg5 61. Ne3 Kf6 62. Kc5 Bd3 63. Kb4 e4 64. Kc3 Ke5 65. Kb4 a5+ 66. Kc3 a4 67. Kb4 a3 68. Kxa3 Kd4 69. Nf5+ Kc3 70. g4 hxg4 71. Ne3 g3 72. Ka4 Kd2 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnb1k2r/ppppqp1p/4pn2/6p1/PbPP4/5N2/1P1BPPPP/RN1QKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. e3 g4 2. Ne5 Bxd2+ 3. Nxd2 h5 4. c5 d6 5. cxd6 cxd6 6. Bb5+ Kf8 7. Nec4 Kg7 8. O-O e5 9. Rc1 e4 10. d5 h4 11. Qb3 Rd8 12. Qa3 Bf5 13. Nb3 Bh7 14. Nca5 Nxd5 15. Nd4 Nf6 16. Rc2 a6 17. Be2 h3 18. Rfc1 Bg6 19. g3 Kh7 20. Qb4 Rd7 21. Rc8 d5 22. Qb6 Bh5 23. b3 Bg6 24. b4 Qd6 25. Qxd6 Rxd6 26. R1c7 b6 27. Nb7 Rd7 28. Rxd7 Nfxd7 29. Bxg4 Ne5 30. Bxh3 Nd3 31. Nd6 Nxb4 32. Bg4 b5 33. a5 Kg7 34. h4 Na2 35. h5 Bh7 36. Rc7 Bg8 37. Be6 Nb4 38. Nxf7 Bxf7 39. Bxf7 Kf6 40. Be8 N8c6 41. Rf7+ Ke5 42. Nxc6+ Nxc6 43. Bxc6 Rb8 44. Re7+ Kd6 45. Re8 Rxe8 46. Bxe8 b4 47. Ba4 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbq1rk1/pppp1ppp/3bpn2/8/2PP4/2N1P3/PP2QPPP/R1B1KBNR w KQ - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nf3 Nc6 2. Qc2 Nb4 3. Qd1 c5 4. Be2 Nc6 5. O-O b6 6. d5 Ne7 7. e4 Ng6 8. a4 Re8 9. Re1 Bb7 10. Bf1 Ng4 11. a5 bxa5 12. g3 Rc8 13. Ng5 Nf6 14. Nb5 Bb8 15. Bd2 a4 16. Rxa4 a6 17. Ba5 Qe7 18. d6 Qf8 19. Nc7 Bxc7 20. dxc7 h6 21. e5 hxg5 22. exf6 gxf6 23. Ra3 Bc6 24. Bg2 Bxg2 25. Kxg2 Ne5 26. Rxe5 fxe5 27. Rd3 d5 28. cxd5 c4 29. d6 cxd3 30. Qxd3 Re7 31. dxe7 Qxe7 32. Qd8+ Qe8 33. Qxg5+ Kh7 34. Qd8 Kg6 35. f3 Kh7 36. g4 Qg8 37. Kg3 Qf8 38. b4 Kg8 39. h4 f6 40. Kf2 Kh8 41. Ke3 Kg8 42. Ke4 Ra8 43. g5 fxg5 44. hxg5 Kg7 45. Qxf8+ Kxf8 46. Kxe5 Ke7 47. g6 Rg8 48. g7 Kf7 49. Kd6 Kf6 50. Kd7 Rxg7+ 51. Kc6 Rg8 52. Kb7 Kf5 53. c8=Q Rxc8 54. Kxc8 Kf4 55. Kb7 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbq1rk1/1ppp1ppp/p3pn2/7Q/1bPP4/2N1P3/PP3PPP/R1B1KBNR w KQ - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Qd1 c5 2. a3 Bxc3+ 3. bxc3 Qc7 4. Nf3 d5 5. cxd5 exd5 6. Be2 c4 7. O-O Nc6 8. Bb2 Ne4 9. Nd2 Nxd2 10. Qxd2 Bf5 11. a4 Rfe8 12. Qd1 Na5 13. Ra2 Nb3 14. Bg4 Be4 15. Re1 b5 16. Ra3 Qd6 17. f3 Bg6 18. axb5 axb5 19. Rxa8 Rxa8 20. e4 h5 21. Bh3 Kh7 22. e5 Qe7 23. f4 Ra2 24. Re2 Bd3 25. Rf2 Kg8 26. g3 g6 27. f5 Qg5 28. fxg6 Bxg6 29. e6 Qe3 30. Qe2 Qxe2 31. Rxe2 fxe6 32. Bxe6+ Bf7 33. Bxf7+ Kxf7 34. Rf2+ Kg6 35. Kg2 Na5 36. Bc1 Ra1 37. Bf4 Nc6 38. Be5 Nxe5 39. dxe5 d4 40. cxd4 c3 41. d5 b4 42. d6 Rd1 43. e6 Rxd6 44. e7 Re6 45. Rf4 b3 46. Rb4 b2 47. Rb6 Kf7 48. Rxe6 Ke8 49. Rb6 c2 50. Rxb2 c1=Q 51. Re2 Qc6+ 52. Kf2 Qh1 53. Re3 Qxh2+ 54. Kf1 Qd2 55. Re2 Qd3 56. Kf2 Qf5+ 57. Kg2 Qf6 58. Re3 Qb2+ 59. Kf1 Qh2 60. Ke1 Qg2 61. Kd1 Qf2 62. Rd3 Kxe7 63. Kc1 Kf6 64. Rc3 Kf5 65. Rd3 Qe2 66. Ra3 Kg4 67. Rc3 Qe1+ 68. Kb2 Qxc3+ 69. Kxc3 Kxg3 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "r1b1k2r/ppppqppp/2n2n2/2b1p3/2B1P3/2P2N2/PPQP1PPP/RNB1K2R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. b4 d5 2. exd5 e4 3. Ng5 Bxf2+ 4. Kxf2 Ne5 5. Bb5+ c6 6. d4 Bf5 7. d6 Qxd6 8. dxe5 Qxe5 9. Qb3 O-O 10. Bc4 e3+ 11. Ke1 Bg4 12. Nxf7 Rxf7 13. Bxf7+ Kh8 14. Qc2 Rd8 15. Bb3 Bh5 16. a3 Ne4 17. Bf7 Bxf7 18. Qe2 Bh5 19. g4 Qf6 20. Bxe3 Qh4+ 21. Bf2 Nxf2 22. Qxf2 Re8+ 23. Kf1 Qh3+ 24. Kg1 Qxg4+ 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1/2-1/2"]
+[FEN "rnbqk2r/pp2ppbp/2p2np1/3p4/P1PP4/5NP1/1P2PP1P/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. Bg2 O-O 2. O-O Be6 3. cxd5 cxd5 4. a5 Nc6 5. Qa4 Ne4 6. Nc3 Bd7 7. Nxd5 Nxd4 8. Qd1 Nb5 9. Qb3 e6 10. Nb4 Nc5 11. Qa2 e5 12. Bg5 Qe8 13. Nd5 Be6 14. Rac1 b6 15. Be3 e4 16. Ng5 Nd4 17. Rcd1 Rd8 18. Bxd4 Bxd5 19. Qa3 Bxd4 20. Rxd4 Qe5 21. Qe3 Nb3 22. Rdd1 Nxa5 23. Bxe4 Bxe4 24. Nxe4 Nc4 25. Qf3 Qxb2 26. Qf4 Rxd1 27. Rxd1 Qe5 28. Qh4 Kg7 29. Rd7 a5 30. Ng5 h5 31. Nxf7 Rxf7 32. Rxf7+ Kxf7 33. Qxc4+ Ke7 34. Qc6 Qd6 35. Qb7+ Kf6 36. Qf3+ Ke5 37. h4 Kd4 38. e4 Qe6 39. Qe3+ Kc4 40. e5 a4 41. Qf4+ Kb5 42. Qf6 Qf5 43. Qd6 Qb1+ 44. Kh2 Qe1 45. Kg2 Qe4+ 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbqk2r/ppp1bppp/5n2/3pp3/2P5/5NP1/PP1PPPBP/RNBQKR2 w Qkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nxe5 d4 2. d3 O-O 3. Nd2 Re8 4. a3 c5 5. Ne4 Nxe4 6. dxe4 Nd7 7. Nd3 b5 8. cxb5 c4 9. Nb4 Qa5 10. Bf4 Nc5 11. e5 Be6 12. Bd2 Qxb5 13. Nc6 Rab8 14. Nxb8 Rxb8 15. f4 Nb3 16. f5 Bd5 17. Bxd5 Qxd5 18. Rb1 Qe4 19. Kf2 Bc5 20. Bf4 h6 21. h4 Rf8 22. f6 g5 23. hxg5 hxg5 24. Bxg5 Re8 25. Rh1 Qxe5 26. Bf4 Qxf6 27. Rh6 Qf5 28. Kg2 Qe4+ 29. Kh2 Bf8 30. Rh4 Bg7 31. Kg1 Qxe2 32. Qxe2 Rxe2 33. Rh2 Re4 34. Kg2 d3 35. Kf3 f5 36. Be3 Bd4 37. Bf4 Bf6 38. Be3 Kf7 39. Rbh1 Bd4 40. Bf4 Bg7 41. Be3 Ke6 42. Bxa7 Bd4 43. Bxd4 Nxd4+ 44. Kg2 Kd5 45. Kh3 Re8 46. Rf1 Rh8+ 47. Kg2 Rxh2+ 48. Kxh2 d2 49. Ra1 Ke4 50. a4 Nb3 51. Rf1 Kd3 52. a5 Nxa5 53. Rg1 Kc2 54. Kg2 Kxb2 55. Rf1 c3 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "r1bqkb1r/pppp1ppp/2n5/1B2p3/8/5N2/PPPP1nPP/RNBQR1K1 w kq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nxe5 Nxe5 2. Rxe5+ Be7 3. Kxf2 O-O 4. d4 d5 5. Kg1 Bd6 6. Re3 c5 7. c3 Qc7 8. g3 f5 9. dxc5 Bxc5 10. Kh1 a6 11. Bd3 b5 12. Rf3 d4 13. a4 Bb7 14. axb5 Rae8 15. Kg2 axb5 16. Bxb5 Re4 17. Ba6 Bc6 18. b4 Bb6 19. Qf1 Re1 20. Bc4+ Kh8 21. Qxe1 Bxf3+ 22. Kxf3 Qxc4 23. Kg2 Qd5+ 24. Kh3 f4 25. c4 Qh5+ 26. Kg2 f3+ 27. Kh1 d3 28. Nd2 f2 29. Qf1 Be3 30. Kg2 Bxd2 31. Bxd2 Qf3+ 32. Kh3 Kg8 33. Bc1 h5 34. c5 h4 35. Bg5 hxg3 36. hxg3 Rf5 37. Kh4 Qe4+ 38. g4 Rf3 39. Ra6 Qe5 40. Kh5 Qe2 41. Ra8+ Kh7 42. Ra1 Rg3 43. Qxe2 dxe2 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rn2kbnr/pp2pppp/3p4/1qp5/4P3/5N2/PPPPKPPP/RNBQ3R w kq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. d3 e6 2. Re1 Be7 3. a4 Qd7 4. a5 Nf6 5. e5 Ng4 6. exd6 Qxd6 7. g3 Nc6 8. Kf1 Qd5 9. Kg1 O-O 10. Nc3 Qh5 11. Kg2 Rad8 12. Bf4 e5 13. Bd2 Qf5 14. a6 b6 15. h3 Nf6 16. b3 Nd5 17. Nb5 Qd7 18. c4 Nc7 19. Nxc7 Qxc7 20. Qe2 f6 21. Bc3 Rd6 22. Qe4 Qd7 23. Rad1 Rd8 24. g4 Bf8 25. Rd2 Ne7 26. Re3 Ng6 27. Kh2 Qe6 28. Rde2 Qc8 29. Ra2 Be7 30. Ne1 Qd7 31. Rg3 Nf4 32. Ra1 Nxd3 33. Nxd3 Rxd3 34. Rag1 g5 35. R1g2 b5 36. Ba5 Rd4 37. Qe2 Rb8 38. Bc3 Rd6 39. h4 b4 40. Be1 gxh4 41. Rh3 Rd1 42. Rxh4 e4 43. g5 f5 44. Rg1 Rb6 45. Rh6 Rxh6+ 46. gxh6+ Kf8 47. Qh5 Bf6 48. f4 Rxe1 49. Rxe1 Qd2+ 50. Re2 Qxf4+ 51. Kg2 Bh4 52. Kg1 Ke7 53. Rg2 Bf6 54. Re2 Bd4+ 55. Kg2 Kf6 56. Kh3 Qf1+ 57. Rg2 e3 58. Qg5+ Ke5 59. Kh4 Ke4 60. Qe7+ Kd3 61. Rg3 Kc2 62. Rxe3 Qf4+ 63. Kh3 Qxe3+ 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rn1qkb1r/p1pp1ppp/1p2pn2/8/2P5/4PbP1/PP1P1PBP/RNBQK2R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Qxf3 Nc6 2. O-O Bd6 3. Nc3 Bb4 4. d4 Rc8 5. Ne4 Be7 6. Nxf6+ Bxf6 7. Rd1 O-O 8. Qe2 Qe8 9. b3 d6 10. Bb2 Ne7 11. a4 a5 12. h4 Nc6 13. Bxc6 Qxc6 14. d5 Qd7 15. Bxf6 gxf6 16. Kg2 f5 17. h5 e5 18. h6 Kh8 19. Rh1 Rg8 20. Rh5 f6 21. Kh2 Rg5 22. Rh1 Qf7 23. Kg2 Rcg8 24. R5h4 Rg4 25. Qf3 R8g5 26. Qd1 Qg6 27. Qd3 Qf7 28. Qb1 Qg6 29. R4h3 Kg8 30. Qd3 f4 31. Qxg6+ Rxg6 32. exf4 Rxf4 33. Rd1 Kf7 34. Rd3 Rgg4 35. Kf1 Rd4 36. Ke2 Rge4+ 37. Re3 Rxe3+ 38. fxe3 Rg4 39. Kf3 f5 40. Kf2 Kg6 41. Rh2 Rg5 42. Rg2 Kxh6 43. Rg1 Rh5 44. g4 fxg4 45. Rxg4 Rg5 46. Rh4+ Kg6 47. Kf1 h5 48. Rh3 e4 49. Rh2 Rg4 50. Rf2 h4 51. Rf8 Kg7 52. Rf5 h3 53. Rh5 Rg3 54. Ke2 Kg6 55. Rh8 Rf3 56. Kd2 Kf5 57. Ke2 Kg4 58. Rg8+ Kh4 59. Rh8+ Kg3 60. Rg8+ Kh2 61. Rg7 Rg3 62. Rf7 Rg2+ 63. Kf1 Kg3 64. Rg7+ Kf3 65. Rh7 Rf2+ 66. Kg1 h2+ 67. Kh1 Kxe3 68. c5 bxc5 69. Rxc7 Kd2 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1-0"]
+[FEN "rnbqk1r1/ppp1bppp/4pn2/3p2B1/3PP3/2N2N2/PPP2PPP/R2QKB1R w KQq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. exd5 exd5 2. Bd3 Nc6 3. a3 Bg4 4. Be3 Qd7 5. h3 Bh5 6. Qe2 O-O-O 7. O-O-O Bd6 8. g4 Bg6 9. g5 Ne4 10. Nxd5 Rge8 11. Bxe4 Bxe4 12. Nc3 Bf5 13. d5 Ne5 14. Nxe5 Bxe5 15. Nb5 Bf4 16. Nxa7+ Kb8 17. Nb5 Bg6 18. Qc4 Bxe3+ 19. fxe3 Re4 20. Qb3 Qe7 21. Nd4 Ka7 22. h4 Rg4 23. Qa4+ Kb6 24. e4 Qxe4 25. Rh3 Qxc2+ 26. Qxc2 Bxc2 27. Nxc2 h6 28. gxh6 gxh6 29. Ne3 Rg6 30. Rf3 Re8 31. h5 Rg5 32. d6 cxd6 33. Rxd6+ Ka7 34. Rxh6 Re4 35. Rh8 Rh4 36. Rf5 Rg3 37. Ra5+ Kb6 38. Re5 Ka7 39. Kb1 Rgh3 40. Nd5 Rd3 41. Nc3 Rd7 42. Ka2 b6 43. h6 Ka6 44. Rf5 Rh2 45. h7 Kb7 46. Rf6 Rh5 47. Ne4 Kc7 48. Rf4 Rh2 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "0-1"]
+[FEN "r1bqkb1r/1ppp1ppp/p4n2/4p3/B2nP3/5N2/PPPPQPPP/RNB1K2R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nxd4 exd4 2. e5 Nd5 3. d3 Bb4+ 4. Bd2 Bc5 5. Qg4 Kf8 6. Qf3 c6 7. O-O d6 8. Qh5 dxe5 9. Qxe5 Qe7 10. Qh5 Nf6 11. Qh4 a5 12. Re1 Qd8 13. Bg5 Be7 14. Rxe7 Qxe7 15. Nd2 Bf5 16. Nf3 Re8 17. Bb3 h6 18. Bf4 Bg4 19. Qg3 Qe2 20. Bd6+ Kg8 21. Kh1 Bxf3 22. gxf3 g5 23. Rg1 Rh7 24. Bc5 Nd7 25. Bxd4 a4 26. Bxa4 Ne5 27. Bxe5 Rxe5 28. f4 Ra5 29. Bb3 Rg7 30. Rg2 Rf5 31. Qg4 Qxg4 32. Rxg4 Rxf4 33. Rg2 g4 34. Kg1 Rg5 35. Rg3 Kg7 36. c3 Re5 37. Kf1 Ref5 38. Rg2 Kf6 39. Bd1 h5 40. Be2 c5 41. Bd1 b5 42. a3 Re5 43. Rg1 Re6 44. h3 gxh3 45. Bxh5 Ke5 46. Rg5+ Kd6 47. Be2 Ref6 48. f3 Rh4 49. Rg1 Ke5 50. Kf2 Rg6 51. d4+ cxd4 52. Bxb5 dxc3 53. bxc3 Kf4 54. Bd3 Rxg1 55. Kxg1 h2+ 56. Kh1 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqk2r/pp2ppbp/2p2np1/3N4/2PP4/6P1/PP2PP1P/R1BQKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nc3 O-O 2. Nf3 c5 3. d5 Ne8 4. Bg2 Nd6 5. Qb3 Nd7 6. Bf4 h6 7. O-O g5 8. Be3 a6 9. h4 g4 10. Nd2 b5 11. Nce4 bxc4 12. Nxc4 Rb8 13. Qc2 Nxc4 14. Qxc4 Rxb2 15. Qc1 f5 16. Nxc5 Nxc5 17. Bxc5 Rxe2 18. Qc4 Bxa1 19. Qxe2 Bf6 20. Qe3 Kg7 21. Rb1 Kh7 22. Rb6 Qd7 23. Bd4 a5 24. Bxf6 Rxf6 25. Rxf6 exf6 26. Qb6 Kg6 27. d6 Kg7 28. Qc5 Qd8 29. Bc6 Be6 30. a4 Kg6 31. Qa7 Qc8 32. h5+ Kxh5 33. Qe7 f4 34. d7 Qxc6 35. Qe8+ 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1/2-1/2"]
+[FEN "r1bqk1nr/pp1p1ppp/2n1p3/2b5/3NP3/P7/1PP2PPP/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. Nb3 Be7 2. Nc3 Nf6 3. Bf4 d5 4. exd5 Nxd5 5. Nxd5 exd5 6. Bd3 O-O 7. O-O Be6 8. c3 Bd6 9. Bxd6 Qxd6 10. Qc2 g6 11. Rad1 Rfe8 12. Bb5 a6 13. Be2 Rad8 14. Nd4 Bd7 15. Nxc6 Bxc6 16. Bf3 Qf6 17. Rd4 Re5 18. Qd2 Rde8 19. Bxd5 Bxd5 20. Rxd5 Re2 21. Qc1 Kg7 22. h3 R8e4 23. b3 h5 24. Rd3 Ra2 25. Rd2 Re2 26. Rxe2 Rxe2 27. c4 Qb2 28. Qd1 Rc2 29. Qd3 Rc1 30. Rxc1 Qxc1+ 31. Kh2 Qxa3 32. Qc3+ Kg8 33. c5 a5 34. Qe5 h4 35. Qb8+ Kg7 36. Qe5+ Kg8 37. Qd4 Qxb3 38. Qd8+ Kg7 39. Qxa5 Qb2 40. Kg1 g5 41. Qe1 Kg6 42. Qe3 Qb1+ 43. Kh2 Qf5 44. Kg1 Qe6 45. Qd3+ Kg7 46. Qd4+ f6 47. Qb4 Qd5 48. Qb1 Kf8 49. Qb4 Kf7 50. Kh2 Kg6 51. Qb1+ Qf5 52. Qxb7 Qxc5 53. Qb1+ Qf5 54. Qf1 Qe4 55. Qd1 Qe5+ 56. Kh1 Qe6 57. Kg1 Kg7 58. Qd2 Kf7 59. Kh1 Qf5 60. Qe1 Qd5 61. Kg1 Qd3 62. Kh2 Qd4 63. Kg1 Qc5 64. Qd1 Qe7 65. Qh5+ Kg7 66. Qd1 Kg8 67. Qd5+ Kf8 68. Kf1 Kg7 69. Qf3 Qd6 70. Qb7+ Kh6 71. Qb1 Qf4 72. Qc2 Qe5 73. Qb1 Kg7 74. Kg1 Qe8 75. Qb4 Kg6 76. Qb1+ Kh6 77. Kh2 Qe5+ 78. Kg1 Qe6 79. Kh2 Kg7 80. Qd1 Kf7 81. f4 Qe3 82. fxg5 fxg5 83. Kh1 Ke7 84. Qf1 Kd7 85. Qb1 Ke8 86. Qh7 Qe1+ 87. Kh2 Qe5+ 88. Kh1 Qe3 89. Qh5+ Kf8 90. Qh6+ Kf7 91. Qh7+ Kf6 92. Qb1 Kg7 93. Qf1 Qc3 94. Qd1 Qf6 95. Qe1 Kg6 96. Qe4+ Kh6 97. Qe8 Qf1+ 98. Kh2 Qf4+ 99. Kg1 Qd4+ 100. Kh2 Qd6+ 101. Kh1 Qd1+ 102. Kh2 Qd5 103. Qf8+ Kg6 104. Kh1 Qe6 105. Kh2 Qe5+ 106. Kh1 Qe1+ 107. Kh2 Qg3+ 108. Kh1 Qc7 109. Qg8+ Kf6 110. Qh8+ Qg7 111. Qh5 Qe7 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqk2r/pp2nppp/4p3/2ppP3/1b1P4/2N5/PPP2PPP/1RBQKBNR w Kkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. dxc5 Nd7 2. Qg4 Bxc3+ 3. bxc3 O-O 4. Nf3 Nxc5 5. Ba3 Qc7 6. Be2 Ne4 7. O-O Nxc3 8. Bd3 h6 9. Bd6 Qd8 10. Qb4 Nf5 11. Bxf8 Nxb1 12. Bxf5 a5 13. Qxb1 Kxf8 14. Bd3 Qc7 15. Qb2 Bd7 16. Rb1 Bc6 17. Qb6 Qxb6 18. Rxb6 Ke7 19. Nd4 Kd7 20. f4 g6 21. g4 Kc7 22. Rb1 h5 23. gxh5 gxh5 24. Kf2 Rg8 25. Nxc6 Kxc6 26. Rg1 Rf8 27. Bh7 f6 28. Rg8 Rxg8 29. Bxg8 fxe5 30. fxe5 Kd7 31. h4 Ke7 32. Ke3 a4 33. Kd4 b6 34. a3 Kd7 35. Bf7 Ke7 36. Bxh5 b5 37. c3 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1-0"]
+[FEN "r1bqk2r/ppppbppp/2n2n2/8/3NPB2/8/PPP2PPP/RN1QKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nc3 d6 2. Be2 O-O 3. O-O Re8 4. h3 Nxd4 5. Qxd4 Nd7 6. Qd2 Bf6 7. Rad1 Nc5 8. f3 Be6 9. b4 Nd7 10. Nd5 Bh4 11. Bh2 c6 12. Nf4 Bxa2 13. Ra1 Be6 14. Qxd6 Bf6 15. Rad1 Nf8 16. Qxd8 Rexd8 17. Bg3 b5 18. Rxd8 Rxd8 19. e5 Be7 20. Rb1 Bf5 21. Bd3 Bxd3 22. Nxd3 Ne6 23. Ra1 Nd4 24. Rxa7 Kf8 25. Bf2 Ke8 26. Bxd4 Rxd4 27. Rc7 Bxb4 28. Rxc6 Be7 29. Kf2 Kd7 30. Ra6 Ra4 31. Rb6 Rc4 32. Rb7+ Ke8 33. Rxb5 Rxc2+ 34. Kg3 f6 35. exf6 Bxf6 36. h4 Re2 37. h5 h6 38. Rd5 Kf7 39. Nc5 Bc3 40. Kh3 Ra2 41. Rd7+ Kg8 42. Ne4 Ba1 43. g3 Ra5 44. Kg4 Re5 45. Rd2 Kf8 46. Rd1 Bb2 47. Rd8+ Kf7 48. Rd7+ Kf8 49. Ra7 Rd5 50. f4 Bd4 51. Rc7 Ke8 52. Rb7 Kf8 53. Rb4 Kf7 54. Kf3 Ba1 55. Rb7+ Kg8 56. g4 Rd3+ 57. Ke2 Rd4 58. Ke3 Rd8 59. g5 Bd4+ 60. Kf3 hxg5 61. Nxg5 Re8 62. Kg4 Be3 63. Rc7 Bd2 64. Rc6 Rf8 65. Ne6 Rf6 66. f5 Bh6 67. Rc7 Kh7 68. Rc8 Bd2 69. Nf8+ Rxf8 70. Rxf8 Bc3 71. h6 Bd2 72. Kh5 Bxh6 73. Rf7 Bf4 74. f6 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rn1qkb1r/pp2pppp/4bn2/2ppN3/2PP4/6P1/PP2PP1P/RNBQKB1R b KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1... dxc4 2. Bg2 Bd5 3. e4 Bxe4 4. Bxe4 Nxe4 5. Qa4+ Nd7 6. Nc3 Nxc3 7. bxc3 g6 8. Bf4 cxd4 9. O-O-O f6 10. Rxd4 fxe5 11. Bxe5 b5 12. Qxb5 a6 13. Qc6 Bh6+ 14. f4 Rf8 15. Rxd7 Qxd7 16. Qxa8+ Kf7 17. Qe4 Rc8 18. h4 Qc6 19. Re1 Qxe4 20. Rxe4 Rc5 21. Kb2 Rb5+ 22. Ka1 Rd5 23. Rxc4 Rd3 24. Kb2 Rxg3 25. Rd4 Rg2+ 26. Kb3 Rg3 27. Kb4 Bf8 28. c4 e6+ 29. c5 Be7 30. Bd6 Rg2 31. Bxe7 Kxe7 32. a4 Rc2 33. Rd6 Rb2+ 34. Ka5 Rc2 35. Kb6 Rc4 36. a5 Rxf4 37. Rd3 Rxh4 38. c6 Rb4+ 39. Kxa6 Rc4 40. Kb6 Rb4+ 41. Kc5 Rb1 42. c7 Rc1+ 43. Kb6 Rb1+ 44. Kc6 Rc1+ 45. Kb7 Rb1+ 46. Kc8 Rb4 47. Rd7+ Ke8 48. Rxh7 Rb1 49. a6 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "rnbq1rk1/pppp1ppp/3bpn2/8/2PP4/2N1P3/PP2QPPP/R1B1KBNR w KQ - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. Nf3 c5 2. g3 Be7 3. Bg2 Qc7 4. O-O d6 5. b3 Bd7 6. Bb2 cxd4 7. exd4 a5 8. Rac1 a4 9. bxa4 Rc8 10. Nd2 Qb6 11. Nb3 Bf8 12. a5 Qa6 13. Rfe1 Nc6 14. h4 Rab8 15. c5 dxc5 16. dxc5 Nxa5 17. Qxa6 bxa6 18. Nxa5 Rxb2 19. c6 Be8 20. Nc4 Rbb8 21. Ne5 Ba3 22. Rcd1 Be7 23. Bf3 h6 24. Re2 Rc7 25. Red2 Rb4 26. Ne2 Rb5 27. Nd7 Rb4 28. Bg2 a5 29. Ne5 h5 30. Rc1 a4 31. Nd3 Rb6 32. Nd4 a3 33. Rdd1 Rc8 34. Ne5 Ng4 35. Nc4 Rbb8 36. Bh1 Bc5 37. Na5 Ba7 38. c7 Rb2 39. Bb7 Rxc7 40. Rxc7 Nxf2 41. Be4 Bb6 42. Rc8 Nh3+ 43. Kh1 Nf2+ 44. Kg1 Nh3+ 45. Kh1 Nf2+ 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnb1k2r/ppppqp1p/4pn2/6p1/PbPP4/5N2/1P1BPPPP/RN1QKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nxg5 Nc6 2. e3 Rg8 3. h4 b6 4. d5 Na5 5. Bxb4 Qxb4+ 6. Qd2 Qe7 7. Qc2 h6 8. Nh7 Ng4 9. Qc3 f6 10. Bd3 Bb7 11. b4 Nxc4 12. Bxc4 Qxh7 13. dxe6 dxe6 14. Nd2 Ne5 15. Bb5+ c6 16. Bf1 c5 17. Rg1 cxb4 18. Bb5+ Kf8 19. Qxb4+ Kf7 20. a5 Rac8 21. axb6 Nd3+ 22. Bxd3 Qxd3 23. Qb3 Rc3 24. Qd1 Rd8 25. Nf3 Ra3 26. Qxd3 Rxa1+ 27. Ke2 Ra2+ 28. Nd2 Ba6 29. Qxa6 Rxa6 30. bxa7 Ra2 31. Rd1 Rxa7 32. Nb3 Ra2+ 33. Rd2 Rdxd2+ 34. Nxd2 Kg6 35. g3 Kh5 36. f3 f5 37. Kd3 Ra1 38. Ke2 e5 39. e4 f4 40. g4+ Kxh4 41. Nc4 Kg3 42. Nxe5 Ra3 43. Kf1 Ra2 44. Ke1 Rc2 45. Kf1 Rf2+ 46. Ke1 Ra2 47. Kf1 Rh2 48. Ke1 h5 49. g5 Ra2 50. g6 Ra8 51. g7 Rg8 52. Nc6 Rxg7 53. e5 h4 54. e6 h3 55. Nd4 h2 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rn2kbnr/pp2pppp/2p5/3q1b2/3PN3/4B3/PPP2PPP/R2QKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Ng3 e6 2. Nxf5 Qxf5 3. c3 Nf6 4. Qb3 b6 5. Qd1 Bd6 6. Bd3 Qd5 7. Nf3 O-O 8. O-O c5 9. dxc5 bxc5 10. Qc2 h6 11. Rad1 Qc6 12. Qd2 Rd8 13. Bxh6 Nbd7 14. Bg5 a5 15. Qe2 Rdb8 16. Rd2 a4 17. Rfd1 Bc7 18. Bc4 a3 19. b3 Rb7 20. h4 Kh7 21. h5 Kh8 22. Bxf6 Nxf6 23. Ne5 Bxe5 24. Rd8+ Rxd8 25. Rxd8+ Ng8 26. Qxe5 Qc7 27. Qg5 f6 28. Qd2 Rb8 29. Rxb8 Qxb8 30. b4 cxb4 31. cxb4 Qe5 32. Qe3 Qa1+ 33. Kh2 e5 34. b5 Nh6 35. Qc5 f5 36. b6 Kh7 37. b7 Ng4+ 38. Kg3 Qh1 39. Bg8+ Kh8 40. Bb3 Qh2+ 41. Kf3 Qf4+ 42. Ke2 Qe4+ 43. Kd2 Qxb7 44. Qf8+ Kh7 45. Qxf5+ Kh8 46. Qxg4 Qc6 47. Qe6 Qa8 48. Qg6 e4 49. h6 Qa5+ 50. Ke2 Qb5+ 51. Ke1 Qb4+ 52. Kf1 Qf8 53. hxg7+ Qxg7 54. Qe8+ 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbqk2r/pp2ppbp/2p2np1/3p4/P1PP4/5NP1/1P2PP1P/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bg2 O-O 2. O-O Bf5 3. a5 Bxb1 4. Rxb1 Qxa5 5. Ne5 Qb6 6. b4 a6 7. c5 Qd8 8. Bb2 Nbd7 9. Qb3 Nxe5 10. dxe5 Nd7 11. f4 e6 12. Bd4 Re8 13. h3 a5 14. bxa5 Rxa5 15. Qxb7 Qc8 16. Rfc1 Bf8 17. Qb3 Nxc5 18. Qd1 Qa8 19. Kh2 Nd7 20. e4 Bc5 21. Bc3 Ra2 22. Ra1 Be3 23. Qb3 Ra7 24. exd5 cxd5 25. Rcb1 Rb8 26. Qd1 Rxb1 27. Rxb1 Ra2 28. Rb2 Rxb2 29. Bxb2 Qa7 30. h4 h5 31. Bc3 Kg7 32. Kh3 Qa3 33. Qa1 Qb3 34. Kh2 Nc5 35. Bd4 Bxd4 36. Qxd4 Qc2 37. Kg1 Qc4 38. Qxc4 dxc4 39. Kf2 c3 40. Ke2 c2 41. Kd2 Nd3 42. Kxc2 Ne1+ 43. Kd2 Nxg2 44. Ke2 g5 45. fxg5 Kg6 46. Kf2 Nxh4 47. gxh4 Kf5 48. Kf3 Kxe5 49. Ke3 Kf5 50. Kf3 e5 51. Ke2 Kg4 52. Kd3 Kxh4 53. Ke4 Kxg5 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqkb1r/pp3ppp/3p1n2/4p3/3NPP2/8/PPP3PP/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bb5+ Bd7 2. Bxd7+ Nbxd7 3. Nf5 Nxe4 4. Qd5 Ndf6 5. Qxb7 Rb8 6. Qxa7 g6 7. Qa4+ Qd7 8. Qxd7+ Kxd7 9. fxe5 dxe5 10. Ng3 Rb4 11. Nd2 Nxd2 12. c3 Re4+ 13. Kxd2 Rg4 14. Re1 h5 15. Re2 Bd6 16. a4 h4 17. Nf1 h3 18. g3 Ra8 19. b4 Rc4 20. Ne3 Rc7 21. Bb2 Bf8 22. a5 Ke6 23. b5 Rc5 24. c4 Bh6 25. Kc2 Bxe3 26. Rxe3 Rxc4+ 27. Rc3 Rxc3+ 28. Bxc3 Nd7 29. Bb4 e4 30. Kb3 Rc8 31. a6 Ra8 32. Rd1 Ra7 33. Rd6+ Kf5 34. Rxd7 Rxd7 35. b6 Rd3+ 36. Kc4 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "r1bqkb1r/1ppp1ppp/p4n2/4p3/B2nP3/5N2/PPPPQPPP/RNB1K2R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "THREEFOLD_REPETITION"]
+
+1. Nxd4 exd4 2. O-O Be7 3. c3 c6 4. cxd4 d5 5. e5 Ng4 6. Qd3 f6 7. h3 Nh6 8. Nc3 O-O 9. Ne2 Qb6 10. Qb3 Qa5 11. Qc2 Nf5 12. a3 Nh4 13. d3 fxe5 14. dxe5 Bxh3 15. gxh3 Nf3+ 16. Kh1 Qc7 17. Qc3 Qd7 18. Ng1 Nxg1 19. Kxg1 Qxh3 20. Bd1 Rf6 21. exf6 Bd6 22. f7+ Kxf7 23. f4 Qg3+ 24. Kh1 Qh3+ 25. Kg1 Bc5+ 26. Qxc5 Qg3+ 27. Kh1 Qh3+ 28. Kg1 Qg3+ 29. Kh1 Qh3+ 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "r1bqkbnr/ppp2ppp/2np4/1B2p3/4P3/3P1N2/PPPQ1PPP/RNB1K2R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. O-O Nf6 2. d4 exd4 3. Nxd4 Bd7 4. Bxc6 bxc6 5. Qg5 c5 6. Nf5 g6 7. Re1 h6 8. Qg3 Rb8 9. Nc3 Be6 10. b3 Kd7 11. Qd3 Ng4 12. Ne3 h5 13. Na4 Kc8 14. Qa6+ Rb7 15. Bb2 Rh7 16. Re2 Nxe3 17. Rxe3 Kb8 18. e5 Ka8 19. h3 h4 20. Rd1 Qc8 21. exd6 cxd6 22. Bf6 Rb8 23. Qe2 Qb7 24. c4 Rh5 25. Nc3 Qc6 26. Nd5 Bxd5 27. Rxd5 Rxd5 28. Qf3 Qb7 29. cxd5 a6 30. Bxh4 Ka7 31. Bg5 Rc8 32. h4 Rb8 33. g4 Qd7 34. Re4 a5 35. h5 gxh5 36. gxh5 f5 37. Re6 Qh7 38. a3 Qg7 39. Qxf5 Qd4 40. Kg2 Qd1 41. Qf3 Qxf3+ 42. Kxf3 Rxb3+ 43. Kg4 a4 44. Re8 Rb8 45. Rxb8 Kxb8 46. h6 c4 47. Kf5 c3 48. Kf6 Kc7 49. h7 c2 50. h8=Q 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rn1qkb1r/pbpp1p1p/1p2pnp1/8/2BP4/4PN2/PPP2PPP/RNBQK2R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Be2 Bg7 2. O-O O-O 3. c4 c5 4. Nc3 d5 5. dxc5 bxc5 6. cxd5 exd5 7. Qc2 Qe7 8. Bd2 Nc6 9. Rac1 Nb4 10. Qb3 Rab8 11. Na4 Ba6 12. Bxa6 Nxa6 13. Qa3 Ne4 14. Rfd1 Rfc8 15. Be1 Qe6 16. b3 Bf8 17. Nc3 c4 18. Qa5 Rc5 19. Qa4 Qc8 20. Nd4 cxb3 21. axb3 Nxc3 22. Bxc3 Rxc3 23. Rxc3 Qxc3 24. Qxa6 Bc5 25. g3 Bxd4 26. Rxd4 Rxb3 27. Kg2 Rb2 28. Qf6 Rd2 29. Qd8+ Kg7 30. Rf4 Qc6 31. Qa5 Rd3 32. h4 d4+ 33. e4 Qe6 34. h5 Qe7 35. Qd5 g5 36. h6+ Kg6 37. Rf5 g4 38. Qa8 Kxh6 39. Rf4 Rf3 40. Rxg4 Rf6 41. Qh8 Rg6 42. Rf4 Rg7 43. Kf1 f6 44. Rh4+ Kg6 45. Qc8 d3 46. Qf5+ Kf7 47. Rxh7 Rxh7 48. Qxh7+ Kf8 49. Qxe7+ Kxe7 50. Ke1 a5 51. Kd2 a4 52. Kxd3 a3 53. Kc3 Kd6 54. f4 a2 55. Kb2 Kc5 56. g4 Kd4 57. g5 fxg5 58. fxg5 Ke5 59. Kxa2 Ke6 60. Kb3 Ke5 61. Kc3 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "0-1"]
+[FEN "r1bqkb1r/pppn1pp1/4pn1p/3p2B1/2PP2P1/5N2/PP2PP1P/RN1QKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bh4 dxc4 2. e3 b5 3. a4 Bb7 4. Bg2 a6 5. O-O Be7 6. Nc3 b4 7. Ne2 Nxg4 8. Bg3 h5 9. Rc1 h4 10. Nxh4 Bxh4 11. Bxb7 Bxg3 12. hxg3 Qf6 13. Nf4 Qh6 14. Kg2 Qh2+ 15. Kf3 Rb8 16. Bxa6 e5 17. Kxg4 exf4 18. Bxc4 fxg3 19. fxg3 Rb6 20. Bxf7+ Ke7 21. Qe1 Qh3+ 22. Kf3 Kxf7 23. Ke2+ Ke7 24. Kd1 Qe6 25. Qd2 Qb3+ 26. Qc2 Qxe3 27. Re1 Qxe1+ 28. Kxe1 Rh1+ 29. Kd2 Rh2+ 30. Kd3 Rxc2 31. Rxc2 Kd6 32. Rf2 Ra6 33. Rf7 Rxa4 34. Rxg7 Nf8 35. Rg8 Ne6 36. Rh8 Ra5 37. Kc4 Rg5 38. Rh4 Rxg3 39. Kxb4 Kd5 40. Rh7 Rg4 41. Rd7+ Kc6 42. Rh7 Rxd4+ 43. Kc3 Rg4 44. Rh5 Nf4 45. Ra5 Nd5+ 46. Kd3 Kd6 47. Ra6+ c6 48. Ra7 Kc5 49. Rh7 Rg2 50. Rb7 Nb4+ 51. Ke3 Kc4 52. Rh7 c5 53. Rh4+ Kb3 54. Rh3 Kxb2 55. Rh4 Rc2 56. Rh8 c4 57. Rb8 Kb3 58. Rb7 c3 59. Kd4 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "r1bqk1nr/pp1p1ppp/2n1p3/2b5/3NP3/P7/1PP2PPP/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nxc6 bxc6 2. Nd2 Ne7 3. Bd3 Ng6 4. O-O Qc7 5. Nf3 Bd6 6. a4 Rb8 7. c3 O-O 8. g3 c5 9. Qe2 Bb7 10. Rd1 Be7 11. h4 Bd6 12. h5 Ne5 13. Nxe5 Bxe5 14. h6 g6 15. Bb5 Rbd8 16. a5 Ba8 17. a6 d5 18. f4 Bf6 19. e5 Be7 20. Be3 Rb8 21. c4 d4 22. Bf2 Qd8 23. Kh2 Kh8 24. b4 Rg8 25. bxc5 Bxc5 26. g4 g5 27. Qd2 f5 28. Rg1 Be7 29. Rg3 Qf8 30. Bxd4 fxg4 31. Kg1 gxf4 32. Rg2 g3 33. Bd7 Bxg2 34. Bxe6 Qxh6 35. Qxg2 Qxe6 36. Qd5 Qh6 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1/2-1/2"]
+[FEN "rnbqkb1r/p3pppp/1p1p1n2/8/4P3/1N6/PPP2PPP/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "FIFTY_MOVES"]
+
+1. Nc3 Bb7 2. Bg5 Nxe4 3. Nxe4 Bxe4 4. Qg4 Bb7 5. Bb5+ Nd7 6. Ba4 h6 7. Be3 h5 8. Qh3 Rc8 9. Rd1 Rc4 10. Bb5 Rxc2 11. O-O Rxb2 12. Rc1 e6 13. Nd4 Be7 14. Rfd1 O-O 15. Nxe6 fxe6 16. Qxe6+ Kh8 17. Bd4 Bf6 18. Bxb2 Bxb2 19. Rc2 Bf3 20. Qxd7 Bxd1 21. Qxd8 Rxd8 22. Rxb2 Rc8 23. Kf1 Kg8 24. f3 Bc2 25. Kf2 Rc5 26. Be8 g6 27. Ke3 Bf5 28. Ba4 Kf7 29. Bb5 Kf6 30. f4 h4 31. Kd4 Be6 32. a4 Rc1 33. Rd2 d5 34. Ke3 Rc3+ 35. Kf2 h3 36. gxh3 Rxh3 37. Kg2 Rc3 38. Kf2 Rb3 39. Rd1 Rb2+ 40. Kg3 Rb4 41. Rc1 Rb3+ 42. Kf2 Kf5 43. Re1 Rb4 44. Re5+ Kf6 45. Ke3 d4+ 46. Kd2 Bb3 47. a5 bxa5 48. Bd3 Ra4 49. Kc1 Bf7 50. Bc2 Ra1+ 51. Kb2 Ra2+ 52. Kb1 a4 53. Ra5 Bb3 54. Ra6+ Ke7 55. Bxg6 Rxh2 56. Kc1 Rh1+ 57. Kb2 Rf1 58. Bd3 Rxf4 59. Bb5 Rf2+ 60. Ka3 Be6 61. Kb4 Rc2 62. Bf1 Rc1 63. Bb5 Bf5 64. Bxa4 d3 65. Bb3 d2 66. Rxa7+ Bd7 67. Ba4 d1=R 68. Bxd1 Rxd1 69. Ra6 Rc1 70. Ra3 Be6 71. Rd3 Rc4+ 72. Kb5 Bf7 73. Rd1 Rc2 74. Kb6 Ke6 75. Rf1 Bh5 76. Rf8 Rc1 77. Rf2 Kd6 78. Rf6+ Ke5 79. Rc6 Rb1+ 80. Kc7 Bf3 81. Rc3 Bd5 82. Re3+ Be4 83. Kd7 Rb7+ 84. Ke8 Kd4 85. Re2 Ra7 86. Kf8 Ke5 87. Ke8 Rh7 88. Re1 Kd5 89. Kf8 Ra7 90. Re2 Rb7 91. Re3 Rc7 92. Re1 Ke5 93. Re2 Rh7 94. Ke8 Ra7 95. Re1 Kd5 96. Kf8 Rc7 97. Re2 Ke5 98. Re1 Rb7 99. Ke8 Kf5 100. Kd8 Ra7 101. Re2 Rg7 102. Re1 Rb7 103. Re3 Rf7 104. Re2 Ke5 105. Re1 Rg7 106. Re2 Rb7 107. Ke8 Kd5 108. Kf8 Rb8+ 109. Kg7 Ke5 110. Kf7 Rb3 111. Re1 Rb6 112. Kg7 Re6 113. Rg1 Ra6 114. Rg5+ Bf5 115. Rg3 Ra7+ 116. Kh8 Kf6 117. Rg7 Ra8+ 118. Rg8 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "rnbqk2r/pp2nppp/4p3/2ppP3/1b1P4/2N5/PPP2PPP/1RBQKBNR w Kkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. a3 cxd4 2. axb4 dxc3 3. bxc3 Nd7 4. f4 Qc7 5. Rb3 a5 6. Nf3 axb4 7. cxb4 Nb6 8. Bd3 Nc4 9. Qe2 Bd7 10. O-O Ra2 11. b5 Qc5+ 12. Qf2 Qxf2+ 13. Kxf2 O-O 14. Rd1 Rfa8 15. Rb4 R8a4 16. Rb1 Ng6 17. g3 f6 18. Re1 fxe5 19. fxe5 Nf8 20. g4 Ra5 21. Nd4 Ng6 22. Bxg6 hxg6 23. Rb3 R5a4 24. Rd3 Ra1 25. Rdd1 g5 26. h3 R1a2 27. Re2 Kh7 28. Bxg5 Na3 29. b6 Nb5 30. Nxb5 Bxb5 31. Red2 Rc4 32. Be3 Rc3 33. h4 Raa3 34. Re1 Ra4 35. Bd4 Rh3 36. Kg2 Rxh4 37. Kg3 Rh6 38. Ra1 Rxa1 39. Bxa1 Rh1 40. Rh2+ Rxh2 41. Kxh2 Be2 42. Kg3 Kg6 43. Bd4 Bd1 44. c3 Kh6 45. Bc5 g5 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "rn1qkb1r/pp2pppp/4bn2/2ppN3/2PP4/6P1/PP2PP1P/RNBQKB1R b KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1... dxc4 2. Qa4+ Nc6 3. Nxc6 bxc6 4. dxc5 Bd5 5. f3 e6 6. Nc3 Bxc5 7. e4 O-O 8. Be2 Rb8 9. Kf1 e5 10. exd5 cxd5 11. Kg2 Qc7 12. Rd1 Qb7 13. b3 Bb4 14. Nb1 c3 15. Na3 a5 16. Nc2 d4 17. a3 Bd6 18. b4 axb4 19. axb4 Nd5 20. b5 Ra8 21. Qb3 Rxa1 22. Nxa1 Rb8 23. Nc2 Nc7 24. Ba3 Bxa3 25. Nxa3 g5 26. Qc4 g4 27. Qd3 Nd5 28. Nc2 Ra8 29. Kg1 Ra2 30. Re1 Qb6 31. Bd1 Ne3 32. Nxe3 dxe3 33. Be2 Qd4 34. f4 Rd2 35. Qf5 c2 36. Qxg4+ Kf8 37. Qc8+ Ke7 38. Qc7+ Ke8 39. Qc6+ Kf8 40. Kg2 Qb2 41. Kh3 Kg7 42. fxe5 Qxe5 43. Qf3 Qe6+ 44. Qg4+ Qxg4+ 45. Bxg4 e2 46. Bxe2 Rxe2 47. Rc1 Rd2 48. b6 Rd6 49. b7 Rb6 50. Rxc2 Rxb7 51. Rc5 Rb6 52. g4 Rb3+ 53. Kh4 h6 54. h3 Re3 55. Rc7 Kg6 56. Rc8 Re5 57. Rg8+ Kh7 58. Rd8 Kg7 59. Kg3 Re3+ 60. Kg2 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "r1bqk2r/pppp1ppp/5n2/1Nb1p3/2Pn4/5NP1/PP1PPP1P/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nxe5 Nxb5 2. cxb5 Qe7 3. Nd3 Bb6 4. a4 a6 5. bxa6 Rxa6 6. Bg2 O-O 7. b4 Bd4 8. Ra3 d5 9. e3 Bg4 10. Qb3 Ba7 11. Ra1 Rd6 12. b5 d4 13. Ba3 dxe3 14. dxe3 Re8 15. Bxd6 Qxd6 16. Nf4 Rd8 17. O-O g5 18. Nh3 Qe5 19. a5 Be6 20. Qa3 h6 21. Rfd1 Rxd1+ 22. Rxd1 Qxb5 23. Qa1 Qf5 24. e4 Qg6 25. Qb2 Bc5 26. Qxb7 Qh5 27. Rd8+ Kg7 28. Qxc7 Qe2 29. Qxc5 Qe1+ 30. Bf1 Bxh3 31. Qb5 Bxf1 32. Qxf1 Qxa5 33. Rd4 Ng4 34. Qd1 Qc5 35. Qa1 Kg6 36. h3 Nf6 37. Ra4 Ne8 38. Ra6+ Kh7 39. Qa2 Kg7 40. Qd5 Qe7 41. e5 h5 42. e6 h4 43. exf7 Nf6 44. Qxg5+ Kxf7 45. Rxf6+ Qxf6 46. Qxf6+ Kxf6 47. g4 Kf7 48. f4 Kg6 49. Kf2 Kg7 50. Ke3 Kh6 51. f5 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "r1bqk2r/pppp1p1p/2n2np1/1Bb1p3/4PB2/3P1N2/PPP2PPP/RN1QK2R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bg5 h6 2. Be3 Bxe3 3. fxe3 Na5 4. d4 O-O 5. Nc3 exd4 6. exd4 d5 7. e5 Ne4 8. O-O Nxc3 9. bxc3 Be6 10. Qe1 Qe7 11. Nh4 Kh7 12. Bd3 Rg8 13. Rf6 Nc4 14. Qg3 Qe8 15. Qf4 a5 16. Rf1 Rg7 17. Nf5 Bxf5 18. Bxf5 Qe7 19. Bd3 Rf8 20. Bxc4 dxc4 21. e6 b5 22. exf7 c6 23. h3 b4 24. Kh2 bxc3 25. g4 a4 26. Rf2 c5 27. d5 Qb7 28. d6 Qd5 29. Qf3 Qe5+ 30. Kg2 Qd4 31. Qb7 h5 32. Qe7 Rb8 33. R6f3 Qd5 34. Kh2 Qd4 35. gxh5 g5 36. f8=Q Rxf8 37. Qxf8 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1/2-1/2"]
+[FEN "r1bqkbnr/pppn1ppp/8/8/2ppP3/3Q1N2/PP3PPP/RNB1KB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "THREEFOLD_REPETITION"]
+
+1. Qxd4 Nb6 2. Qxd8+ Kxd8 3. Bg5+ Be7 4. Nbd2 Nf6 5. Nxc4 Nxe4 6. O-O-O+ Bd7 7. Bxe7+ Kxe7 8. Re1 f5 9. Nfd2 Be6 10. Nxe4 fxe4 11. Rxe4 Kf6 12. Bd3 Rad8 13. Ne5 g6 14. Bc2 Rhf8 15. Ng4+ Bxg4 16. Rxg4 Nd5 17. Ra4 a6 18. Bd1 c6 19. Bf3 Rde8 20. Rd1 Re5 21. Kc2 Ke6 22. Rd2 Kd6 23. Kd1 Kc5 24. Ra5+ Kb6 25. Ra4 a5 26. Rad4 h5 27. h4 Kc5 28. Ra4 b6 29. Rc2+ Kd6 30. a3 Rfe8 31. Rd2 Re1+ 32. Kc2 Kc5 33. b3 R8e5 34. Kb2 Kd6 35. b4 axb4 36. axb4 Ke7 37. Ra6 Kf7 38. Bxd5+ Rxd5 39. Rxd5 Re2+ 40. Kc3 cxd5 41. Rxb6 Rxf2 42. b5 Rxg2 43. Rd6 g5 44. Rxd5 gxh4 45. Rxh5 Rg3+ 46. Kb4 Rg4+ 47. Kc5 Kg6 48. Rh8 Kg7 49. Re8 h3 50. Re1 h2 51. Rh1 Rg5+ 52. Kc6 Rg6+ 53. Kc7 Rg2 54. b6 Rc2+ 55. Kd7 Rb2 56. Kc7 Rc2+ 57. Kd6 Rd2+ 58. Kc7 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rn1qkb1r/1p2pppp/p1p2n2/3p1b2/1PPP4/4PN2/P4PPP/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nbd2 Nbd7 2. c5 g6 3. Be2 Bg7 4. O-O O-O 5. Bb2 a5 6. b5 a4 7. Nh4 Be6 8. Rb1 Ne4 9. b6 g5 10. Nhf3 g4 11. Ne1 Ndf6 12. Nd3 Nxd2 13. Qxd2 Bf5 14. Qe1 e6 15. Kh1 Re8 16. Ba1 h5 17. Rc1 a3 18. Nf4 h4 19. f3 gxf3 20. gxf3 Nh7 21. Rg1 Kh8 22. Qf2 Bh6 23. Nd3 Bg7 24. Rxg7 Kxg7 25. Rg1+ Kh8 26. e4 Bg6 27. Nf4 Rg8 28. Bd3 Qf6 29. Qe3 Raf8 30. Bc3 dxe4 31. Nxg6+ Rxg6 32. Rxg6 fxg6 33. Bxe4 Kg8 34. d5 Qg5 35. Qxg5 Nxg5 36. dxc6 Nxe4 37. fxe4 bxc6 38. Kg2 Rd8 39. Kh3 Rd1 40. Kxh4 Rb1 41. Be5 Kf7 42. Kg5 Rb5 43. Bd6 e5 44. h4 Rb4 45. Bc7 Rb5 46. Kh6 Rb4 47. Bd6 Kf6 48. Bc7 Rb2 49. Kh7 Rb5 50. Kg8 Rb2 51. Kf8 Ke6 52. Ke8 Rb4 53. Kd8 Rb2 54. Kc8 Rxa2 55. b7 Rb2 56. Bb6 a2 57. b8=Q a1=Q 58. Qb7 Qd1 59. Qg7 Rd2 60. Qxg6+ Ke7 61. Qg7+ Ke6 62. Qg8+ Ke7 63. h5 Qxh5 64. Bd8+ Rxd8+ 65. Qxd8+ Kf7 66. Qd7+ Kf8 67. Qd6+ Kg7 68. Qxc6 Qh8+ 69. Kb7 Qh2 70. Qd7+ Kg6 71. Qe6+ Kh5 72. Qf5+ Kh6 73. Qf6+ Kh7 74. c6 Qb2+ 75. Kc8 Qb6 76. Qf5+ Kh6 77. c7 Qd4 78. Kb7 Qb4+ 79. Kc6 Qa4+ 80. Kd6 Qb4+ 81. Kd7 Qb5+ 82. Ke7 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbqkb1r/pp3ppp/3p1n2/4p3/3NPP2/8/PPP3PP/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nf3 Nxe4 2. fxe5 Qb6 3. Qd3 Qf2+ 4. Kd1 Nc5 5. Qc3 Bg4 6. Be2 Nc6 7. Be3 Qxg2 8. Rg1 Qh3 9. Nbd2 Ne4 10. Qb3 Nxd2 11. Bxd2 O-O-O 12. Rg3 Qh5 13. Qa4 Bd7 14. Bg5 f6 15. exf6 Re8 16. Qh4 Qf7 17. a4 gxf6 18. Bxf6 Rg8 19. Nd4 Rxg3 20. hxg3 Nxd4 21. Bxd4 Qd5 22. c4 Qe6 23. Qh5 Qe4 24. Bxa7 Bh6 25. b3 Be3 26. Bxe3 Qxe3 27. Rb1 Qd4+ 28. Kc2 Rxe2+ 29. Qxe2 Bf5+ 30. Kc1 Qc3+ 31. Kd1 Bxb1 32. Qe8+ Kc7 33. Qe7+ Kc6 34. Qe8+ Kb6 35. Ke2 Ka7 36. Qe3+ Qxe3+ 37. Kxe3 Bc2 38. b4 Bxa4 39. Kd4 h5 40. Kd5 Bb3 41. Kd4 Kb6 42. Kd5 Ba2 43. Kd4 Kc6 44. b5+ Kb6 45. Kd5 Ka5 46. Kxd6 Bxc4 47. Kc5 Bxb5 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rn2kbnr/pp2pppp/2p5/3q1b2/3PN3/4B3/PPP2PPP/R2QKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Ng3 e6 2. Nxf5 Qxf5 3. Nf3 Nd7 4. Bd3 Qa5+ 5. Bd2 Qc7 6. c4 Ngf6 7. b4 Bd6 8. O-O O-O 9. c5 Bf4 10. Re1 Bxd2 11. Qxd2 Rfd8 12. a4 a6 13. a5 Nd5 14. g3 N7f6 15. Ne5 Qe7 16. Bc4 Rac8 17. Kg2 Nc7 18. Ra3 Nfd5 19. Rf3 f6 20. Nd3 Re8 21. h4 Rcd8 22. h5 h6 23. Nf4 Nxf4+ 24. Rxf4 Qf7 25. g4 Kh8 26. Qb2 Nd5 27. Rf3 Re7 28. Re4 Qe8 29. Qe2 Qd7 30. Bxd5 cxd5 31. Ree3 Rde8 32. Qd3 e5 33. dxe5 fxe5 34. Rf5 Re6 35. g5 hxg5 36. Rxg5 d4 37. Re4 R8e7 38. Rf5 Re8 39. Kf1 R6e7 40. Rg5 Re6 41. Kg1 Qd8 42. Rf5 Qd7 43. f3 Qa4 44. Qd2 Qb3 45. Kg2 d3 46. Rf7 Rh6 47. Rxb7 Rxh5 48. Rd7 Rf8 49. Rd6 Qg8 50. Qf2 Rff5 51. Rg4 e4 52. Rxe4 Rfg5+ 53. Rg4 Qc4 54. Kg3 Qc2 55. Qg1 d2 56. Rd8+ Kh7 57. b5 Qc1 58. Kg2 Rd5 59. Rxd5 Qxg1+ 60. Kxg1 Rxd5 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rn1qkb1r/pbpp1p1p/1p2pnp1/8/2BP4/4PN2/PPP2PPP/RNBQK2R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. O-O Bg7 2. a4 O-O 3. a5 c5 4. Nc3 d5 5. a6 Bc6 6. Be2 Nbd7 7. b3 Qb8 8. b4 cxb4 9. Na2 Ba4 10. Nxb4 b5 11. Bb2 Rc8 12. Qe1 Qc7 13. h3 Bf8 14. Rc1 Rab8 15. Bd3 Nb6 16. c3 Bb3 17. Rb1 Bc4 18. Ne5 Na4 19. Bxc4 bxc4 20. Ba1 Nd7 21. Nec6 Rb6 22. Qd1 Rxc6 23. Qxa4 Rb6 24. Bb2 Nf6 25. Ba3 Ne4 26. Qc2 g5 27. Rfe1 g4 28. hxg4 Bd6 29. f3 Bh2+ 30. Kf1 Ng3+ 31. Kf2 Qd8 32. Qd2 Qh4 33. Qc2 Kh8 34. Bb2 h5 35. g5 Rg8 36. f4 f6 37. gxf6 Ne4+ 38. Kf1 Qxf6 39. Ba1 Qh4 40. Rbd1 Bg3 41. Rc1 Qh1+ 42. Ke2 Qxg2+ 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "r1bqkbnr/ppp2ppp/4pn2/8/3PN3/8/PPP1BPPP/R1BQK1NR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Ng3 Bd6 2. Nf3 h6 3. O-O Ne7 4. b3 O-O 5. Bb2 b6 6. Ne5 Bb7 7. Bd3 Ned5 8. Qf3 Rb8 9. Bb5 Nh7 10. Qd1 Nf4 11. Bc6 Bxe5 12. Bxb7 Bd6 13. Be4 Qh4 14. Bxh7+ Kxh7 15. Qf3 b5 16. Rae1 b4 17. Bc1 Nd5 18. Qd3+ Kg8 19. Re4 Qe7 20. Rfe1 Rb6 21. Bd2 Qd7 22. Rg4 f5 23. Rg6 Kh7 24. Rgxe6 Bxg3 25. Rxb6 Bxf2+ 26. Kxf2 axb6 27. Re5 Rf6 28. Qe2 Rg6 29. Qd3 Ne7 30. d5 c6 31. g3 Nxd5 32. Qxf5 Qxf5+ 33. Rxf5 Rd6 34. Rf7 Kg6 35. Rb7 Rd8 36. Ra7 c5 37. Kf3 Nc3 38. Bxc3 bxc3 39. Rb7 Rd6 40. h4 Kh5 41. Rxg7 Rd2 42. Rb7 Rd3+ 43. Kf4 Rd4+ 44. Ke5 Rd2 45. Rxb6 Rxc2 46. Rc6 Rxa2 47. Rxc5 c2 48. Kf4+ Kg6 49. Rc6+ Kf7 50. b4 Ke7 51. Kf5 Ke8 52. g4 Rb2 53. Ke6 Kf8 54. Kf6 Ke8 55. g5 hxg5 56. hxg5 Kd7 57. b5 Ra2 58. Rc4 c1=R 59. Rxc1 Rf2+ 60. Kg6 Rb2 61. Rc5 Ke6 62. Rf5 Ke7 63. Kg7 Rb4 64. g6 Rd4 65. b6 Rd8 66. Kh7 Ke6 67. Rb5 Rd7+ 68. Kh6 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "r1bqkbnr/ppp2ppp/2np4/1B2p3/4P3/3P1N2/PPPQ1PPP/RNB1K2R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nc3 Nf6 2. O-O Be7 3. d4 exd4 4. Nxd4 Bd7 5. a4 O-O 6. h3 Re8 7. Nxc6 Bxc6 8. Qd3 Nd7 9. Bxc6 Ne5 10. Qe2 bxc6 11. f4 Nd7 12. Rd1 Qc8 13. Qc4 Nc5 14. b4 Qe6 15. Qe2 Nd7 16. Qa6 d5 17. exd5 cxd5 18. Qxe6 fxe6 19. Nb5 Bd8 20. Bb2 a6 21. Nd4 c5 22. bxc5 Nxc5 23. f5 e5 24. Nc6 d4 25. Ba3 Rc8 26. Nxd8 Rexd8 27. Rd2 Kf7 28. Re2 Kf6 29. g4 Re8 30. Bb4 e4 31. Be1 Ke5 32. Kg2 Kd5 33. a5 g6 34. fxg6 hxg6 35. Bg3 e3 36. Rf1 Ne4 37. Rf7 Nd2 38. Bc7 g5 39. Rg7 Ke4 40. Rd7 Nb1 41. Re1 Nc3 42. Bg3 Nd5 43. Rc1 Rc4 44. Rd6 Nf4+ 45. Bxf4 gxf4 46. Rd7 f3+ 47. Kg3 Rf8 48. Re7+ Kd5 49. Rf1 f2 50. h4 Rc3 51. Kg2 Rxc2 52. Kg3 e2 53. Rxf2 e1=B 54. Rxe1 Rcxf2 55. g5 Rf1 56. Re7 d3 57. Rd7+ Ke4 58. Re7+ Kd4 59. Rd7+ Kc3 60. Rc7+ Kd2 61. Kg2 R8f2+ 62. Kg3 Rf3+ 63. Kg4 Rf4+ 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "r1bqkb1r/pp1pppp1/2n5/2pnP2p/8/2P2N2/PP1PQPPP/RNB1KB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Qe4 e6 2. Bc4 g5 3. d4 g4 4. Ng5 Bh6 5. f4 d6 6. Na3 cxd4 7. exd6 Nf6 8. Qe2 dxc3 9. Nb5 O-O 10. O-O Ne8 11. Rd1 Bxg5 12. fxg5 cxb2 13. Bxb2 a6 14. Nc7 Nxc7 15. Bf6 Qd7 16. Qe4 Nb4 17. dxc7 Qc6 18. Qxc6 Nxc6 19. Rac1 b5 20. Bxe6 Bxe6 21. Rxc6 Rac8 22. Rd8 b4 23. Be7 Rfxd8 24. cxd8=Q+ Rxd8 25. Bxd8 Bxa2 26. Rh6 Kf8 27. Rxa6 b3 28. Bf6 Kg8 29. Kf2 Kh7 30. Bb2 Kg8 31. Ra8+ Kh7 32. Ke3 Kg6 33. Kf4 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbqkb1r/p3pppp/1p1p1n2/8/4P3/1N6/PPP2PPP/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bg5 e6 2. Nc3 Be7 3. Bb5+ Bd7 4. Be2 Bc6 5. Nd4 O-O 6. Bf3 Qc7 7. O-O a6 8. Bf4 Bb7 9. e5 dxe5 10. Bxb7 Qxb7 11. Bxe5 Nbd7 12. Bg3 b5 13. Qe2 Rac8 14. Rad1 Rfd8 15. Nb1 Qe4 16. c3 Nc5 17. Rfe1 Qxe2 18. Rxe2 b4 19. f3 Na4 20. cxb4 Nh5 21. b3 Nxg3 22. hxg3 Nb6 23. a3 Rxd4 24. Rxd4 Rc1+ 25. Kh2 Rxb1 26. Rc2 g5 27. Rc6 Nd5 28. Rxa6 h5 29. b5 Bc5 30. Rd3 Bg1+ 31. Kh3 Bf2 32. Kh2 Ne3 33. Rxe3 Bg1+ 34. Kh3 Bxe3 35. Kh2 g4 36. fxg4 hxg4 37. Ra4 Bg1+ 38. Kh1 Bf2+ 39. Kh2 f5 40. b6 Bg1+ 41. Kh1 Bxb6+ 42. Kh2 Bg1+ 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "r1bqkb1r/pppn1pp1/4pn1p/3p2B1/2PP2P1/5N2/PP2PP1P/RN1QKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bh4 dxc4 2. Bg2 Be7 3. Nbd2 Nxg4 4. Bxe7 Qxe7 5. Nxc4 O-O 6. O-O Rd8 7. Qc2 e5 8. h3 e4 9. hxg4 exf3 10. exf3 Nf6 11. Rad1 Be6 12. b3 Qb4 13. a3 Qe7 14. Rfe1 Nd5 15. Qd2 Qf6 16. Re4 Ne7 17. Rf4 Qh4 18. Re4 Ng6 19. Ne5 Nxe5 20. Rxe5 Bxb3 21. Rc1 c6 22. Rb1 Bd5 23. Rxb7 Rdb8 24. Rb4 a5 25. Rxb8+ Rxb8 26. Qxa5 Rb1+ 27. Re1 Rb2 28. Re8+ Kh7 29. Qe1 Ra2 30. Re3 g6 31. Rc3 Qg5 32. Re3 Kg7 33. Re8 Qf6 34. Qc3 Qh4 35. Qe3 Ra1+ 36. Bf1 Qg5 37. Qc3 Qf6 38. Re3 Rb1 39. Qd3 Rb3 40. Qd2 Rb7 41. Qd1 Rb2 42. Bg2 Ra2 43. a4 Qf4 44. Re8 Be6 45. Bf1 h5 46. Qe1 Rxa4 47. gxh5 Qg5+ 48. Bg2 gxh5 49. Qe5+ Qxe5 50. dxe5 c5 51. Kh2 Kg6 52. Rh8 Kg5 53. Bf1 c4 54. Bh3 Kf4 55. Rxh5 Kxf3 56. Rh6 c3 57. Bxe6 fxe6 58. Rh3+ Kxf2 59. Rxc3 Rh4+ 60. Rh3 Rxh3+ 61. Kxh3 Kf3 62. Kh2 Kf4 63. Kg2 Kxe5 64. Kf3 Kd4 65. Ke2 Ke4 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "rnbqk2r/pp2ppbp/2p2np1/3N4/2PP4/6P1/PP2PP1P/R1BQKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "PLY_CAP"]
+
+1. Nxf6+ Bxf6 2. Nf3 Be6 3. Qb3 O-O 4. Qxb7 Qb6 5. Qxb6 axb6 6. e3 c5 7. Bd3 Rd8 8. Be4 Ra7 9. b3 cxd4 10. exd4 Rxd4 11. Nxd4 Bxd4 12. Rb1 Rxa2 13. Be3 Bc3+ 14. Kf1 Bh3+ 15. Bg2 Bf5 16. Rd1 Nd7 17. h3 Nc5 18. Rd8+ Kg7 19. Kg1 Rb2 20. Bf3 Be5 21. Kg2 Rxb3 22. Rhd1 Bf6 23. g4 Bc2 24. g5 Be5 25. R1d5 Ne6 26. R8d7 Bd6 27. Rb5 Kf8 28. Rxb3 Bxb3 29. Bd5 Nf4+ 30. Bxf4 Bxf4 31. c5 Bxd5+ 32. Rxd5 bxc5 33. Rxc5 h6 34. h4 hxg5 35. hxg5 e5 36. Kf3 Bxg5 37. Rxe5 Bf6 38. Rc5 Kg7 39. Rc4 Be7 40. Ke4 Bh4 41. f4 Be1 42. Ke5 Bh4 43. Rc6 Bg3 44. Rc3 Be1 45. Rc2 Bg3 46. Ke4 Bh4 47. Rc8 Be1 48. Rc7 Bh4 49. Rc6 Kh6 50. Rc8 Bg3 51. Ra8 Be1 52. Ra1 Bf2 53. Rh1+ Kg7 54. Ke5 Bb6 55. Rc1 Bf2 56. Ke4 Bh4 57. Rc7 Be1 58. Rb7 Bc3 59. Kd5 Kf6 60. Rb5 Bd2 61. Ke4 Kg7 62. Rb1 Kh6 63. Rd1 Bb4 64. Rc1 Bd6 65. f5 Kg5 66. Rg1+ Kf6 67. fxg6 fxg6 68. Rd1 Bb8 69. Rd5 Bg3 70. Kf3 Bb8 71. Kg4 Be5 72. Rd7 Bb2 73. Rc7 Bd4 74. Rc4 Be3 75. Rc6+ Kg7 76. Rc3 Bd2 77. Rb3 Kf6 78. Rb5 Kg7 79. Rb1 Kf6 80. Rd1 Bb4 81. Kf4 Bc5 82. Rd7 Bb4 83. Rb7 Bc3 84. Kg4 Bd2 85. Rb3 Kg7 86. Rb8 Kh6 87. Kf3 Kg5 88. Rd8 Bc1 89. Rd5+ Kh4 90. Rd4+ Kg5 91. Kg3 Kf5 92. Rd5+ Ke4 93. Ra5 Bd2 94. Ra2 Bf4+ 95. Kg4 g5 96. Re2+ Kd3 97. Re8 Kd4 98. Re7 Kd3 99. Re1 Bd2 100. Re8 Bf4 101. Kf3 Kd4 102. Re7 Kd5 103. Kg4 Kd4 104. Kf5 Kd3 105. Re6 Be3 106. Kg4 Ke2 107. Kg3 Kd3 108. Kf3 Bf4 109. Re7 Kd4 110. Re4+ Kd5 111. Ra4 Ke5 112. Kg4 Be3 113. Ra5+ Ke4 114. Ra6 Bf4 115. Rc6 Bd2 116. Rg6 Kd3 117. Ra6 Ke2 118. Ra2 Kd3 119. Kf3 Bf4 120. Ra4 Bc1 121. Ra1 Bf4 122. Ra2 Kd4 123. Ra8 Ke5 124. Kg4 Ke4 125. Ra3 Bd2 126. Rh3 Bf4 127. Rb3 Bd2 128. Rb6 Kd3 129. Kf3 Bf4 130. Ra6 Kd4 131. Ra5 Bc1 132. Ra8 Bf4 133. Re8 Kd5 134. Rc8 Ke5 135. Rf8 Kd4 136. Rh8 Ke5 137. Rd8 Bh2 138. Rf8 Bf4 139. Rg8 Kf5 140. Rg7 Be5 141. Rd7 g4+ 142. Ke3 Bf4+ 143. Kd3 Bb8 144. Rf7+ Ke5 145. Ke3 Bd6 146. Kf2 Ke4 147. Rb7 Kf4 148. Rd7 Be5 149. Rf7+ Ke4 150. Rf8 Bd6 151. Rh8 Be5 152. Rg8 Kf4 153. Rf8+ Ke4 154. Kg2 Ke3 155. Ra8 Kf4 156. Ra4+ Kg5 157. Rb4 Kf5 158. Rc4 Bd6 159. Rc8 Kf4 160. Rd8 Be5 161. Rd5 Ke4 162. Rd7 Kf4 163. Rh7 Ke3 164. Rf7 Kd3 165. Rb7 Ke4 166. Kf2 Kf5 167. Rb5 Kf4 168. Rb4+ Kg5 169. Ke3 Kh4 170. Rb5 Bg3 171. Rb3 Bd6 172. Rd3 Bg3 173. Ra3 Kh3 174. Ke4 Kh2 175. Kf5 Bd6 176. Ra2+ Kh3 177. Ke4 Bc5 178. Rc2 Bg1 179. Rc3+ g3 180. Kf3 Kh2 181. Rd3 Bf2 182. Rd2 Kh3 183. Rd1 Kh2 184. Rb1 Bd4 185. Rc1 Bf2 186. Ra1 Bd4 187. Ra2+ Bf2 188. Ra6 Kg1 189. Ra1+ Kh2 190. Rd1 Bc5 191. Rd2+ Bf2 192. Rc2 Kh1 193. Rc6 Kh2 194. Rg6 Kg1 195. Rh6 Be1 196. Rh4 Bf2 197. Rh5 Be1 198. Rh8 Bf2 199. Ke2 Kg2 200. Rc8 Bd4 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "0-1"]
+[FEN "r1bqk2r/ppppbppp/2n5/1B2p3/2P1n3/5N2/PP1P1PPP/RNBQ1RK1 w kq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bxc6 dxc6 2. d3 Nc5 3. Nxe5 Be6 4. Be3 O-O 5. Re1 Re8 6. d4 Nd7 7. Qb3 Nxe5 8. dxe5 Qc8 9. Nd2 a5 10. Rac1 h6 11. Ne4 b5 12. Nf6+ gxf6 13. Bxh6 Kh7 14. Bf4 Rg8 15. Qf3 Rg6 16. cxb5 Bb4 17. Re3 Bd2 18. Rxc6 Bxe3 19. fxe3 Qd8 20. Rxe6 fxe6 21. Qh5+ Kg7 22. exf6+ Kf7 23. h3 Qxf6 24. Qc5 Qxb2 25. Qc6 Qa1+ 26. Kh2 Rf8 27. Qxc7+ Kg8 28. Qc2 Qf6 29. a4 e5 30. Bg3 Kh7 31. Qe4 Qg5 32. Be1 Rf1 33. Bh4 Qf5 34. Qxf5 Rxf5 35. g4 Rf3 36. Be7 Rxe3 37. g5 Re4 38. h4 Rxh4+ 39. Kg2 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "r1bqk2r/pppp1ppp/5n2/1Nb1p3/2Pn4/5NP1/PP1PPP1P/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. Nxe5 Nxb5 2. cxb5 Qe7 3. Nd3 O-O 4. Nxc5 Qxc5 5. Bg2 Qxb5 6. O-O Re8 7. d3 d5 8. a4 Qb4 9. Qc2 a5 10. Bg5 c6 11. Rfe1 d4 12. Bd2 Qd6 13. Qb3 Ng4 14. Bf4 Qd8 15. Qc2 Nf6 16. Qc5 Be6 17. Rac1 h6 18. Be5 Nd7 19. Qxd4 Nxe5 20. Qxe5 Bg4 21. Qf4 Bxe2 22. d4 Re6 23. b3 Rf6 24. Qd2 Bg4 25. d5 cxd5 26. Rc5 Rd6 27. Rxd5 Raa6 28. Qc2 Be6 29. Rb5 Rd2 30. Qc3 Rd3 31. Qc2 Rad6 32. Bxb7 g6 33. h4 Bd7 34. Rc5 Qb6 35. Bg2 Rxb3 36. h5 gxh5 37. Bd5 Rb2 38. Bxf7+ Kg7 39. Qc3+ Kxf7 40. Qh8 Qxc5 41. Qh7+ Kf6 42. Qxh6+ Kf7 43. Qh7+ Kf6 44. Qh6+ Kf7 45. Qh7+ Kf8 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "r1bqkbnr/pp1ppp1p/2B3p1/8/2p1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1... dxc6 2. Qe2 Be6 3. Nf3 Nf6 4. Na3 b5 5. d4 cxd3 6. cxd3 Bg7 7. O-O O-O 8. d4 a5 9. Bg5 h6 10. Bf4 a4 11. Rfe1 Nh5 12. Be3 Qb8 13. Rec1 b4 14. Nc4 Qb5 15. Nfe5 Rfd8 16. Qc2 Bxc4 17. Qxc4 Bxe5 18. Qxb5 Bxh2+ 19. Kxh2 cxb5 20. Rc5 Nf6 21. f3 Rab8 22. d5 Nd7 23. Rc7 Rbc8 24. Rac1 Rxc7 25. Rxc7 f5 26. Bd2 b3 27. axb3 fxe4 28. fxe4 axb3 29. Bb4 Ne5 30. Rxe7 Nc4 31. Bc3 g5 32. Kg3 b4 33. Bf6 Rc8 34. Kg4 Kf8 35. Rh7 Re8 36. Kf5 Kg8 37. Rxh6 Nd6+ 38. Kg6 Nf7 39. Rh7 Ne5+ 40. Bxe5 Rxe5 41. Rb7 Kf8 42. Kf6 Re8 43. Rxb4 Kg8 44. e5 Rf8+ 45. Ke7 Rf7+ 46. Ke6 Rf2 47. Rxb3 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "r1bqk2r/pppp1p1p/2n2np1/1Bb1p3/4PB2/3P1N2/PPP2PPP/RN1QK2R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. Bg3 Nh5 2. Bxc6 Nxg3 3. Bxd7+ Bxd7 4. hxg3 Qe7 5. a3 O-O-O 6. b4 Bd6 7. c4 c6 8. Nc3 f6 9. b5 cxb5 10. Nd5 Qf7 11. cxb5 Kb8 12. b6 Bc6 13. bxa7+ Ka8 14. Nb6+ Kxa7 15. Nc4 Bc7 16. Qc2 Qd7 17. Ke2 Ba4 18. Qd2 Rhe8 19. Rab1 Re6 20. Ne3 Rd6 21. Nd5 Bc6 22. Nxc7 Qxc7 23. Rb3 Ba4 24. Rc3 Qd7 25. Qe3+ Kb8 26. Rb1 Rc8 27. Rxc8+ Qxc8 28. Qd2 Qc6 29. Rc1 Qa6 30. Rc3 Bc6 31. Qe3 Bb5 32. Ne1 Rc6 33. Rc5 g5 34. Rd5 g4 35. Qh6 Ka7 36. Qf8 Qa4 37. Kf1 Ba6 38. Rd8 Kb6 39. f3 Qd1 40. Rd6 Ka7 41. Qd8 Rxd6 42. Qxd6 h5 43. Qc5+ Kb8 44. Qc3 gxf3 45. gxf3 Bb5 46. f4 exf4 47. gxf4 h4 48. Kf2 Qg4 49. Qxf6 Qg3+ 50. Ke2 Qh2+ 51. Kd1 Ba4+ 52. Kc1 Qf2 53. Qd8+ 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "r1bqkbnr/pppn1ppp/8/8/2ppP3/3Q1N2/PP3PPP/RNB1KB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Qxd4 Ngf6 2. e5 Bc5 3. Qxc4 Qe7 4. Be3 Bb4+ 5. Kd1 Nxe5 6. Nxe5 O-O 7. a3 Ba5 8. Nd3 Qd8 9. Nc3 Bf5 10. Kc2 Bxc3 11. bxc3 Re8 12. Kb2 Re6 13. Rd1 Bg4 14. Rd2 Ne4 15. Rc2 Bf5 16. Ka1 c5 17. g4 b5 18. Qxb5 Rb8 19. Qa4 Reb6 20. Be2 Qf6 21. Bg5 Nxc3 22. Qe8+ Rxe8 23. Bxf6 Rxe2 24. Rxe2 Nxe2 25. gxf5 gxf6 26. Re1 Nd4 27. Re4 Nb3+ 28. Ka2 Rd6 29. Nf4 Nd4 30. Re8+ Kg7 31. Nh5+ Kh6 32. Ng3 c4 33. Kb2 Rb6+ 34. Kc1 Rb3 35. Rc8 c3 36. Rc4 Nb5 37. Kc2 Rb2+ 38. Kd3 Rxf2 39. a4 Nd6 40. Rc6 c2 41. Rxc2 Rxc2 42. Kxc2 Kg5 43. Ne2 Nxf5 44. Kb3 Ne3 45. Nd4 f5 46. Kb4 f4 47. Kb5 Kg4 48. Ka6 f3 49. h3+ Kf4 50. Nxf3 Kxf3 51. Kxa7 Nc4 52. Ka6 Ke4 53. Kb5 Kd4 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "0-1"]
+[FEN "rnbqk2r/ppp2ppp/4pn2/3p2B1/3PP3/2b4N/PPP2PPP/R2QKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. bxc3 dxe4 2. Be2 h6 3. Bh4 Nc6 4. O-O O-O 5. f3 g5 6. fxe4 gxh4 7. e5 Nd5 8. Bc4 Nce7 9. Qh5 Kg7 10. Bxd5 Nxd5 11. Rae1 f5 12. exf6+ Rxf6 13. Rxf6 Qxf6 14. Rf1 Qg6 15. Qxh4 e5 16. Rf3 Bg4 17. Rg3 h5 18. c4 Qxc2 19. Kh1 Nf6 20. dxe5 Qb1+ 21. Ng1 Ne4 22. Rxg4+ hxg4 23. Qxg4+ Kf8 24. Qh4 Kf7 25. h3 Rf8 26. Kh2 Qd3 27. Nf3 Ke8 28. Qg4 Qxc4 29. e6 Qd5 30. Qg6+ Kd8 31. h4 Re8 32. h5 Rxe6 33. Qg8+ Kd7 34. Qg7+ Kd6 35. Qf8+ Kc6 36. Qh8 Rf6 37. Qe8+ Kb6 38. Qe5 Qxe5+ 39. Nxe5 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "0-1"]
+[FEN "rnbqkbnr/2pp1ppp/p3p3/1p6/2P5/P4NP1/1P1PPPBP/RNBQK2R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. d4 bxc4 2. d5 Bb7 3. Ne5 c6 4. dxe6 Qa5+ 5. Nd2 Qxe5 6. exf7+ Kxf7 7. O-O Qe6 8. Re1 a5 9. Nf3 h6 10. Nd4 Qg6 11. e4 Ne7 12. f4 Kg8 13. f5 Qf7 14. b3 cxb3 15. Nf3 d6 16. Bb2 a4 17. Nd4 Nc8 18. Bh3 Nb6 19. f6 Bc8 20. fxg7 Bxg7 21. Rf1 Qe8 22. Bxc8 Nxc8 23. e5 Kh7 24. Qb1+ Qg6 25. Nf5 Rf8 26. Nxg7 Qxb1 27. Raxb1 Kxg7 28. Rfe1 d5 29. e6+ Kh7 30. Rf1 Kg8 31. Rfe1 Ne7 32. Rbc1 Na6 33. Red1 c5 34. Re1 c4 35. Bd4 Rac8 36. Re5 Nc5 37. Re2 Ne4 38. Be5 Rc6 39. Kg2 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqkb1r/4pppp/ppp2n2/3p4/2PP1P2/2N1P3/PP4PP/R1BQKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nf3 e6 2. Bd3 dxc4 3. Bxc4 Be7 4. e4 O-O 5. O-O Bb7 6. e5 Nd5 7. Nxd5 cxd5 8. Bd3 Qd7 9. f5 exf5 10. Ng5 g6 11. Bxf5 Qc6 12. Bd3 Qc8 13. Nxh7 Nc6 14. Nxf8 Bxf8 15. Rxf7 Kxf7 16. Qf3+ Kg8 17. Bxg6 Qc7 18. Bg5 Nxd4 19. Qh5 Nf3+ 20. Qxf3 Qg7 21. Qh5 Bc8 22. Bf6 Qh6 23. Bf7+ Kh7 24. Qf3 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "r1bqk2r/pppnppbp/3p1np1/8/P2PP3/2N1B3/1PP2PPP/R2QKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nf3 O-O 2. Be2 c5 3. d5 Ng4 4. Bc1 Nde5 5. Ng5 h6 6. Nf3 Nxf3+ 7. Bxf3 Ne5 8. Be2 f5 9. f4 Nf7 10. exf5 Bxf5 11. O-O h5 12. h3 Nh6 13. Ra3 Qc7 14. g4 Bd7 15. Ne4 c4 16. Rg3 hxg4 17. hxg4 Qb6+ 18. Kg2 Rac8 19. Ng5 Qa5 20. Ne6 Bxe6 21. dxe6 Qxa4 22. Rh3 c3 23. b3 Qc6+ 24. Bf3 d5 25. Qd3 Rcd8 26. Rxh6 Bxh6 27. Qxg6+ Bg7 28. Rh1 Rf6 29. Qh7+ Kf8 30. f5 Rxe6 31. fxe6 Qxe6 32. Bh6 Bxh6 33. Rxh6 Qf7 34. Qh8+ Qg8 35. Qe5 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1/2-1/2"]
+[FEN "r1bqkbnr/pppp3p/2n5/1B2p1p1/4p3/2N2N2/PPPPKPPP/R1BQ3R w kq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. Nxe4 g4 2. Nxe5 Nxe5 3. d4 Ng6 4. Re1 Bg7 5. Kf1 N8e7 6. d5 O-O 7. d6 cxd6 8. Nxd6 Ne5 9. Bg5 Qb6 10. Qd2 N7g6 11. Be3 Qd8 12. Qd5+ Kh8 13. Bd4 Nf4 14. Qe4 Neg6 15. Kg1 Ne6 16. Bxg7+ Nxg7 17. Qxg4 Qf6 18. Rad1 Qxb2 19. Bd3 Qf6 20. Qb4 Ne6 21. Bxg6 hxg6 22. Ne4 Qg7 23. Nd6 b6 24. Qh4+ Kg8 25. Qg3 Ba6 26. Qa3 Nc5 27. h4 Rab8 28. h5 gxh5 29. Rd5 Bb7 30. Re7 Qg6 31. Nxb7 Rxb7 32. Qe3 Ne6 33. Rxe6 Qxe6 34. Rg5+ Kf7 35. Qf3+ Ke7 36. Qxb7 Rxf2 37. Rg7+ Rf7 38. Rxf7+ Kxf7 39. Qxa7 Qe1+ 40. Kh2 Qh4+ 41. Kg1 Qd4+ 42. Kh2 Qd6+ 43. Kh1 Ke6 44. Qa6 Qd4 45. Qe2+ Qe5 46. Qf2 b5 47. Qb6+ Ke7 48. Qa5 Qf5 49. Qb4+ d6 50. a4 bxa4 51. Qxa4 Qe5 52. Qh4+ Kf7 53. c4 Ke6 54. Qd8 Kf5 55. Qh4 Qe2 56. Kh2 Qg4 57. Qf2+ Ke5 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "rn1qkb1r/1p2pppp/p1p2n2/3p1b2/1PPP4/4PN2/P4PPP/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "THREEFOLD_REPETITION"]
+
+1. c5 e6 2. a4 Be7 3. Bd3 Bxd3 4. Qxd3 O-O 5. a5 Nbd7 6. Nbd2 Qb8 7. Bb2 Bd8 8. O-O Bc7 9. Qc2 Ng4 10. h3 Ngf6 11. Rfe1 Qd8 12. Ne5 Qe7 13. Nf1 Ne4 14. f3 Nef6 15. Red1 Nxe5 16. dxe5 Nd7 17. f4 f6 18. exf6 Nxf6 19. Ng3 e5 20. Re1 Rae8 21. Re2 Qf7 22. Rf1 Qg6 23. fxe5 Bxe5 24. Qxg6 hxg6 25. Rf3 Nh5 26. Rxf8+ Kxf8 27. Nf1 Nf6 28. Bxe5 Rxe5 29. Nd2 Ke7 30. Re1 Re6 31. Nf3 Re4 32. Nd4 Nd7 33. Kf2 Ne5 34. Ke2 Nc4 35. Kd3 g5 36. g4 Ne5+ 37. Ke2 Nc4 38. Kd3 g6 39. Nf3 Kf6 40. Nd4 Ne5+ 41. Ke2 Ke7 42. Rf1 Nc4 43. Rf3 Ke8 44. Nc2 Re6 45. Rf1 Ke7 46. Kd3 Re4 47. Rb1 Ne5+ 48. Kc3 Rc4+ 49. Kd2 Nf3+ 50. Kd3 Ke8 51. Nd4 Ne5+ 52. Kd2 Kf7 53. Rb2 Ke7 54. Rb1 Ke8 55. Nc2 Nd7 56. Kd3 Ke7 57. Rb3 Ne5+ 58. Kd2 Nf3+ 59. Kd3 Kd8 60. Nd4 Ne5+ 61. Kd2 Kd7 62. Kd1 Ke7 63. Kd2 Nf7 64. Nf3 Re4 65. Kc2 Re6 66. Kd2 Kf6 67. Rb1 Ne5 68. Nxe5 Rxe5 69. Rf1+ Ke7 70. Rf3 Re4 71. Kc3 Ke6 72. Kb3 Ke5 73. Kc3 Ke6 74. Kb3 Kd7 75. Rf7+ Ke6 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "r1bqkb1r/pp1pppp1/2n5/2pnP2p/8/2P2N2/PP1PQPPP/RNB1KB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. d4 cxd4 2. Nxd4 Qc7 3. Nf3 e6 4. Bg5 b5 5. Nbd2 Bb7 6. Rd1 h4 7. a3 Rc8 8. Rg1 a6 9. g3 Nb6 10. Nxh4 Na4 11. Ndf3 Na5 12. Qc2 Nc4 13. Bxc4 Qxc4 14. Rd4 Qa2 15. Rd2 Rh5 16. g4 Rh8 17. Qc1 Nc5 18. b4 Qc4 19. bxc5 Bxf3 20. Nxf3 Qe4+ 21. Re2 Qxf3 22. h4 Bxc5 23. Qb2 f6 24. exf6 gxf6 25. c4 Kf7 26. Qd2 d6 27. Qf4 Qxf4 28. Bxf4 bxc4 29. h5 d5 30. Rg3 e5 31. Bc1 d4 32. Kf1 d3 33. Re1 Bd4 34. a4 Ke6 35. h6 Kd5 36. Kg2 Rb8 37. Rh1 Rb1 38. Rf1 Rxc1 39. Rxc1 Rxh6 40. Rd1 e4 41. a5 c3 42. g5 Rg6 43. gxf6 Rxg3+ 44. fxg3 Bxf6 45. Rf1 Bd4 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1-0"]
+[FEN "r1bqkbnr/ppp2ppp/4pn2/8/3PN3/8/PPP1BPPP/R1BQK1NR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Ng3 Nd7 2. Nf3 Ngf6 3. c4 Bb4+ 4. Bd2 Bxd2+ 5. Qxd2 O-O 6. c5 b6 7. Rc1 Nb8 8. Ne5 bxc5 9. Bf3 c6 10. Rxc5 Nfd7 11. Rc2 Ba6 12. Nc4 Nb6 13. b3 Nxc4 14. bxc4 Nd7 15. O-O Nf6 16. Rd1 Rc8 17. Qb4 Rc7 18. h3 Qc8 19. Qc5 Rd8 20. Ne4 Nxe4 21. Bxe4 Rcd7 22. Rcc1 Rd6 23. Rc3 Qd7 24. Rcd3 g6 25. f4 Bc8 26. g3 Qc7 27. h4 h5 28. Rb1 R6d7 29. Rbb3 Bb7 30. Kg2 Ba8 31. Kf2 Qc8 32. a4 Qc7 33. Bf3 Re8 34. a5 Red8 35. Rd2 Rb8 36. Rbb2 Rbd8 37. Rb1 Rb8 38. Rdd1 Re8 39. Be4 Red8 40. Ke2 Rd6 41. Ke3 Kg7 42. Bg2 Qe7 43. a6 f6 44. Bf3 Kh7 45. Kf2 Kg7 46. Qa3 Qc7 47. Qe3 R6d7 48. c5 Re8 49. f5 gxf5 50. Bxh5 Ree7 51. Kg2 Rd8 52. Kh2 Rh8 53. Qe2 Rg8 54. Rg1 Kh8 55. Rbe1 Rgg7 56. Qf3 Rg8 57. Rg2 Qb8 58. Qe3 Kh7 59. Rf2 Reg7 60. Rf3 e5 61. dxe5 fxe5 62. Qxe5 Qxe5 63. Rxe5 Rd7 64. Rexf5 Kh8 65. g4 Rd4 66. Rf7 Rb4 67. Rxa7 Rc8 68. Rff7 Rb2+ 69. Kg3 Rb3+ 70. Kf4 Rf3+ 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "r1bqkb1r/pppp1ppp/n3pn2/8/3P4/1PP2N2/P3PPPP/RNBQKB1R b KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1... d5 2. e3 Bd6 3. Bxa6 bxa6 4. c4 dxc4 5. bxc4 c5 6. dxc5 Bxc5 7. Qxd8+ Kxd8 8. Ne5 Rf8 9. O-O Bb7 10. Nd2 Bd6 11. Rb1 Rb8 12. Bb2 Ke7 13. c5 Bxc5 14. Rfc1 Bd6 15. Ndc4 Be4 16. Nxd6 Kxd6 17. f4 Rxb2 18. Rxb2 Bd5 19. Rbc2 Ne8 20. Rc8 Ke7 21. Rb8 g5 22. fxg5 Kd6 23. Ng4 Rg8 24. Nh6 Rf8 25. Rcc8 Bc6 26. e4 e5 27. Nf5+ Kd7 28. Ng7 Nxg7 29. Rxf8 Ke7 30. Rfc8 Kd6 31. Rxc6+ Kxc6 32. h4 Kd7 33. Rh8 Ne6 34. Rxh7 Ke8 35. Rh8+ Ke7 36. Ra8 Nd4 37. h5 Ne6 38. Rg8 a5 39. h6 Nf8 40. Kh2 a4 41. Kh3 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "r1bqk2r/ppppbppp/2n5/1B2p3/2P1n3/5N2/PP1P1PPP/RNBQ1RK1 w kq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. d3 Nc5 2. Bxc6 dxc6 3. Nxe5 O-O 4. d4 Bf6 5. f4 Ne4 6. Nc3 Nd6 7. Qd3 Be7 8. Be3 f6 9. Nf3 Bf5 10. Qe2 Qd7 11. c5 Ne4 12. Nh4 Nxc3 13. bxc3 Be6 14. a4 Rfe8 15. a5 b6 16. Bf2 Bd5 17. Qc2 Bf8 18. a6 bxc5 19. dxc5 Qg4 20. Qf5 Qxf5 21. Nxf5 Rab8 22. Bd4 Rb2 23. Rf2 Rb5 24. Rd2 Bf7 25. h3 Be6 26. Ne3 Kf7 27. c4 Rb4 28. Rc2 Rd8 29. Rd1 Ra4 30. Kh2 Ra3 31. Re2 Bc8 32. Ree1 Rxa6 33. Re2 Ra3 34. Ree1 a5 35. Nc2 Ra4 36. Ne3 Ba6 37. g4 Bxc4 38. Nxc4 Rxc4 39. Be3 Rxd1 40. Rxd1 Ke6 41. f5+ Ke5 42. Rd7 a4 43. Rxc7 a3 44. Ra7 Rc2+ 45. Kg1 a2 46. Kf1 Ke4 47. Ra3 Rb2 48. Ke1 Rb1+ 49. Ke2 a1=Q 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "r1bqkb1r/p2ppppp/1pn2n2/8/4P3/8/PPP1NPPP/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Ng3 h5 2. Nc3 h4 3. Nf5 g6 4. Nd4 Bg7 5. Nxc6 dxc6 6. Qxd8+ Kxd8 7. h3 b5 8. Bd3 a5 9. O-O Ke8 10. Rd1 Nd7 11. Be2 Rb8 12. Bf4 Ne5 13. a4 b4 14. Nb5 cxb5 15. Bxb5+ Rxb5 16. axb5 Nc4 17. Bc7 f5 18. e5 Kf7 19. Rd5 Be6 20. Rc5 b3 21. b6 bxc2 22. b7 Bh6 23. b3 c1=Q+ 24. Rxc1 Bxc1 25. bxc4 Bd2 26. b8=Q Rxb8 27. Bxb8 Bc3 28. Rc6 g5 29. Bc7 g4 30. Bd8 Bxe5 31. hxg4 fxg4 32. Bxa5 h3 33. Bb4 Bf5 34. Rh6 Bd4 35. gxh3 gxh3 36. Bd2 Be5 37. c5 h2+ 38. Kg2 Be4+ 39. f3 Bb7 40. Be1 Bf4 41. Rh4 Bb8 42. Bg3 Ba7 43. Bf2 Bb8 44. Be3 Be5 45. Bd2 Ke6 46. Be1 Bc6 47. Bg3 Bc3 48. Rxh2 Kd5 49. Bf2 Be8 50. Kg3 Be5+ 51. f4 Bc3 52. Rh1 Ke4 53. Rc1 Ba5 54. c6 Bc7 55. Kg4 Kd5 56. f5 Bxc6 57. Rd1+ Ke4 58. Re1+ Kd5 59. Rxe7 Bd6 60. Re1 Bb4 61. Re3 Kc4 62. f6 Bd5 63. Kf5 Bf7 64. Re4+ Kb5 65. Rd4 Bb3 66. Rd8 Bf7 67. Rb8+ Ka5 68. Bg3 Bc5 69. Be5 Ka6 70. Rb1 Bf8 71. Rd1 Bb4 72. Rd7 Be8 73. Rc7 Bh5 74. Bd6 Bxd6 75. Rc6+ Kb5 76. Rxd6 Be8 77. Ke6 Kb4 78. Rd5 Kc3 79. Rg5 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqkb1r/ppp1pp1p/8/3n2p1/8/P1N3P1/1P1PPP1P/R1BQKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bg2 Nxc3 2. bxc3 Bg7 3. Nf3 g4 4. Nh4 Nc6 5. Qc2 h5 6. Rb1 e6 7. O-O Na5 8. c4 Bf6 9. Bb2 c6 10. Bxf6 Qxf6 11. c5 Rf8 12. Rb4 Bd7 13. Rf4 Qg5 14. Qc3 b6 15. Rb1 Rg8 16. cxb6 axb6 17. Rxb6 Qg7 18. d4 Qg5 19. e4 Qd8 20. Rb1 f6 21. e5 f5 22. Re1 Kf7 23. d5 cxd5 24. Nxf5 exf5 25. Bxd5+ Kg6 26. Bxa8 Qxa8 27. e6 Be8 28. Re5 Qd8 29. Rxa5 Rf8 30. Re5 Qd1+ 31. Re1 Qd6 32. e7 Rf6 33. Rd4 Qc6 34. Qb3 Kh7 35. Rd8 h4 36. gxh4 Kg7 37. Rxe8 Qxe8 38. Qd5 f4 39. Qg5+ Rg6 40. Qe5+ 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqkb1r/pppp1ppp/4pn2/2P5/3P4/6P1/PP1BPP1P/RN1QKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bg2 d6 2. cxd6 cxd6 3. Nc3 Be7 4. d5 O-O 5. dxe6 fxe6 6. Nf3 d5 7. O-O Nc6 8. Bf4 Nh5 9. Be3 Nf6 10. Bg5 h6 11. Bf4 g5 12. Be3 e5 13. Qc2 Kg7 14. Rad1 d4 15. Nxe5 Nxe5 16. Bxd4 Qa5 17. b4 Bxb4 18. Nd5 Nxd5 19. Bxe5+ Nf6 20. Rd5 Qa6 21. a4 Be7 22. Rb5 Qe6 23. Bc3 Rd8 24. f4 g4 25. e4 Kg8 26. e5 Nh7 27. Be4 Kf8 28. Bb2 Bd7 29. f5 Qf7 30. f6 Bd6 31. Qd2 Ng5 32. Qxd6+ Kg8 33. Bd5 Be6 34. Bxe6 Nxe6 35. Qb4 b6 36. Qxg4+ Kh7 37. Qf5+ Kh8 38. Rb4 Rg8 39. Rh4 Rg6 40. Bc1 Kg8 41. Bxh6 a6 42. Qh3 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqkb1r/pp3ppp/2p1p3/3p4/2PPn3/1QN2N2/PP2PPPP/R1B1KB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bf4 Nd7 2. e3 Bd6 3. Bxd6 Nxd6 4. Bd3 dxc4 5. Bxc4 O-O 6. O-O b6 7. Be2 Bb7 8. Rfd1 c5 9. Qc2 Qc7 10. Rac1 Rac8 11. d5 exd5 12. Nxd5 Bxd5 13. Rxd5 Nf6 14. Rdd1 Qe7 15. Nd2 b5 16. Nf1 g6 17. Qc3 c4 18. Qa3 Rfd8 19. Ng3 Qc7 20. Qa6 Qb6 21. Qxb6 axb6 22. Bf3 b4 23. Rd4 Nfe8 24. b3 b5 25. Rcd1 Kf8 26. Ne2 Ke7 27. Rb1 Nf6 28. bxc4 bxc4 29. Rxb4 Rb8 30. Rxb8 Rxb8 31. Nc3 Nb5 32. Nxb5 Rxb5 33. g3 Rc5 34. Bd1 Ne8 35. a4 Nd6 36. Kf1 Ke6 37. Ke2 Rd5 38. Kd2 Rxd4+ 39. exd4 Kd5 40. Kc3 Ne4+ 41. Kb4 Kxd4 42. a5 Nc5 43. Kb5 Ne6 44. Kb6 Nc5 45. g4 h6 46. Bc2 g5 47. Kb5 Ne6 48. Bf5 c3 49. Bc2 Kd5 50. a6 Nd4+ 51. Kb6 Nc6 52. Ba4 Kd6 53. Bb3 Ne7 54. Bc2 Nc6 55. h3 Ne7 56. a7 Nc8+ 57. Kb7 Nxa7 58. Kxa7 Kc5 59. Kb7 Kb4 60. Kc7 Ka3 61. Kd7 Kb2 62. Bf5 c2 63. Bxc2 Kxc2 64. Ke7 Kd3 65. Kxf7 Ke2 66. Kg7 Kf3 67. Kxh6 Kf4 68. Kh5 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "r2qkbnr/ppp1nppp/4p3/3p4/2PP2bN/2N5/PP2PPPP/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. h3 Bh5 2. g4 Bg6 3. Nxg6 hxg6 4. Qb3 Rb8 5. Bf4 Nf6 6. e4 dxe4 7. O-O-O Nxg4 8. d5 Nxf2 9. Nb5 e5 10. Bxe5 Rc8 11. d6 Qd7 12. dxe7 Qxe7 13. Rd5 Qg5+ 14. Kb1 c6 15. Nc7+ Rxc7 16. Bxc7 cxd5 17. Qxb7 Ba3 18. Qc8+ Ke7 19. Qxh8 Kd7 20. Qb8 Nxh1 21. c5 Bxc5 22. Bb5+ Ke6 23. Qc8+ 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbqk2r/ppp2ppp/4pn2/3p2B1/3PP3/2b4N/PPP2PPP/R2QKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. bxc3 dxe4 2. Bxf6 Qxf6 3. Qg4 Qg6 4. Qxg6 hxg6 5. Ng5 b6 6. Nxe4 Bb7 7. Bd3 Rh4 8. f3 Ke7 9. a4 Nc6 10. Kf2 Rd8 11. Kg3 Rh5 12. Be2 Na5 13. Nf2 c5 14. f4 Rf5 15. Bg4 Rf6 16. Rhd1 cxd4 17. Rxd4 Rc8 18. Rad1 Rxc3+ 19. R1d3 Rxd3+ 20. Nxd3 Nc6 21. Re4 Kd8 22. Rc4 Ne7 23. Ne5 Nf5+ 24. Kf2 Bd5 25. Rb4 Ne7 26. Kg3 Kc7 27. h4 Nf5+ 28. Bxf5 exf5 29. a5 bxa5 30. Rb5 Rd6 31. c4 Be6 32. Rxa5 Kb7 33. Kf2 f6 34. Nxg6 Bxc4 35. Ne7 Be6 36. Nxf5 Rd7 37. Ne3 Kb6 38. Ra1 a5 39. g4 Bb3 40. g5 fxg5 41. hxg5 a4 42. f5 Kc5 43. f6 Kb4 44. Kg3 a3 45. Ng4 Rb7 46. Kf4 a2 47. Rg1 Kc3 48. Nf2 Ra7 49. fxg7 Rf7+ 50. Kg4 Rxf2 51. Rg3+ Kc2 52. Rg1 Kb2 53. Kg3 Rc2 54. Kg4 a1=Q 55. Rxa1 Kxa1 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "r1bqkbnr/pppp3p/2n5/1B2p1p1/4p3/2N2N2/PPPPKPPP/R1BQ3R w kq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Ne1 d5 2. Kf1 Nf6 3. d3 Bg4 4. Ne2 Bc5 5. c3 O-O 6. Bxc6 bxc6 7. d4 Bxe2+ 8. Qxe2 exd4 9. cxd4 Bxd4 10. Nc2 c5 11. Kg1 Qd6 12. Bxg5 Rab8 13. Nxd4 cxd4 14. Rf1 d3 15. Qd2 Nh5 16. h4 Nf4 17. Bxf4 Qxf4 18. Qc3 e3 19. Rh3 e2 20. Re1 Qxf2+ 21. Kh2 Rf6 22. Rxd3 Rg6 23. Rg3 Rxg3 24. Qxg3+ Qxg3+ 25. Kxg3 Rxb2 26. Kf2 Rxa2 27. Rb1 d4 28. g4 c5 29. Rb8+ Kf7 30. Rd8 Ke7 31. Rd5 Ke6 32. Rd8 Ke5 33. g5 c4 34. Re8+ Kf4 35. Rf8+ Kg4 36. g6 hxg6 37. Rf6 d3 38. Rxg6+ Kf5 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnb1kb1r/ppq2ppp/4pn2/2pp4/2PP2P1/2N2N2/PP2PP1P/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bg5 cxd4 2. Nxd4 dxc4 3. Ndb5 Qc6 4. Bxf6 gxf6 5. Qd4 Nd7 6. Rg1 Bc5 7. Qf4 O-O 8. O-O-O Be7 9. Qh6 Ne5 10. Rd6 Qe8 11. Nc7 Bxd6 12. Nxe8 Rxe8 13. Ne4 Be7 14. g5 fxg5 15. Nxg5 Bxg5+ 16. Qxg5+ Ng6 17. h4 a5 18. h5 Rf8 19. Bg2 Bd7 20. Bxb7 Rab8 21. Be4 Rb5 22. Qh6 Be8 23. hxg6 fxg6 24. Rh1 Rxf2 25. Qxh7+ 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbqkb1r/4pppp/ppp2n2/3p4/2PP1P2/2N1P3/PP4PP/R1BQKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nf3 Bg4 2. Bd3 e6 3. O-O dxc4 4. Bxc4 Be7 5. h3 Bxf3 6. Qxf3 O-O 7. a4 Ra7 8. Ne4 Nxe4 9. Qxe4 g6 10. b3 Rc7 11. Bb2 b5 12. Be2 Nd7 13. Qf3 Nf6 14. e4 Qb8 15. Rfc1 Rd8 16. Kh2 Qb6 17. g4 c5 18. dxc5 Rxc5 19. axb5 axb5 20. Kg2 Rxc1 21. Rxc1 Qa5 22. g5 Nh5 23. Be5 Qa2 24. Kf2 Bb4 25. h4 Qa3 26. Ra1 Bc5+ 27. Kg2 Qb4 28. Rc1 Bb6 29. Kh3 Bd4 30. Qd3 Ra8 31. Bxh5 Bxe5 32. Bxg6 hxg6 33. fxe5 Ra3 34. Rc3 Ra8 35. Rc7 Qe1 36. Qf3 Rf8 37. Rc5 Qa1 38. h5 Qd4 39. Rxb5 Rc8 40. Kh4 Qg1 41. h6 Qh2+ 42. Kg4 Qh5+ 43. Kf4 Qh4+ 44. Qg4 Qe1 45. Qh3 Kh8 46. h7 Qf2+ 47. Qf3 Qh4+ 48. Qg4 Qxh7 49. Qg3 Rc2 50. Qe1 Qh3 51. Rb8+ Kg7 52. Qg1 Rg2 53. Qxg2 Qxg2 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqkbr1/pp2pppp/5n2/3p4/2PP2Q1/8/PP3PPP/RNB1KBNR w KQq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Qd1 Bg4 2. Be2 Bxe2 3. Nxe2 dxc4 4. O-O Nbd7 5. Qa4 Qc8 6. Bf4 a6 7. Rc1 b5 8. Qa5 g5 9. Bg3 Nb8 10. a4 Nc6 11. Qd2 Rg6 12. axb5 axb5 13. Nbc3 Rxa1 14. Rxa1 b4 15. Nb5 Nd5 16. Qc2 Nd8 17. Na7 Qd7 18. Qxc4 Rb6 19. Nc1 Bg7 20. h3 Nf4 21. Nb3 h6 22. Bxf4 gxf4 23. d5 Bxb2 24. Nc5 Qf5 25. Re1 Rg6 26. Nd3 Bc3 27. Re4 f3 28. g4 Kf8 29. Nc6 Nxc6 30. dxc6 Qc8 31. c7 Rd6 32. Rf4 f6 33. Rxf3 Kg7 34. Re3 e6 35. Qc5 Rd7 36. Nf4 e5 37. Rd3 Bd4 38. Ne6+ Kf7 39. Qc4 Ke7 40. Kh2 b3 41. Rxb3 Bxf2 42. Rb8 Rxc7 43. Qxc7+ Qxc7 44. Nxc7 Bc5 45. Rh8 Kd6 46. Ne8+ Ke7 47. Ng7 e4 48. Nf5+ Kf7 49. Kg2 Ke6 50. Nxh6 Ke5 51. Kg3 Kd4 52. Nf5+ Kd3 53. h4 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "r1bqk2r/pppnppbp/3p1np1/8/P2PP3/2N1B3/1PP2PPP/R2QKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Qe2 O-O 2. O-O-O c6 3. g4 Qa5 4. g5 Nh5 5. Qd2 b5 6. axb5 Qa1+ 7. Nb1 Bb7 8. bxc6 Bxc6 9. f3 Rfc8 10. Qb4 Ba4 11. Bd3 Nc5 12. Bc4 Na6 13. Qc3 Rab8 14. b3 Qa2 15. Ne2 Nb4 16. Nd2 d5 17. exd5 Nxd5 18. Bxd5 Rxc3 19. Nxc3 Qa1+ 20. Ndb1 Bb5 21. Be4 Ba6 22. Rd2 e6 23. Na4 Bb5 24. Nc5 a5 25. Re1 a4 26. c4 Be8 27. Ree2 axb3 28. Rb2 Ba4 29. Red2 Rb4 30. Bd3 Bf8 31. Rd1 Bd6 32. Na6 Rb7 33. Nc5 Rb8 34. Rdd2 Ng7 35. Ne4 Nf5 36. Nxd6 Nxe3 37. Re2 Nf5 38. Nxf5 gxf5 39. Red2 Bc6 40. Bc2 Bxf3 41. Rxb3 Rxb3 42. Bxb3 f4 43. d5 Be4 44. Bc2 Bxc2 45. Rxc2 Qa5 46. dxe6 f3 47. exf7+ Kf8 48. Kb2 Qb6+ 49. Ka2 Qa7+ 50. Kb2 Qb8+ 51. Ka1 Qb3 52. Rf2 Qe3 53. Rc2 f2 54. Nd2 Qxd2 55. Rxd2 f1=Q+ 56. Kb2 Qxc4 57. Rc2 Qd4+ 58. Kb3 Qd3+ 59. Rc3 Qb5+ 60. Kc2 Qe2+ 61. Kb3 Qxh2 62. Rc5 Qf4 63. Kc3 Qe4 64. Kb3 Qd4 65. Rb5 Kxf7 66. Rf5+ Kg6 67. Rb5 Kh5 68. Ra5 Qd3+ 69. Kb4 Qd2+ 70. Ka4 Qa2+ 71. Kb5 Qxa5+ 72. Kxa5 Kxg5 73. Kb5 h5 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "r1bqkbnr/pp1ppp1p/2B3p1/8/2p1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "FIFTY_MOVES"]
+
+1... bxc6 2. d3 cxd3 3. cxd3 Nf6 4. Nf3 Bg7 5. O-O O-O 6. Qc2 d6 7. Qxc6 Bg4 8. Nbd2 Qa5 9. h3 Rfc8 10. Qb7 Bd7 11. Nc4 Qb5 12. Qxb5 Bxb5 13. e5 dxe5 14. Nfxe5 Nd5 15. a4 Ba6 16. Rd1 Rab8 17. Ra3 Rb7 18. Ng4 Bd4 19. Nge5 Bc5 20. Ra1 f6 21. Nf3 Rb3 22. Ne1 e5 23. a5 Bd4 24. Nf3 Nb4 25. Nxd4 exd4 26. Ra3 Rxa3 27. bxa3 Nxd3 28. Rxd3 Rxc4 29. Rd1 Rc2 30. Bf4 d3 31. Rb1 Kf7 32. Rc1 g5 33. Rxc2 dxc2 34. Bc1 Ke6 35. f4 gxf4 36. Bxf4 Kd5 37. Kf2 Kc4 38. Bc1 Kb3 39. h4 f5 40. Ke3 Ka2 41. g3 Kb1 42. Kd2 Bb5 43. a4 Bc6 44. Ba3 Bxa4 45. Bc1 Bb5 46. Ba3 h5 47. Bc1 Be8 48. Ba3 Bf7 49. Bc1 Bd5 50. Ba3 Be4 51. Bc1 Bb7 52. Ba3 Bd5 53. Bc1 Bf7 54. Ba3 Bb3 55. Bc1 Bc4 56. Ba3 Ba6 57. Bc1 Bb5 58. Ba3 Ba4 59. Bc1 Bc6 60. Ba3 Be8 61. Bc1 Bd7 62. Ba3 Be6 63. Bc1 Bb3 64. Ba3 Bc4 65. Bc1 Be2 66. Ba3 Bg4 67. Bc1 Bf3 68. Ba3 Bb7 69. Bc1 Ba6 70. Ba3 Bf1 71. Ke1 Bh3 72. Kd2 Ka2 73. Bc1 Kb1 74. Ba3 Bg2 75. Bc1 Be4 76. Ba3 Bc6 77. Bc1 Bg2 78. Ba3 Ba8 79. Bc1 Bh1 80. Ba3 Bf3 81. Ke3 Bg4 82. Kd2 Bh3 83. Bc1 Bf1 84. Ba3 a6 85. Ke1 Bg2 86. Kd2 Be4 87. Bc1 Ba8 88. Ba3 Bb7 89. Bc1 Be4 90. Ba3 Bf3 91. Ke3 Bb7 92. Kd2 Bc8 93. Bc1 Be6 94. Ba3 Bf7 95. Bc1 Bg6 96. Ba3 Be8 97. Bc1 Ba4 98. Ba3 Bc6 99. Bc1 Be8 100. Ba3 Bb5 101. Bc1 Bf1 102. Ba3 Bh3 103. Bc1 Bg4 104. Ba3 Bd1 105. Bc1 Be2 106. Ba3 Bg4 107. Bc1 Bh3 108. Ba3 Bg2 109. Bc1 Bh1 110. Ba3 Ba8 111. Bc1 Bf3 112. Ba3 Bd5 113. Bc1 Bb3 114. Ba3 Be6 115. Bc1 Bg8 116. Ba3 Bc4 117. Bc1 Bb5 118. Ba3 Ba4 119. Bc1 Bc6 120. Ba3 Bd7 121. Bc1 Bc8 122. Ba3 Ka2 123. Bc1 Kb3 124. Ke3 Be6 125. Ke2 Bc4+ 126. Ke3 Bb5 127. Kd4 Bc4 128. Ke3 Kc3 129. Ba3 Bb5 130. Bc1 Kb4 131. Bd2+ Kb3 132. Bc1 Bc6 133. Kf4 Ka2 134. Kg5 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqkbr1/pp2pppp/2p2n2/8/N1pP4/5N2/PP2PPPP/R1BQKB1R w KQq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nc3 b5 2. e4 Bg4 3. Be2 b4 4. Na4 Nxe4 5. O-O e6 6. Re1 Nf6 7. Bf4 g5 8. Bg3 h5 9. Rc1 h4 10. Be5 Nbd7 11. Rxc4 Rc8 12. Qc1 h3 13. Rxc6 Rxc6 14. Qxc6 Nd5 15. Nc5 Bxc5 16. dxc5 Ne7 17. Qa4 Bxf3 18. Bxf3 g4 19. Bb7 Rg5 20. Bd6 Nc8 21. Bxc8 Qxc8 22. c6 a5 23. cxd7+ Qxd7 24. Qxd7+ Kxd7 25. Rd1 Kc6 26. Kf1 Rd5 27. Rxd5 Kxd5 28. Be7 Kc4 29. gxh3 gxh3 30. Ke2 Kd4 31. Bf6+ e5 32. f4 Ke4 33. Bxe5 a4 34. b3 axb3 35. axb3 f6 36. Bxf6 Kxf4 37. Be7 Ke4 38. Bxb4 Kf4 39. Bc3 Ke4 40. b4 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "r1bqkb1r/pppp1ppp/n3pn2/8/3P4/1PP2N2/P3PPPP/RNBQKB1R b KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1... Be7 2. e3 O-O 3. Bd3 c5 4. O-O d5 5. Qe2 Nb8 6. Nbd2 Nc6 7. Bb2 a5 8. c4 cxd4 9. Nxd4 Bd7 10. a4 Nb4 11. Bb1 Re8 12. N4f3 Qc7 13. Rc1 Rac8 14. cxd5 Qxc1+ 15. Bxc1 Rxc1+ 16. Nf1 Rec8 17. Qb2 R1c5 18. dxe6 Bxe6 19. h3 Bd6 20. Nd4 Be5 21. Ng3 R5c7 22. Nge2 Rc5 23. f4 Bb8 24. e4 Nd7 25. f5 Bd5 26. exd5 Nf6 27. d6 Bxd6 28. Nf3 Re8 29. Nc3 Rcc8 30. Qd2 Rcd8 31. Qg5 Bb8 32. Qh4 Ba7+ 33. Kh2 Bb8+ 34. Kh1 Re3 35. Be4 Rxc3 36. Bxb7 h6 37. Rb1 Nc2 38. Qf2 Nh5 39. Kg1 Ng3 40. Qb6 Bc7 41. Qa6 Ne3 42. f6 Rc2 43. Ne1 Rcd2 44. Bf3 Nef5 45. fxg7 R2d6 46. Qc4 Rc8 47. Nd3 Bb6+ 48. Kh2 Rxc4 49. bxc4 Be3 50. Ne5 Bf4 51. c5 Rd2 52. Nc4 Rc2 53. Bd5 Ne2+ 54. g3 Nexg3+ 55. Kg1 Ne2+ 56. Kf2 Nc3+ 57. Kf3 Nxd5 58. Ke4 Rxc4+ 59. Kxd5 Rxa4 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "r2qkbnr/ppp1nppp/4p3/3p4/2PP2bN/2N5/PP2PPPP/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "THREEFOLD_REPETITION"]
+
+1. h3 Bh5 2. g4 Nc6 3. cxd5 exd5 4. Qb3 Bb4 5. Nf5 Bg6 6. Nxg7+ Kf8 7. Nf5 a5 8. Qd1 Bxf5 9. gxf5 Nf6 10. a3 Bxc3+ 11. bxc3 Ne4 12. Qb3 Qh4 13. Qxb7 Qxf2+ 14. Kd1 Nxd4 15. Qxa8+ Kg7 16. f6+ Kg6 17. Qxh8 Nxc3+ 18. Kd2 Ne4+ 19. Kd3 Nc5+ 20. Kc3 Na4+ 21. Kd3 Nc5+ 22. Kc3 Na4+ 23. Kd3 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "rnbqkbnr/2pp1ppp/p3p3/1p6/2P5/P4NP1/1P1PPPBP/RNBQK2R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "FIFTY_MOVES"]
+
+1. d3 bxc4 2. Nd4 Ra7 3. dxc4 Bb7 4. Nf3 Nf6 5. O-O d6 6. Nc3 Be7 7. e4 Nbd7 8. Ne1 Qa8 9. Qe2 O-O 10. Nd3 Nb6 11. b3 Nfd7 12. Bb2 Bf6 13. Qc2 Qb8 14. Rad1 c5 15. Nf4 Ba8 16. Bc1 Nc8 17. Nh5 Be5 18. Ne2 g6 19. Nhf4 Rb7 20. b4 Ncb6 21. Nd3 Rc8 22. Nxe5 Nxe5 23. b5 Nexc4 24. a4 axb5 25. axb5 Qa7 26. Nc3 Qa5 27. Bf4 Ra7 28. Bxd6 Na3 29. Qc1 Nd7 30. Qb2 Nc4 31. Qb3 Ndb6 32. Bf4 Qb4 33. Qc2 Ra3 34. Rd3 Qb2 35. Rc1 Qxc2 36. Rxc2 f6 37. Bf1 Kf7 38. Rd1 e5 39. Bc1 Ra1 40. f3 Na3 41. Rcd2 Ke7 42. Kf2 Rc7 43. g4 Bb7 44. h4 Nac4 45. Rd3 Ke6 46. g5 f5 47. exf5+ gxf5 48. h5 Rc8 49. Bh3 Rxc1 50. Rxc1 Nb2 51. Re3 N6c4 52. Ne4 Nxe3 53. Kxe3 c4 54. Ng3 Rf8 55. Bxf5+ Rxf5 56. Nxf5 Kxf5 57. g6 Kf6 58. gxh7 Kg7 59. Kd2 Kxh7 60. Rc2 c3+ 61. Kxc3 Nd1+ 62. Kd2 Bxf3 63. Rc7+ Kh6 64. b6 Kxh5 65. Rf7 Nb2 66. Rxf3 Nc4+ 67. Kd3 Nxb6 68. Ke4 Kg6 69. Kxe5 Nd7+ 70. Ke6 Nc5+ 71. Kd6 Nb7+ 72. Ke5 Nd8 73. Rg3+ Kf7 74. Kd5 Kf6 75. Rg2 Nf7 76. Rf2+ Ke7 77. Rf4 Nd6 78. Rh4 Ne8 79. Ke5 Nf6 80. Kf5 Nd5 81. Rh6 Ne3+ 82. Kf4 Nc4 83. Ke4 Nd6+ 84. Kd5 Ne8 85. Ke5 Kd7 86. Ra6 Nc7 87. Rb6 Ke7 88. Rb3 Kd7 89. Rb7 Kc6 90. Rb2 Nb5 91. Rc2+ Kd7 92. Rc1 Nc7 93. Rc4 Nb5 94. Rc5 Nc7 95. Rc3 Nb5 96. Rc2 Nc7 97. Rc5 Na6 98. Rb5 Kc6 99. Rb3 Nc7 100. Rc3+ Kd7 101. Ra3 Kc6 102. Ra1 Nb5 103. Rc1+ Kd7 104. Ke4 Kd6 105. Rc2 Na7 106. Rb2 Kc5 107. Rg2 Nc6 108. Rc2+ Kd6 109. Ra2 Kc5 110. Ra1 Kd6 111. Rf1 Kc5 112. Rb1 Nb4 113. Rc1+ Kd6 114. Rc3 Na6 115. Rd3+ Kc7 116. Rg3 Nc5+ 117. Ke5 Nb7 118. Ra3 Nc5 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbqkb1r/ppp1pp1p/8/3n2p1/8/P1N3P1/1P1PPP1P/R1BQKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bg2 Nxc3 2. bxc3 Bg7 3. d4 c5 4. Bxg5 cxd4 5. cxd4 Bxd4 6. Rc1 Nc6 7. Bxc6+ bxc6 8. Nf3 Bb2 9. Qxd8+ Kxd8 10. Rxc6 Bxa3 11. O-O a5 12. Ne5 f6 13. Rxf6 exf6 14. Bxf6+ Kc7 15. Bxh8 Bh3 16. Ra1 Bb2 17. Rb1 Rb8 18. Bf6 Bf5 19. Rd1 a4 20. g4 Be6 21. f4 a3 22. f5 Bb3 23. Rd7+ Kc8 24. Rd8+ Kb7 25. Rd7+ Ka6 26. Nc6 Rg8 27. Nb4+ Ka5 28. Nc6+ Kb6 29. Ne5 Ka6 30. Nd3 Bxf6 31. Nc5+ Kb5 32. Nxb3 Rxg4+ 33. Kh1 a2 34. Rd2 Ra4 35. Rd1 Kc4 36. Na1 Rb4 37. Nc2 Rb2 38. Rc1 Bc3 39. Na3+ Kb4 40. f6 Bxf6 41. Kg2 Kxa3 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "r1bqkb1r/p2ppppp/1pn2n2/8/4P3/8/PPP1NPPP/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nbc3 Ba6 2. Nd4 Bxf1 3. Rxf1 e6 4. Nxc6 dxc6 5. Qe2 b5 6. Bg5 Be7 7. Bxf6 Bxf6 8. e5 Be7 9. f4 O-O 10. Ne4 Qa5+ 11. Kf2 Rfd8 12. a3 Rd5 13. g3 Rad8 14. c3 Qa4 15. Kg2 c5 16. Rf2 Qa6 17. Qg4 b4 18. f5 exf5 19. Qxf5 Rf8 20. h4 Qb7 21. Qf3 Qd7 22. Nd6 Rxe5 23. Nxf7 Re6 24. Rd1 Qc8 25. Rd8 Qxd8 26. Nxd8 Rxf3 27. Nxe6 Rxf2+ 28. Kxf2 bxa3 29. bxa3 c4 30. Ke3 Kf7 31. Nf4 Bxa3 32. Kd4 Kf6 33. Nd5+ Ke6 34. Kxc4 Kf5 35. Kb5 Bd6 36. Nf4 Kg4 37. Ne2 Be5 38. Kc5 a5 39. c4 Kf3 40. Nf4 Kxg3 41. Nd3 Bb8 42. h5 Kh4 43. Kb5 Kxh5 44. Kxa5 g5 45. Ka6 Kg4 46. c5 h5 47. Kb7 Bh2 48. c6 h4 49. Nf2+ Kf3 50. Nh1 Kg2 51. Kc8 Kxh1 52. Kd7 Kg2 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1/2-1/2"]
+[FEN "r1bqkbnr/pp2p1pp/2n2p2/2PpP3/8/7N/PPP2PPP/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "THREEFOLD_REPETITION"]
+
+1. Bb5 fxe5 2. Qh5+ g6 3. Qxe5 Nf6 4. Ng5 Qd7 5. Qg3 Bg7 6. O-O h6 7. Nf3 g5 8. Ne5 Qe6 9. Qe3 O-O 10. Nxc6 bxc6 11. Qxe6+ Bxe6 12. Bxc6 Rac8 13. Bb5 Rxc5 14. Ba4 Ne4 15. Bb3 Bd4 16. Be3 Bxe3 17. fxe3 Rxf1+ 18. Kxf1 Kf7 19. Na3 Kf6 20. Rd1 Ke5 21. c3 a5 22. Nc2 Bd7 23. Ne1 Bb5+ 24. Kg1 a4 25. Nf3+ Kd6 26. Bc2 Nf6 27. a3 Ng4 28. Re1 Ne5 29. Nxe5 Kxe5 30. Kf2 Be8 31. Kg3 Rc8 32. Re2 Rb8 33. Bb1 Rb6 34. Rf2 Bg6 35. Bxg6 Rxg6 36. Rf7 Re6 37. Kf2 h5 38. Ke2 Rb6 39. Rxe7+ Kf5 40. Rf7+ Ke4 41. Re7+ Kf5 42. Rf7+ Ke4 43. Re7+ 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbqkb1r/pp3ppp/2p1p3/3p4/2PPn3/1QN2N2/PP2PPPP/R1B1KB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bf4 Bd6 2. Bxd6 Nxd6 3. c5 Ne4 4. e3 Ng5 5. Nxg5 Qxg5 6. h4 Qe7 7. O-O-O O-O 8. Bd3 e5 9. f3 b6 10. cxb6 exd4 11. exd4 axb6 12. Qxb6 Be6 13. Kb1 Nd7 14. Qb3 Rfb8 15. Qc2 h6 16. h5 Qb4 17. Ka1 c5 18. Ne2 c4 19. Bh7+ Kh8 20. g4 Nb6 21. Nc3 Na4 22. Rc1 Qb6 23. Rh2 Qc6 24. Rb1 Nxc3 25. bxc3 Qd6 26. Rxb8+ Qxb8 27. Rf2 Qf4 28. Bf5 Bxf5 29. gxf5 f6 30. Rf1 Qe3 31. Kb2 Rb8+ 32. Ka1 Kh7 33. Rb1 Re8 34. Rf1 Qg5 35. Rh1 Qg3 36. Qd1 Re3 37. Rg1 Qh2 38. Qb1 Re8 39. Rh1 Qd2 40. Qc1 Qe2 41. f4 Rb8 42. Qa3 Qg2 43. Rc1 Qh2 44. Rb1 Re8 45. Qc1 Qxh5 46. a4 Qxf5 47. a5 h5 48. Rb7 h4 49. Qd1 Kh6 50. Qd2 Qd3 51. Qc1 Ra8 52. Rb5 h3 53. Qe1 Qf3 54. Qh4+ Qh5 55. Qxh5+ Kxh5 56. Rb2 Rxa5+ 57. Kb1 Kg4 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "r1bqkbnr/p1p2ppp/np2p3/3pP3/3P4/8/PPP1NPPP/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Ng3 Nb8 2. Bd3 c5 3. c3 g6 4. O-O Ne7 5. Bg5 Nd7 6. Na3 Bg7 7. Nh5 gxh5 8. Nb5 cxd4 9. Nd6+ Kf8 10. f4 f6 11. Qxh5 Ng6 12. cxd4 Kg8 13. Bh4 Ndf8 14. Rac1 a6 15. f5 exf5 16. Bxf5 Bxf5 17. Nxf5 Nxh4 18. exf6 Nfg6 19. fxg7 Nxf5 20. gxh8=Q+ Kxh8 21. Qxf5 b5 22. Qf7 Qg8 23. Rc7 Qxf7 24. Rfxf7 Nf8 25. h4 Rd8 26. h5 Kg8 27. Rg7+ Kh8 28. h6 b4 29. g4 Re8 30. Rge7 Ra8 31. Kg2 Kg8 32. g5 Rb8 33. Kh3 Kh8 34. Kg4 Kg8 35. Kf5 Rd8 36. Rg7+ Kh8 37. Kf6 Rb8 38. Rce7 Ra8 39. Kf7 Ng6 40. Re8+ 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "rnbqkb1r/pppp1ppp/4pn2/2P5/3P4/6P1/PP1BPP1P/RN1QKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "INSUFFICIENT_MATERIAL"]
+
+1. Bg2 d6 2. cxd6 cxd6 3. Nf3 Be7 4. Nc3 d5 5. O-O O-O 6. Bf4 Qb6 7. Na4 Qb4 8. a3 Qb5 9. Qc2 Bd7 10. Nc5 Rc8 11. a4 Qa5 12. Bd2 Qc7 13. Qb1 Bxc5 14. Rc1 Nc6 15. Rxc5 Qd8 16. Rc1 Ne4 17. Bf4 Qb6 18. Qd3 Be8 19. Qb5 Na5 20. Rxc8 Rxc8 21. Qxb6 axb6 22. b4 Nc4 23. Ne5 Nxe5 24. dxe5 Nc3 25. Kf1 Nxa4 26. Rc1 Rc6 27. Be3 Kf8 28. h4 Ke7 29. g4 f6 30. exf6+ gxf6 31. f4 Rxc1+ 32. Bxc1 Bc6 33. e3 Kf7 34. Kf2 Bb5 35. Ke1 Bc4 36. Kd2 e5 37. g5 h6 38. gxh6 e4 39. Bh3 Kg6 40. Bd7 b5 41. Ke1 Kxh6 42. Kf2 Kh5 43. Kg3 Nc3 44. Bg4+ Kg6 45. Bd2 Nb1 46. Be1 f5 47. h5+ Kf6 48. Bh3 Bd3 49. h6 Kg6 50. Bxf5+ Kxh6 51. Bc8 Kh5 52. Bxb7 Bc4 53. Bc6 Kg6 54. Bd7 Kf6 55. Bg4 Bd3 56. Kg2 Bc4 57. Bh4+ Kg7 58. f5 Na3 59. f6+ Kf8 60. Bd1 Nb1 61. Bh5 d4 62. exd4 Nc3 63. Kf2 Nd5 64. Bg5 Nxb4 65. Ke3 Bd5 66. Bg6 Nc2+ 67. Kf4 Bf7 68. Bxe4 Nxd4 69. Ke5 Nb3 70. Kd6 Na5 71. Kc5 Be6 72. Kxb5 Nc4 73. Kc5 Kf7 74. Bf3 Kg6 75. Bd5 Kxg5 76. Bxe6 Kxf6 77. Bxc4 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1/2-1/2"]
+[FEN "rnbqk2r/1pp1bppp/p3pn2/3p4/2PP4/4PNP1/PP3P1P/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. Bg2 O-O 2. O-O c5 3. b3 cxd4 4. exd4 b5 5. Ne5 Bb7 6. Nc3 Nbd7 7. Bf4 Re8 8. Rc1 h6 9. Re1 Ba3 10. Rc2 Rc8 11. Nxd7 Qxd7 12. c5 Bb4 13. Re3 Bc6 14. Be5 Qe7 15. Rf3 Ne4 16. Nxe4 dxe4 17. Re3 Qb7 18. Qe2 f5 19. f3 exf3 20. Bxf3 Bxf3 21. Qxf3 Qxf3 22. Rxf3 Red8 23. g4 fxg4 24. Rg3 h5 25. h3 Be1 26. Rgg2 Kf7 27. hxg4 h4 28. Kh2 Bg3+ 29. Rxg3 hxg3+ 30. Kxg3 Rc6 31. Kf4 Rh8 32. Rf2 Kg6 33. Bd6 Rh1 34. Re2 Rf1+ 35. Ke5 Kf7 36. d5 exd5 37. Kxd5 Rc8 38. Re7+ Kf6 39. g5+ Kg6 40. Ke6 Rc1 41. b4 a5 42. Kd7 Ra8 43. a3 axb4 44. axb4 Ra6 45. Kc7 Ra7+ 46. Kc6 Rxe7 47. Bxe7 Rb1 48. Kxb5 Kf7 49. Bd6 Ke6 50. Bf4 Rf1 51. Bd2 Rf2 52. Bc3 Kd5 53. Bxg7 Re2 54. Bf8 Re8 55. Bd6 Rg8 56. Bf4 Rg6 57. Bb8 Rxg5 58. c6 Rg6 59. c7 Rc6 60. Ka5 Ke6 61. b5 Rc1 62. Ka6 Kd7 63. Kb7 Rc4 64. Ka7 Kc8 65. Ka6 Ra4+ 66. Kb6 Ra1 67. Kc6 Rc1+ 68. Kb6 Ra1 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnb1kb1r/ppq2ppp/4pn2/2pp4/2PP2P1/2N2N2/PP2PP1P/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. g5 Ne4 2. cxd5 Nxc3 3. bxc3 exd5 4. Bg2 cxd4 5. Qxd4 Nc6 6. Qxd5 Bd6 7. Bd2 Ne7 8. Qe4 Bf5 9. Qe3 O-O 10. Nd4 Rad8 11. h4 Ng6 12. Qf3 Bc8 13. h5 Ne5 14. Qd5 Rfe8 15. Qb3 b6 16. Rd1 Ba6 17. Kf1 Bc5 18. Rh4 Bc4 19. Qa4 f6 20. gxf6 gxf6 21. Be4 Kh8 22. Bf4 b5 23. Qc2 a5 24. Rd2 Rg8 25. h6 a4 26. Nf3 Nxf3 27. Bxf3 Rxd2 28. Qxd2 Qf7 29. Rh5 Be7 30. Bg3 a3 31. Qe3 Bxa2 32. Rxb5 Bc4 33. Ra5 a2 34. Ra7 Rc8 35. Bh4 Qe6 36. Qxe6 Bxe6 37. Kg2 Rg8+ 38. Kh1 Bc4 39. Bg3 Rd8 40. e3 Kg8 41. Kg2 Bd6 42. Bg4 Kf8 43. Bf3 Bxg3 44. Kxg3 Rd6 45. Ra8+ Ke7 46. Ra7+ Kd8 47. Ra8+ Kc7 48. Ra4 Ra6 49. Rxc4+ Kb6 50. Rc6+ Kb5 51. Rc8 Ra5 52. Rb8+ Kc4 53. Rc8+ Kb3 54. Bd5+ Rxd5 55. Ra8 Rd1 56. Kf4 a1=Q 57. Rxa1 Rxa1 58. Kf5 Ra6 59. e4 Kxc3 60. e5 fxe5 61. Kxe5 Kd3 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rn1qkb1r/pbpp1ppp/1p3n2/4p3/2PP4/P4N2/1P1QPPPP/RNB1KB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. dxe5 Ne4 2. Qc2 d6 3. Nc3 Nxc3 4. Qxc3 Be7 5. exd6 Bf6 6. Qe3+ Kf8 7. Bd2 cxd6 8. Rd1 Nd7 9. Bc3 h5 10. Nd4 Ne5 11. Qf4 Nxc4 12. e3 Na5 13. Be2 Kg8 14. Nb5 Bxc3+ 15. bxc3 Qc8 16. c4 Bxg2 17. Rg1 Bc6 18. Nxd6 Qf8 19. Qf6 Rh7 20. Bd3 Rh8 21. Nf5 Rh7 22. Nh6+ Rxh6 23. Qxh6 g6 24. Qxh5 Qg7 25. Bxg6 Kf8 26. Rg5 Be8 27. Be4 f6 28. Rxg7 Bxh5 29. Rdd7 Rd8 30. Bd5 Rxd7 31. Rxd7 Nb3 32. Rxa7 Nc5 33. Kd2 Bg6 34. h4 Be8 35. Kc3 Na4+ 36. Kb4 Nb2 37. Ra8 Ke7 38. Rxe8+ Kxe8 39. Kb5 Nd3 40. Kxb6 Nb2 41. h5 Kf8 42. h6 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "r1bqkbr1/1ppp1ppp/p1n2n2/4p3/B3P3/P4N2/1PPP1PPP/RNBQK2R w KQq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. d4 Nxe4 2. Qe2 f5 3. O-O exd4 4. Nbd2 Qe7 5. Re1 d5 6. Nxd4 Bd7 7. Nxc6 bxc6 8. c4 g5 9. Nb3 g4 10. Bf4 Rg6 11. Rad1 Bh6 12. Bxc7 Kf8 13. Ba5 Rb8 14. cxd5 cxd5 15. Rxd5 Be6 16. Rd3 Bf4 17. g3 Bg5 18. Nd4 Bc4 19. Nxf5 Qe5 20. Rd8+ Bxd8 21. Qxc4 Qxf5 22. Rxe4 Qxa5 23. Re8+ Kg7 24. Bc2 Rbb6 25. Rxd8 Rbf6 26. Rd7+ Kh6 27. Qd4 Qe1+ 28. Kg2 Qe2 29. Qa7 Kg5 30. Rxh7 Qe5 31. h4+ gxh3+ 32. Rxh3 Rf5 33. f4+ Rxf4 34. gxf4+ Kxf4+ 35. Kf2 Rg7 36. Rf3+ Kg5 37. Qxg7+ Qxg7 38. Rg3+ Kf6 39. Rxg7 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbqkbr1/pp2pppp/2p2n2/8/N1pP4/5N2/PP2PPPP/R1BQKB1R w KQq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nc3 Bf5 2. e4 Nxe4 3. Bxc4 e6 4. O-O Nxc3 5. bxc3 Nd7 6. Bd3 g6 7. Re1 Qc7 8. a4 O-O-O 9. a5 Bd6 10. a6 b6 11. h3 Rge8 12. Bc4 h5 13. Bb3 Kb8 14. Qe2 Rc8 15. Bb2 Bf4 16. c4 g5 17. c5 Rg8 18. g3 g4 19. Nh4 Bxg3 20. cxb6 axb6 21. Nxf5 Bxf2+ 22. Kxf2 gxh3 23. Qf1 Qf4+ 24. Ke2 Rg2+ 25. Qxg2 hxg2 26. Ne7 Rc7 27. Ba3 Ka7 28. Rad1 h4 29. Bc1 Qg3 30. Be3 Nf6 31. Rd3 Rxe7 32. Bg1 Qg4+ 33. Kd2 Ne4+ 34. Kc1 Qf4+ 35. Kb1 Qf1 36. Red1 Nf2 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqkb1r/ppp2p1p/3p2p1/8/2P1n3/5N2/PP1P1PPP/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bd3 Ng5 2. Nxg5 Qxg5 3. O-O Nc6 4. Re1+ Kd8 5. Be4 Qg4 6. Bf3 Qxc4 7. d3 Qh4 8. Nc3 Ne5 9. d4 Ng4 10. Bf4 Qxf2+ 11. Kh1 c6 12. Ne4 f5 13. Nxd6 Bxd6 14. Bxd6 Re8 15. Rxe8+ Kxe8 16. Bxg4 Be6 17. Bf3 Rd8 18. Bc5 Kf7 19. Bxa7 Re8 20. a4 Bd5 21. Bxd5+ cxd5 22. b4 Re2 23. Qg1 Qf4 24. b5 Qd2 25. a5 Qb2 26. Rb1 Qa2 27. Re1 Qd2 28. Rxe2 Qxe2 29. Qc1 g5 30. h4 gxh4 31. a6 bxa6 32. b6 h3 33. Qc7+ Kg6 34. Qg3+ Kf7 35. b7 hxg2+ 36. Kh2 Qh5+ 37. Kxg2 Qe2+ 38. Kg1 Qd1+ 39. Kh2 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbqkbr1/pp2pppp/5n2/3p4/2PP2Q1/8/PP3PPP/RNB1KBNR w KQq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Qd1 Bg4 2. Be2 Bxe2 3. Qxe2 Qc8 4. c5 b6 5. Nf3 bxc5 6. Nc3 cxd4 7. Nxd4 e6 8. Be3 a6 9. Rc1 Qb7 10. O-O Nc6 11. Na4 Nxd4 12. Bxd4 Nd7 13. Qd3 Bd6 14. Qxh7 Ke7 15. Qh4+ f6 16. Qg4 Kf7 17. Rfe1 Rge8 18. Nc5 Nxc5 19. Bxc5 Bxc5 20. Rxc5 Rac8 21. b4 Rxc5 22. bxc5 Qb5 23. Rc1 Rc8 24. Qh5+ Kg8 25. h3 Qd7 26. Qe2 Rc6 27. Qg4 Qc8 28. Qd4 Qd7 29. f4 Rc7 30. Kh2 Rc6 31. Rc3 Qc7 32. h4 Qf7 33. Qa4 Qc7 34. h5 Kh7 35. Qd4 f5 36. Kg1 Qe7 37. Qf2 Qf6 38. Rc1 Kh6 39. Rb1 d4 40. Qc2 Qe7 41. Rc1 Qc7 42. Qf2 e5 43. Re1 e4 44. Qxd4 Rxc5 45. Qf2 Rc3 46. Re3 Rxe3 47. Qxe3 Qd6 48. Kf2 Kxh5 49. Qh3+ Kg6 50. Qg3+ Kf7 51. Qb3+ Qe6 52. Qc2 Qb6+ 53. Ke2 Kg6 54. Qc3 Qb8 55. Qa3 Qxf4 56. Qxa6+ Kg5 57. Qb7 Qe5 58. a4 g6 59. Qb3 f4 60. Qb5 Kf6 61. Qb6+ Kf5 62. Qb3 Qd6 63. Qc4 e3 64. Qd3+ Qxd3+ 65. Kxd3 Ke5 66. a5 Kd6 67. a6 Kc6 68. a7 Kb7 69. a8=Q+ Kxa8 70. Ke2 g5 71. Ke1 Kb7 72. Kf1 Kb6 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "r1bqk2r/1ppp1ppp/p1n2n2/2b1p3/B3P3/1P3N2/P1PP1PPP/RNBQK2R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bxc6 bxc6 2. O-O O-O 3. d3 d6 4. Be3 Bxe3 5. fxe3 h6 6. Nc3 Re8 7. Qe1 Qe7 8. Nh4 d5 9. Qg3 Kh8 10. Rf3 Nh5 11. Qf2 Be6 12. Rf1 Kh7 13. Nf5 Qd8 14. h3 g6 15. Ng3 Ng7 16. Rf6 a5 17. d4 exd4 18. exd4 Qe7 19. e5 Qa3 20. Na4 Qxa2 21. Nc5 a4 22. Nxe6 fxe6 23. Rxg6 Rf8 24. Rf6 Rxf6 25. exf6 Rf8 26. Qe2 axb3 27. Qd3+ Nf5 28. Nxf5 Qxc2 29. Qg3 Rg8 30. f7 Rxg3 31. Nxg3 b2 32. f8=Q b1=Q 33. Qe7+ Kh8 34. Qd8+ Kh7 35. Qxc7+ Kh8 36. Qd8+ Kh7 37. Qe7+ Kh8 38. Qf8+ Kh7 39. Qf7+ Kh8 40. Rxb1 Qxb1+ 41. Kh2 Qd1 42. Qxe6 Qxd4 43. Qxh6+ Kg8 44. Qxc6 Kf7 45. Qd7+ Kf6 46. Qg7+ Kxg7 47. Nf5+ Kf6 48. Nxd4 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqk1nr/ppp1bppp/4p3/3p4/2PP4/2N2N2/PP2PPPP/1RBQKB1R w Kkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. e4 dxe4 2. Nxe4 Nf6 3. Bd3 Nc6 4. Bc2 Nxe4 5. Bxe4 O-O 6. O-O a5 7. Re1 h6 8. Be3 Nb4 9. Ra1 f5 10. Bb1 Bf6 11. a3 Nc6 12. Ba2 f4 13. Bxf4 Bxd4 14. Nxd4 Qxd4 15. Bg3 Qxb2 16. Re2 Qxa3 17. Bxc7 Rf7 18. Bd6 Qc3 19. Rc1 Qf6 20. Qe1 a4 21. c5 Bd7 22. Rd2 Bc8 23. Rcd1 a3 24. Qe3 Qg5 25. f4 Qh5 26. Qb3 Rf5 27. h3 Qf7 28. g4 Rf6 29. Re2 g6 30. Re4 Ra6 31. Ra4 Rxa4 32. Qxa4 h5 33. gxh5 gxh5 34. Kh2 Kh8 35. Qa8 Qd7 36. Rg1 Rf7 37. Rg6 Kh7 38. Bxe6 Kxg6 39. Bxd7 Bxd7 40. Qxb7 a2 41. Qa6 Be6 42. Be5 Rf5 43. Qxc6 Rxe5 44. fxe5 a1=Q 45. Qxe6+ Kg7 46. Qe7+ Kg8 47. Kg3 Qe1+ 48. Kf4 Kh8 49. e6 h4 50. Kg5 Qg3+ 51. Kh6 Qe3+ 52. Kg6 Qd3+ 53. Kf7 Qh7+ 54. Kf6 Qh6+ 55. Kf5 Qh5+ 56. Qg5 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1/2-1/2"]
+[FEN "rnbqk1nr/pp3ppp/4p3/b1ppP3/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. dxc5 Ne7 2. Bd3 Nd7 3. Be3 Bxc3+ 4. bxc3 Qc7 5. O-O Nxc5 6. Bxc5 Qxc5 7. Ng5 h6 8. Qh5 O-O 9. Nh7 Rd8 10. Rae1 Nf5 11. Nf6+ gxf6 12. g4 fxe5 13. Rxe5 Qxc3 14. Rfe1 Rd6 15. gxf5 exf5 16. Re8+ Kg7 17. Kf1 Qb4 18. Qe2 Re6 19. Rxe6 Bxe6 20. Qe5+ Kg8 21. Re3 f4 22. Rf3 Rc8 23. a3 Qd2 24. Kg2 Kf8 25. Qd6+ Kg7 26. Rxf4 Rg8 27. Rf3 Kh8+ 28. Rg3 Qc3 29. Rxg8+ Kxg8 30. Qb8+ Kg7 31. Qxa7 Qf6 32. Qe3 Bf5 33. a4 h5 34. a5 Bxd3 35. cxd3 Kg6 36. h3 h4 37. Kh2 Kh7 38. d4 Kg6 39. Kg2 Qf5 40. Kh2 Qe4 41. Qc3 Kg7 42. Qe3 Qf5 43. Kg2 Kf6 44. Qf3 Qxf3+ 45. Kxf3 Kf5 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqkbr1/ppp2ppp/4pn2/8/2pP2P1/5N2/PP2PP1P/RNBQKB1R w KQq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. g5 Ne4 2. Bg2 Bb4+ 3. Bd2 Nxd2 4. Nbxd2 h6 5. g6 Bxd2+ 6. Qxd2 fxg6 7. Ne5 Nd7 8. Nxg6 Qf6 9. Be4 Rb8 10. Rg1 b5 11. O-O-O Bb7 12. d5 c3 13. Qe3 cxb2+ 14. Kb1 Kd8 15. Nf4 exd5 16. Bxd5 Bxd5 17. Nxd5 Qf5+ 18. Rd3 Re8 19. Qxa7 Rxe2 20. Qxc7+ Ke8 21. Rd1 Ra8 22. Qc6 Rd8 23. Ne3 Qh7 24. h3 h5 25. a3 h4 26. Qxb5 Kf8 27. Qb4+ Ke8 28. Qd6 Qe4 29. Qc7 g5 30. Nc4 Qg6 31. a4 Qf6 32. Nd6+ Ke7 33. Nb7 Ra8 34. Rxd7+ Kf8 35. Rd8+ Re8 36. Rxa8 Qf5+ 37. Qc2 Qxc2+ 38. Kxc2 Rxa8 39. Rd8+ Rxd8 40. Nxd8 Ke7 41. Nc6+ Kd6 42. Nd4 Kc7 43. Ne6+ Kb6 44. Nxg5 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "r1bqkb1r/pp1ppppp/5n2/8/3nP3/8/PPPQ1PPP/RNB1KB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Qxd4 d6 2. Bg5 e5 3. Bxf6 gxf6 4. Bb5+ Ke7 5. Qd3 Be6 6. Nc3 Bh6 7. O-O Rc8 8. Ba4 Rg8 9. Rad1 Bg4 10. Nb5 Bxd1 11. Rxd1 Rc6 12. Nxa7 Rb6 13. Nb5 Ra6 14. Bb3 Qd7 15. Qd5 Rg7 16. a4 Bg5 17. c4 Rc6 18. a5 Qe6 19. Qd3 Qd7 20. Ba4 Ra6 21. Qb3 Qd8 22. Nxd6 Rxd6 23. Qxb7+ Qd7 24. Qxd7+ Rxd7 25. Rxd7+ 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnq1kb1r/p1pp1ppp/bp2pn2/8/2PP4/1P3NP1/P3PP1P/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bg2 Bb7 2. O-O Be7 3. Nc3 O-O 4. d5 exd5 5. Nxd5 Nxd5 6. cxd5 Bf6 7. Nd4 Na6 8. e4 Re8 9. Be3 Nc5 10. Qc2 a5 11. Rac1 g6 12. a3 c6 13. b4 axb4 14. axb4 Na4 15. Qb3 Bxd4 16. Bxd4 Qb8 17. Rfe1 Qd8 18. Ra1 b5 19. Qe3 cxd5 20. Qh6 f6 21. exd5 Rc8 22. Qh4 g5 23. Qh5 Rxe1+ 24. Rxe1 Qf8 25. Qf3 Qd6 26. Qf5 Rf8 27. Re3 Ba8 28. h4 gxh4 29. Qg4+ Kh8 30. Qxh4 Kg8 31. Qg4+ Kh8 32. Qh5 Kg8 33. Be4 Qe7 34. Bxf6 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "r1bqkbnr/pp2p1pp/2n2p2/2PpP3/8/7N/PPP2PPP/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bb5 fxe5 2. Qh5+ g6 3. Qxe5 Nf6 4. Ng5 Bg7 5. O-O Qd7 6. Qe3 O-O 7. Nf3 Qc7 8. h3 Bf5 9. Nc3 Rad8 10. Bxc6 bxc6 11. a4 Rde8 12. Ne2 e5 13. c3 Nh5 14. g4 d4 15. Qd2 Bc8 16. Ng5 Nf6 17. Ng3 h6 18. N5e4 Nxe4 19. Nxe4 Rf3 20. Kg2 Ref8 21. Qe2 Qf7 22. Nd2 e4 23. cxd4 Ba6 24. Qxa6 Rxf2+ 25. Kh1 e3 26. Rxf2 Qxf2 27. Qf1 Qxf1+ 28. Nxf1 Rxf1+ 29. Kg2 e2 30. Bd2 Rxa1 31. Kf2 e1=B+ 32. Bxe1 Bxd4+ 33. Ke2 Bxb2 34. a5 Rxe1+ 35. Kxe1 Bc3+ 36. Kd1 Bxa5 37. Kc2 Kf7 38. Kb3 g5 39. Ka3 Ke6 40. Kb3 Kd5 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "r1bqkbnr/p1p2ppp/np2p3/3pP3/3P4/8/PPP1NPPP/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nf4 Nb8 2. c4 dxc4 3. Bxc4 Nc6 4. Be3 Bb4+ 5. Kf1 Nge7 6. a3 Bc5 7. Ne2 Nxe5 8. Bb3 Nf5 9. dxc5 Qf6 10. Bf4 O-O 11. Nbc3 Ba6 12. Bc2 Rad8 13. Qc1 Nd3 14. Bxd3 Rxd3 15. Ne4 Qd4 16. N4c3 Qxc5 17. Kg1 Bb7 18. Na2 Qd5 19. Qf1 Nh4 20. Nb4 Nf3+ 21. gxf3 Qxf3 22. Ng3 Rd4 23. Nc2 Rxf4 24. Ne3 f5 25. Qg2 Rd4 26. Qxf3 Bxf3 27. Ng2 f4 28. Nf1 Rfd8 29. h4 Rd1 30. Rxd1 Rxd1 31. Rh3 Be2 32. Nxf4 Bxf1 33. Re3 Bc4+ 34. Kh2 Kf7 35. Kg3 c5 36. Rc3 Bd5 37. Rd3 Rxd3+ 38. Nxd3 c4 39. Ne5+ Ke7 40. Kf4 Kd6 41. Nf7+ Kc5 42. Ke3 c3 43. bxc3 Kc4 44. Kd2 Kb3 45. Kd3 b5 46. Nd6 a5 47. Ke3 Bc4 48. Kd2 Kxa3 49. Kc2 a4 50. Ne8 Bd3+ 51. Kxd3 Kb2 52. Nxg7 a3 53. Nxe6 a2 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqk2r/ppp2ppp/4p3/3p4/1bPP2n1/6P1/PP2PPBP/RNBQ1KNR w kq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. e4 Nf6 2. e5 Ng8 3. cxd5 exd5 4. Qb3 Nc6 5. Bxd5 Nxd4 6. Bxf7+ Kf8 7. Qc4 Ne7 8. Bh5 Qd5 9. Qxd5 Nxd5 10. Nc3 Be6 11. Nge2 Bxc3 12. Nxc3 g6 13. Bd1 Re8 14. f3 Kg7 15. Kg2 h6 16. Bd2 c5 17. Ne4 b6 18. Re1 Rhf8 19. f4 Re7 20. Rc1 Rd8 21. a3 Rf8 22. Nd6 a5 23. h4 h5 24. Kf2 Nf5 25. Bf3 Nd4 26. Be4 a4 27. Bc3 Nxc3 28. bxc3 Nb3 29. Rcd1 c4 30. Bd5 Bg4 31. Bf3 Be6 32. Ke3 Rb8 33. Ne4 Bf5 34. Rd6 Nc5 35. Red1 Ne6 36. Rd7 Kf8 37. Nf6 Bd3 38. Rd6 Nc5 39. g4 hxg4 40. Bxg4 Bc2 41. Rh1 Ra8 42. Rh2 Bd3 43. h5 g5 44. h6 Rb8 45. e6 gxf4+ 46. Kxf4 Reb7 47. Ke5 Rc8 48. Nd5 Bh7 49. Rf2+ Kg8 50. e7 Nd3+ 51. Kd4 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1-0"]
+[FEN "rn1qkb1r/pbpp1ppp/1p3n2/4p3/2PP4/P4N2/1P1QPPPP/RNB1KB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. dxe5 Ne4 2. Qc2 f5 3. Nc3 Bc5 4. e3 Nxc3 5. Qxc3 a5 6. Qc2 Rf8 7. Bd2 Qe7 8. Bd3 Nc6 9. Bc3 g6 10. O-O O-O-O 11. Rfe1 Rde8 12. Rab1 f4 13. exf4 Rxf4 14. Be4 g5 15. h3 g4 16. hxg4 Rxg4 17. e6 dxe6 18. Bf5 Rf4 19. Rxe6 Rxf5 20. Rxe7 Nxe7 21. Re1 Ref8 22. b4 Bd6 23. Bg7 R8f7 24. Be5 Bxe5 25. Nxe5 Rg7 26. f3 Rfg5 27. bxa5 bxa5 28. Re2 Nc6 29. Ng4 Kb8 30. Re8+ Ka7 31. Qe4 R5g6 32. Ne3 Ne7 33. Qd4+ Ka6 34. Qc5 Nc8 35. Qb5+ Ka7 36. Qxa5+ Kb8 37. Qf5 Rd6 38. a4 Rdd7 39. a5 Ka7 40. Qc5+ Kb8 41. Qb4 Ka7 42. c5 Rg6 43. f4 Rf6 44. f5 Rdf7 45. Re6 c6 46. Rxf6 Rxf6 47. Qd4 Rf7 48. f6 Rf8 49. a6 Bxa6 50. Qd7+ Bb7 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1-0"]
+[FEN "r1bqkbr1/1ppp1ppp/p1n2n2/4p3/B3P3/P4N2/1PPP1PPP/RNBQK2R w KQq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. d3 d6 2. c4 g5 3. Bxg5 h6 4. Bxf6 Qxf6 5. Kf1 Bd7 6. Nc3 O-O-O 7. Rg1 Qe6 8. Bxc6 Bxc6 9. Nh4 Be8 10. Qf3 c6 11. h3 Bd7 12. Nf5 Kb8 13. b4 Qg6 14. Rd1 h5 15. b5 axb5 16. cxb5 d5 17. bxc6 Bxf5 18. c7+ Kxc7 19. Nb5+ Kb8 20. exf5 Qc6 21. a4 Qc2 22. Qe2 Qxa4 23. Rb1 f6 24. Qb2 Rc8 25. Ra1 Rc2 26. Qb1 Rxf2+ 27. Kxf2 Qf4+ 28. Ke2 Bc5 29. d4 Rg3 30. Qc2 Qe3+ 31. Kf1 Qg5 32. Re1 Bb6 33. Rh1 h4 34. Kg1 e4 35. Rh2 Re3 36. Rc1 Qg8 37. Kh1 Rg3 38. Ra1 Qd8 39. Kg1 Qe8 40. Qa4 Qxb5 41. Qxb5 Bxd4+ 42. Kf1 Bxa1 43. Qxd5 Bb2 44. Ke2 Be5 45. Qxe4 Ra3 46. Rh1 Rg3 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1/2-1/2"]
+[FEN "r1bqkb1r/pp2pppp/2n2n2/3p4/2PP4/8/PP1B1PPP/RN1QKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "THREEFOLD_REPETITION"]
+
+1. cxd5 Nxd5 2. Nc3 Bf5 3. Nf3 e6 4. Qb3 Ndb4 5. Rc1 Rc8 6. Be2 Nd3+ 7. Bxd3 Bxd3 8. d5 exd5 9. Nxd5 Be4 10. Nf4 Be7 11. Rd1 Qb6 12. Qxb6 axb6 13. O-O O-O 14. Rfe1 Bxf3 15. gxf3 Ra8 16. Bc3 Rxa2 17. Rd7 Bb4 18. Rxb7 Rxb2 19. Bxb2 Bxe1 20. Nh5 Nd8 21. Ra7 Ne6 22. f4 Bd2 23. Be5 Rc8 24. f5 Nc5 25. Bxg7 b5 26. Bd4 Ne4 27. Kg2 Bc3 28. Bxc3 Nxc3 29. Rb7 h6 30. Kf3 Rd8 31. Kf4 Rc8 32. Ng3 Re8 33. Kg4 Rd8 34. f4 Rd2 35. h3 Rd3 36. Rb8+ Kh7 37. Rb7 Kg8 38. Nh5 Ne4 39. Kh4 Nf2 40. Rb8+ Kh7 41. Nf6+ Kg7 42. Nh5+ Kh7 43. Nf6+ Kg7 44. Nh5+ 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbqk1nr/ppp1bppp/4p3/3p4/2PP4/2N2N2/PP2PPPP/1RBQKB1R w Kkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. e3 Nf6 2. cxd5 exd5 3. Bd3 O-O 4. b4 Nc6 5. a3 Bg4 6. O-O Bd6 7. h3 Bh5 8. b5 Ne7 9. Re1 Re8 10. a4 Ng6 11. g4 Nxg4 12. hxg4 Bxg4 13. Be2 Re4 14. Ra1 Bh3 15. Nxe4 dxe4 16. Bf1 Bg4 17. Be2 Qf6 18. Ne5 Be6 19. Ba3 Bxe5 20. dxe5 Qg5+ 21. Kh1 Qh6+ 22. Bh5 Nxe5 23. Kg1 Qg5+ 24. Kh1 Qh4+ 25. Kg1 Rd8 26. Qxd8+ Qxd8 27. Bxf7+ Bxf7 28. Rec1 Nf3+ 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqkb1r/pp3ppp/2p1p3/3p4/2PPn3/2N2NP1/PP2PP1P/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bg2 Nxc3 2. bxc3 Be7 3. Nd2 O-O 4. O-O b5 5. c5 a5 6. e4 a4 7. Rb1 Re8 8. Nf3 dxe4 9. Ne5 f6 10. Bxe4 fxe5 11. Qh5 g6 12. Bxg6 hxg6 13. Qxg6+ Kh8 14. dxe5 Bf8 15. Bg5 Re7 16. Bf6+ Bg7 17. Rb4 Kg8 18. Rh4 Qf8 19. Qh7+ Kf7 20. Rg4 Ke8 21. Bxe7 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqk2r/1pp1bppp/4pn2/p2p4/2PP4/2N2N2/PP2PPPP/R1BQKBR1 w Qkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. c5 b6 2. cxb6 cxb6 3. Bf4 Bb7 4. a3 O-O 5. e3 Nc6 6. Qb3 Nb8 7. Rc1 Nbd7 8. Nb5 Ne4 9. Bd3 Kh8 10. Rh1 h6 11. Rc7 Ba6 12. Qd1 Kg8 13. Rc6 Bxb5 14. Bxb5 Rc8 15. Rxc8 Qxc8 16. Qb1 Bd6 17. Bxd6 Nxd6 18. Bd3 Qc7 19. Ke2 b5 20. Rc1 Qb7 21. Rc2 b4 22. axb4 Qxb4 23. Qa2 Rb8 24. Qa3 Qb6 25. g3 g6 26. Qa4 Qd8 27. Kf1 Rb4 28. Qc6 Nb6 29. Ne5 Nbc4 30. Nxc4 Nxc4 31. Bxc4 dxc4 32. Rxc4 Rxb2 33. Qc8 Qxc8 34. Rxc8+ Kg7 35. h4 a4 36. Ra8 Ra2 37. Kg2 a3 38. g4 Kf6 39. Kf3 Ke7 40. Ra7+ Kd6 41. Rxf7 Rc2 42. Ra7 a2 43. Ke4 Rb2 44. Ra6+ Ke7 45. f4 h5 46. gxh5 gxh5 47. f5 exf5+ 48. Kxf5 Kd7 49. d5 Rf2+ 50. Ke5 Re2 51. e4 Kc7 52. Kf5 Kd7 53. e5 Rf2+ 54. Kg6 Rd2 55. Ra7+ Kc8 56. d6 Kb8 57. Ra3 Kc8 58. Kf7 Kd7 59. Ra7+ Kc6 60. Ke7 Rd5 61. Ke6 Rd2 62. Ra3 Kb6 63. d7 Kc7 64. Ra7+ Kd8 65. Ra8+ 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbqk2r/1pp1bppp/p3pn2/3p4/2PP4/4PNP1/PP3P1P/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bg2 c5 2. Nbd2 O-O 3. O-O cxd4 4. exd4 Nc6 5. b3 Qb6 6. Bb2 Rd8 7. Re1 Bd7 8. Qc2 Nb4 9. Qc3 Nc6 10. a3 Be8 11. c5 Qc7 12. b4 Rac8 13. Qd3 Na7 14. a4 Ra8 15. Ne5 b6 16. Qb3 Rab8 17. Nd3 Nc6 18. h4 Nd7 19. Qa2 bxc5 20. bxc5 Rdc8 21. Bc3 Nf6 22. Rab1 Bd8 23. Bf3 a5 24. Rxb8 Qxb8 25. g4 Bc7 26. g5 Nd7 27. Bg2 Qb7 28. Rb1 Qa8 29. Nf3 Rb8 30. h5 Nf8 31. Rb5 Ne7 32. Rxb8 Qxb8 33. Bh3 Qd8 34. Kf1 Qd7 35. Nb2 Nc6 36. Nd3 f6 37. gxf6 gxf6 38. h6 Nd8 39. Nb2 Qf7 40. Bg2 Qg6 41. Bd2 Qc2 42. Qa1 Ng6 43. Qc1 Qf5 44. Qc3 Nf4 45. Nh4 Qg4 46. Qg3 Qxg3 47. fxg3 Nxg2 48. Kxg2 Nc6 49. Be3 e5 50. Kf2 Nxd4 51. Bxd4 exd4 52. Nf5 Kf7 53. Nxd4 Be5 54. Ke3 Bxg3 55. Nd1 Bxa4 56. Nc3 Be8 57. c6 Be5 58. Kd3 Ke7 59. Nxd5+ Kd6 60. c7 Bd7 61. Kc4 a4 62. Nb5+ Ke6 63. Kc5 f5 64. Ndc3 f4 65. Ne4 Kf5 66. Ned6+ Bxd6+ 67. Kxd6 Bc8 68. Kd5 Be6+ 69. Kc5 Kg4 70. Kb4 f3 71. Nc3 Bd7 72. Ne4 Kf5 73. Nc5 Bc8 74. Nd3 Ke4 75. Nf2+ Ke3 76. Nh1 Bd7 77. Kc3 f2 78. Ng3 Kf3 79. Nf1 Kg2 80. Ne3+ Kg1 81. Kb4 f1=Q 82. Nxf1 Kxf1 83. c8=Q Bxc8 84. Kxa4 Kg2 85. Kb5 Kg3 86. Kc4 Kf4 87. Kd3 Kg5 88. Ke4 Bd7 89. Ke5 Kxh6 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "rnbqkb1r/ppp2p1p/3p2p1/8/2P1n3/5N2/PP1P1PPP/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. d4 Bg7 2. Bd3 Nf6 3. Qe2+ Qe7 4. Qxe7+ Kxe7 5. h3 Re8 6. Nc3 Kf8+ 7. Be3 Bh6 8. Kd2 Bg7 9. Nb5 Na6 10. a3 d5 11. Nc3 dxc4 12. Bxc4 Be6 13. Bxe6 Rxe6 14. Rhe1 Rd6 15. Rad1 Nd5 16. Bg5 f6 17. Bh4 Rad8 18. Kc2 Kf7 19. Rd2 R6d7 20. g4 Nxc3 21. bxc3 c5 22. Rde2 cxd4 23. Nxd4 Nc5 24. f4 Rc8 25. Re3 Bf8 26. f5 Re7 27. Rxe7+ Bxe7 28. Bf2 Bd6 29. Nb5 Bb8 30. Rd1 gxf5 31. Bxc5 Rxc5 32. Rd7+ Kg6 33. Rxb7 fxg4 34. Rxb8 gxh3 35. Nd4 Kh5 36. Rb7 Kg4 37. Rxh7 Rh5 38. Rg7+ Kf4 39. Ne2+ Ke3 40. Ng3 Rg5 41. Re7+ Kf3 42. Ne4 Rg6 43. Nd2+ Kf2 44. Rh7 Kg2 45. Nf1 Kxf1 46. Rxh3 Ke2 47. Rh7 f5 48. Rf7 Rg5 49. a4 a6 50. Rf6 a5 51. Re6+ Kf3 52. Re5 Rg2+ 53. Kd3 f4 54. Rxa5 Rg3 55. Kd2 Kf2 56. Rb5 f3 57. a5 Rg8 58. a6 Rd8+ 59. Kc2 Kg3 60. Rg5+ Kf4 61. Rg6 f2 62. Rf6+ Kg3 63. Rg6+ Kh3 64. Rf6 Kg2 65. Rg6+ Kh1 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbqkbr1/ppp2ppp/4pn2/8/2pP2P1/5N2/PP2PP1P/RNBQKB1R w KQq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. g5 Ne4 2. Qc2 Bb4+ 3. Nc3 Qd5 4. Be3 Qf5 5. a3 Bxc3+ 6. bxc3 Nd6 7. Qxf5 exf5 8. Bg2 Nc6 9. Nd2 Ne7 10. Bf4 Be6 11. Rb1 Rb8 12. Bxd6 cxd6 13. Rxb7 Rxb7 14. Bxb7 Kd7 15. O-O d5 16. Rb1 Rb8 17. Rb4 Kc7 18. Ba6 Rxb4 19. axb4 Kb6 20. b5 Bd7 21. Kf1 Bxb5 22. Bxb5 Kxb5 23. Ke1 Nc8 24. e3 Nd6 25. Kd1 Ka4 26. Kc2 Ka3 27. Nf3 Ne4 28. Nh4 g6 29. Ng2 Nxg5 30. Nf4 Nf3 31. Nxd5 Nxh2 32. Nf6 h5 33. Kd1 Nf3 34. Ke2 Ng5 35. f4 Ne6 36. d5 Kb2 37. dxe6 fxe6 38. e4 h4 39. Kf2 a5 40. exf5 gxf5 41. Nd7 a4 42. Nb6 Kb3 43. Ke1 a3 44. Kd2 a2 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1-0"]
+[FEN "rnbqk1nr/pp3ppp/4p3/b1ppP3/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. dxc5 Ne7 2. Rb1 Nbc6 3. Bb5 O-O 4. O-O Bb4 5. Be3 Ng6 6. Bxc6 bxc6 7. Qd4 Qa5 8. a4 Bxc3 9. Qxc3 Qxc3 10. bxc3 Ba6 11. Rfe1 Rfe8 12. g4 Nf8 13. Kg2 Nd7 14. h4 Reb8 15. Rb4 Rc8 16. g5 Rab8 17. h5 Kf8 18. h6 Bc4 19. Reb1 Kg8 20. Kg3 Ba6 21. Kf4 Rf8 22. a5 Rfd8 23. Nh2 Rb5 24. Rxb5 Bxb5 25. Nf3 Rc8 26. c4 Ba6 27. Rb4 Kf8 28. Rb2 dxc4 29. c3 Nb8 30. Rd2 Bb5 31. Rd6 Ba4 32. Nd2 gxh6 33. gxh6 Ke7 34. Nxc4 Rg8 35. Rd2 Na6 36. Nd6 Rd8 37. Kg4 Kf8 38. Bg5 Rd7 39. Rb2 Bd1+ 40. f3 Kg8 41. Be3 Kf8 42. Ne4 f5+ 43. exf6 e5 44. Ng5 Ke8 45. Kf5 Ba4 46. Ke6 Nc7+ 47. Kxe5 Na6 48. f7+ Ke7 49. c4 Bd1 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "r1bqk2r/1ppp1ppp/p1n2n2/2b1p3/B3P3/1P3N2/P1PP1PPP/RNBQK2R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. Bxc6 dxc6 2. d3 Bg4 3. Bb2 Nd7 4. O-O O-O 5. Nbd2 Re8 6. h3 Bh5 7. a4 Qe7 8. a5 Bb4 9. c3 Bd6 10. Nc4 Nf8 11. g4 Bg6 12. Bc1 Rad8 13. Qc2 Qf6 14. Kg2 Ne6 15. Rd1 c5 16. Be3 Nf4+ 17. Bxf4 exf4 18. Rab1 Bf8 19. Qc1 Rd7 20. Kf1 b5 21. axb6 cxb6 22. Ra1 b5 23. Nb2 h5 24. c4 hxg4 25. hxg4 bxc4 26. Nxc4 Rxd3 27. Rxd3 Bxe4 28. Nfe5 Qh6 29. Ke2 f6 30. Rxa6 Bxd3+ 31. Kxd3 Qh3+ 32. Kc2 fxe5 33. Qd1 Qg2 34. Kc1 Kh8 35. g5 Qh3 36. g6 e4 37. Ra7 e3 38. fxe3 fxe3 39. Rf7 Qh6 40. Qe2 Be7 41. Rf5 Bg5 42. Nd6 Qh1+ 43. Kc2 Ra8 44. Kd3 Qa1 45. Qh2+ Bh6 46. Qe5 Qd1+ 47. Kc4 Qe2+ 48. Kxc5 Qc2+ 49. Kd4 Qxb3 50. Qe7 Ra4+ 51. Kc5 Ra5+ 52. Kc6 Qa4+ 53. Kb6 Ra6+ 54. Kc5 Qa5+ 55. Kd4 Qa1+ 56. Kd5 Qa2+ 57. Kc5 Qa3+ 58. Kd5 Qd3+ 59. Kc5 Qc2+ 60. Kb4 Qb2+ 61. Kc4 Ra4+ 62. Kc5 Qd4+ 63. Kb5 Qb4+ 64. Kc6 Ra6+ 65. Kd5 Qb3+ 66. Kd4 Qb6+ 67. Kc4 Qc6+ 68. Rc5 Qa4+ 69. Kd5 Qd1+ 70. Ke6 Qg4+ 71. Kf7 Ra8 72. Re5 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqk2r/pp1p1pbp/2p1pnp1/6N1/2PP4/6P1/PP2PP1P/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bg2 d5 2. O-O O-O 3. Nc3 dxc4 4. e4 c5 5. e5 Nd5 6. dxc5 Nxc3 7. bxc3 Bxe5 8. Qg4 Bxc3 9. Rb1 Qd3 10. Qh4 h5 11. Ne4 Bg7 12. Bg5 Nc6 13. Rbd1 Qa3 14. g4 Nd4 15. Rxd4 Bxd4 16. gxh5 Rb8 17. Rd1 Qxa2 18. Rxd4 e5 19. hxg6 Qb1+ 20. Bf1 fxg6 21. Rd6 Be6 22. Rxe6 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnq1kb1r/p1pp1ppp/bp2pn2/8/2PP4/1P3NP1/P3PP1P/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bg2 Bb4+ 2. Bd2 Be7 3. Nc3 d5 4. cxd5 exd5 5. O-O O-O 6. Rc1 Bb7 7. Bf4 Na6 8. Nb5 c6 9. Nd6 Bxd6 10. Bxd6 Re8 11. Ba3 Ne4 12. Ne5 Qe6 13. Nd3 Nc7 14. e3 Rac8 15. Re1 Qf6 16. f3 Ng5 17. Bb2 Nb5 18. a4 Nd6 19. h4 Ne6 20. e4 Qg6 21. Kh2 Red8 22. Ne5 Qf6 23. Qd2 h6 24. Bh3 Re8 25. Qe2 Ra8 26. Nxc6 Nf4 27. gxf4 Qxf4+ 28. Kg1 Bxc6 29. e5 Qxh4 30. Rxc6 Qxh3 31. Rxd6 Rac8 32. Rf1 Rc7 33. Qg2 Qf5 34. Rf2 Rec8 35. Rxd5 Qd3 36. f4 Qb1+ 37. Rf1 Qd3 38. Qf3 Qc2 39. Bc1 Rc3 40. Be3 Rxe3 41. Qxe3 Rc3 42. Rd8+ Kh7 43. Rc1 Qg6+ 44. Kf2 Rxe3 45. Kxe3 h5 46. Rcc8 Qg1+ 47. Kd3 h4 48. Kc4 Kg6 49. Kd5 h3 50. f5+ Kxf5 51. Rh8 Qe3 52. b4 Qe4+ 53. Kc4 Qg2 54. Rcf8 h2 55. Rxf7+ Kg6 56. Rxa7 Qc6+ 57. Kd3 h1=Q 58. Rxh1 Qxh1 59. Kc4 Qc6+ 60. Kd3 b5 61. axb5 Qxb5+ 62. Ke4 Qxb4 63. Ra6+ Kh5 64. Rc6 g5 65. Rf6 g4 66. e6 g3 67. Rf1 Kh4 68. Rf4+ Kh3 69. Rf3 Kh2 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqkb1r/p3pppp/1p1p1n2/8/3NP3/5P2/PPP3PP/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Nc3 a6 2. g4 e5 3. Nf5 g6 4. Ng3 Nc6 5. g5 Nd7 6. Be3 b5 7. h4 Bb7 8. Qd2 Bg7 9. h5 Nd4 10. O-O-O O-O 11. Qh2 Nxf3 12. Qg2 Nd4 13. Qh3 Re8 14. hxg6 hxg6 15. Qh7+ Kf8 16. Bh3 b4 17. Rdf1 Re7 18. Qxg6 Kg8 19. Be6 Nxe6 20. Qh7+ Kf8 21. Nf5 Ke8 22. Qg8+ Ndf8 23. Nd5 Bxd5 24. exd5 b3 25. axb3 Nc7 26. Nxe7 Qxe7 27. Rh7 Ne6 28. dxe6 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbqk2r/ppp2ppp/4p3/3p4/1bPP2n1/6P1/PP2PPBP/RNBQ1KNR w kq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. e4 Nf6 2. e5 Nfd7 3. cxd5 O-O 4. dxe6 Nxe5 5. Nc3 Bxc3 6. bxc3 Bxe6 7. Ba3 Bc4+ 8. Ne2 Ng4 9. Bf3 Re8 10. Bxg4 Qf6 11. Qa4 b5 12. Qc2 Qc6 13. Kg1 Bd5 14. f3 h5 15. Bxh5 Nd7 16. Nf4 Nf6 17. Nxd5 Qxd5 18. Bg4 Re3 19. Rf1 Rae8 20. Bh3 Re2 21. Qf5 Qxa2 22. Bc1 Nd5 23. Qd3 a5 24. Bg5 b4 25. cxb4 axb4 26. g4 Nc3 27. Qf5 b3 28. Bh4 Qd2 29. Bf2 Nd1 30. Qb5 Nxf2 31. Rxf2 Qxd4 32. Qxe8+ Rxe8 33. Kg2 c5 34. Rb1 c4 35. Kg3 Qd6+ 36. Kg2 Qd3 37. Rbb2 Re1 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rn1qkbnr/1p2pppp/p1p5/5b2/3PN3/4B3/PPP2PPP/R2QKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bd3 Nf6 2. Nxf6+ exf6 3. Bxf5 Qa5+ 4. Bd2 Qxf5 5. Qe2+ Qe6 6. O-O-O Nd7 7. Re1 Qxe2 8. Rxe2+ Kd8 9. Nf3 Bd6 10. Nh4 g6 11. Rhe1 Kc7 12. Nf3 Rhd8 13. c4 c5 14. d5 a5 15. Bc3 a4 16. Nd2 a3 17. b3 f5 18. g3 g5 19. Nf1 f4 20. Nd2 Rg8 21. Ne4 Bf8 22. gxf4 gxf4 23. Bd2 f3 24. Re3 Re8 25. Rxf3 Rg4 26. Rf4 f5 27. Rxg4 fxg4 28. Bf4+ Kb6 29. Kd2 Re7 30. Ng5 Rxe1 31. Kxe1 h5 32. Ke2 Ka5 33. Ne6 Be7 34. Kd3 b5 35. d6 Bf6 36. Ke4 Kb6 37. Kd5 bxc4 38. bxc4 Bh4 39. Ng7 Bxf2 40. Nxh5 Kb7 41. Ng3 Nb6+ 42. Ke6 Bxg3 43. hxg3 Kc6 44. Bc1 Nd7 45. Bxa3 Nf8+ 46. Ke7 Ng6+ 47. Kf7 Ne5+ 48. Ke6 Nd7 49. Bb2 Nf8+ 50. Kf7 Nd7 51. Ke7 Nb6 52. Ke6 Nd7 53. a4 Nb8 54. a5 Nd7 55. a6 Nf8+ 56. Ke7 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "r1bqk1nr/pp1ppp1p/2n2bp1/2p5/8/6P1/PPPPPPBP/RNBQNRK1 w kq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. c4 Bg7 2. Nc3 d6 3. Rb1 Nf6 4. Nc2 a5 5. Na3 h5 6. h4 O-O 7. d3 Bg4 8. Bg5 Qd7 9. Qd2 Rab8 10. Nab5 Bh3 11. Rbe1 b6 12. e4 Bxg2 13. Kxg2 Ng4 14. f3 Nge5 15. Nd5 f6 16. Bh6 Nxd3 17. Qxd3 Bxh6 18. e5 f5 19. Qd1 Kh7 20. exd6 exd6 21. Re2 Bg7 22. Nbc7 f4 23. gxf4 Nd4 24. Re7 Qf5 25. Rfe1 Nc6 26. Ne6 Nxe7 27. Nxe7 Qf6 28. Ng5+ Kh8 29. Qd3 Rf7 30. Nxf7+ Qxf7 31. Nxg6+ Kg8 32. Re7 Qf6 33. Qd5+ Kh7 34. Qxh5+ Kg8 35. Kh3 a4 36. Qd5+ Kh7 37. Re6 Qf7 38. Ne7 Rf8 39. Qe4+ Kh8 40. Ng6+ Kg8 41. Nxf8 Bxf8 42. f5 d5 43. Qxd5 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "r1bqkb1r/pp1ppppp/5n2/8/3nP3/8/PPPQ1PPP/RNB1KB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "THREEFOLD_REPETITION"]
+
+1. Qxd4 e6 2. Nc3 d6 3. Be3 Be7 4. f3 O-O 5. O-O-O a6 6. g4 Qa5 7. a3 Ne8 8. h4 Bf6 9. Qb4 Qxb4 10. axb4 Bd7 11. g5 Be7 12. f4 Bc6 13. h5 Nc7 14. Bg2 Rfc8 15. h6 g6 16. b3 a5 17. bxa5 Rxa5 18. Kb2 Ra6 19. Ra1 f5 20. Bd4 Kf7 21. Rhd1 Raa8 22. Rxa8 Rxa8 23. Re1 b5 24. Na2 Ne8 25. Bh1 Bxe4 26. Bxe4 fxe4 27. Rxe4 Nc7 28. Bc3 Ke8 29. Nb4 Kd7 30. Re1 Na6 31. Ra1 Nc7 32. Rd1 Ne8 33. Bd4 Bd8 34. c3 Nc7 35. Be3 Be7 36. Rf1 Bf8 37. Bb6 Be7 38. Rd1 Rf8 39. Ra1 Ra8 40. Re1 Na6 41. Nd3 Nb8 42. b4 Nc6 43. Rd1 Kc8 44. Be3 Kc7 45. Nc1 Kd7 46. Nb3 Kc7 47. Rf1 Kd7 48. Re1 e5 49. Rd1 exf4 50. Bxf4 Ke6 51. Nc1 Kf5 52. Ne2 Re8 53. Kc2 Ke6 54. Be3 Bd8 55. Nd4+ Nxd4+ 56. Rxd4 Rf8 57. Kd3 d5 58. Ke2 Bc7 59. Rd1 Be5 60. Rc1 Rc8 61. Kd3 Rc4 62. Rc2 Kd7 63. Bd2 d4 64. cxd4 Rxd4+ 65. Ke2 Bf4 66. Bxf4 Rxf4 67. Ra2 Ke6 68. Ra7 Kf5 69. Rxh7 Kxg5 70. Rb7 Rxb4 71. h7 Rh4 72. Rxb5+ Kf6 73. Rb7 g5 74. Kf3 Kg6 75. Rb6+ Kxh7 76. Kg3 Rh6 77. Rb8 Kg6 78. Rg8+ Kh5 79. Ra8 Rf6 80. Rh8+ Kg6 81. Rg8+ Kf5 82. Rc8 Re6 83. Rf8+ Kg6 84. Rg8+ Kf6 85. Rf8+ Kg7 86. Rc8 Re4 87. Rc6 Rh4 88. Rc8 Rf4 89. Kg2 Rf8 90. Rc6 Rf6 91. Rc8 Kg6 92. Rh8 Kf5 93. Kg3 Rf7 94. Rc8 Rh7 95. Rc5+ Kg6 96. Rc6+ Kh5 97. Rc8 Rf7 98. Rh8+ Kg6 99. Rg8+ Kh6 100. Rh8+ Rh7 101. Rb8 Ra7 102. Rh8+ Kg7 103. Rd8 Ra4 104. Rc8 Kg6 105. Rg8+ Kf6 106. Rf8+ Kg7 107. Rc8 Kf7 108. Rc6 Rf4 109. Rb6 Kg7 110. Rc6 Rb4 111. Rc8 Kg6 112. Rg8+ Kh6 113. Rh8+ Kg6 114. Rg8+ Kf6 115. Rf8+ Kg7 116. Rc8 Ra4 117. Rc6 Rf4 118. Kh3 Rh4+ 119. Kg2 Ra4 120. Kg3 Re4 121. Kf3 Ra4 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "r1bqkb1r/pp2pppp/2n2n2/3p4/2PP4/8/PP1B1PPP/RN1QKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. cxd5 Nxd5 2. Nf3 Bg4 3. Be2 e6 4. O-O Be7 5. Nc3 O-O 6. Rc1 Nxc3 7. bxc3 Bf5 8. Qa4 Qc7 9. g3 Rac8 10. Rfe1 Qb6 11. Bg5 Bxg5 12. Nxg5 Rfd8 13. g4 Bg6 14. h4 h6 15. h5 Bh7 16. Nxh7 Kxh7 17. Rb1 Qa5 18. Qxa5 Nxa5 19. Rec1 Kg8 20. Rb4 Kf8 21. Kg2 Rc7 22. f4 a6 23. Ra4 Nc6 24. Rc4 b5 25. Rc5 Rd5 26. Rxd5 exd5 27. Rf1 Na5 28. Rf3 Nc4 29. Bxc4 Rxc4 30. Rd3 f6 31. Kf2 Ke7 32. Ke2 a5 33. Kf2 Kd6 34. Ke2 Kd7 35. f5 Ra4 36. Rd2 Kc6 37. Rc2 Rc4 38. Kd3 b4 39. a4 bxa3 40. Ra2 Ra4 41. Kc2 Kb5 42. Kd3 Ka6 43. Kc2 Kb6 44. Kd2 Kc7 45. Kd1 Kd6 46. Kc1 Kd7 47. Kd2 Kd6 48. Kc1 Kc6 49. Kc2 Kb5 50. Kd3 Rc4 51. Rxa3 a4 1/2-1/2
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbqk2r/1pp1bppp/4pn2/p2p4/2PP4/2N2N2/PP2PPPP/R1BQKBR1 w Qkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bf4 c5 2. dxc5 O-O 3. g4 Bxc5 4. e3 Bb4 5. Qc2 a4 6. a3 Bxc3+ 7. bxc3 Re8 8. Rd1 Qe7 9. g5 Ne4 10. cxd5 exd5 11. Rxd5 Qxa3 12. Bxb8 Nxc3 13. Bd6 Qa1+ 14. Kd2 Ne4+ 15. Ke2 b6 16. Ne5 Nxd6 17. f4 Ba6+ 18. Kf2 Rac8 19. Bc4 Qa3 20. g6 Rxe5 21. Rxe5 Bxc4 22. gxf7+ Bxf7 23. Qe2 b5 24. Rd1 h6 25. h4 Rc6 26. h5 b4 27. Qg4 Qc3 28. Kf3 b3 29. Rg1 Ne8 30. Qd7 Nf6 31. Qa7 Qc4 32. Kg3 Nxh5+ 33. Kh3 Rg6 34. Qa8+ Kh7 35. Rxg6 Bxg6 36. Qg2 Qc2 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqk2r/ppp2p1p/4pn2/3p2p1/1bPP4/2N2P2/PP2PKPP/R1BQ1BNR w kq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bxg5 dxc4 2. Nh3 h6 3. Bf4 Nd5 4. e3 Bxc3 5. bxc3 b5 6. Qc2 Bb7 7. Bg3 Nc6 8. Rb1 b4 9. Bxc4 Nxc3 10. Rxb4 Nxb4 11. Qxc3 Nd5 12. Qb2 Rb8 13. Qb5+ Qd7 14. Rc1 Ne7 15. Be2 Qxb5 16. Bxb5+ Kf8 17. Bxc7 Rc8 18. Bd7 Kg7 19. Nf4 Kh7 20. e4 Nc6 21. Be5 Nxe5 22. Bxc8 Rxc8 23. Rxc8 Bxc8 24. dxe5 Kg7 25. Ke3 Kf8 26. Kd4 Ba6 27. Kc5 Ke7 28. Kc6 Bf1 29. a4 Ba6 30. Kc7 Bf1 31. h4 Bc4 32. Kb7 a6 33. Nh5 Bf1 34. a5 Be2 35. Nf6 Kf8 36. f4 Kg7 37. h5 Bf1 38. g4 Bc4 39. Kc7 Kf8 40. Kd8 Ba2 41. Nd7+ Kg7 42. Ke7 Bb3 43. Nf6 Bd1 44. f5 exf5 45. gxf5 Bf3 46. e6 fxe6 47. fxe6 Be2 48. e5 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbqkb1r/pp3ppp/2p1p3/3p4/2PPn3/2N2NP1/PP2PP1P/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Qc2 Bb4 2. cxd5 exd5 3. Bg2 Qa5 4. Bd2 Nxd2 5. Nxd2 O-O 6. O-O Be6 7. a3 Be7 8. Nb3 Qd8 9. e4 Na6 10. exd5 cxd5 11. f4 Nc7 12. f5 Bd7 13. Rae1 Re8 14. Bxd5 Nxd5 15. Nxd5 Bf8 16. Rxe8 Bxe8 17. Ne3 Be7 18. Re1 Rc8 19. Qd3 h5 20. Nd2 Bf6 21. Nf3 Qb6 22. b4 Bb5 23. Qe4 Re8 24. Ne5 Bc6 25. Qf4 Qa6 26. Nc2 Rc8 27. Rf1 Bb5 28. Rf2 Qa4 29. Qe4 Qb3 30. Ne3 Rc3 31. Nf1 Rc1 32. a4 Bxa4 33. Qxb7 Bxe5 34. dxe5 Bc6 35. Qb8+ Kh7 36. Qd6 Qc4 37. Qd2 Qe4 38. Rg2 Rxf1+ 39. Kxf1 Qb1+ 40. Kf2 Qh1 41. Ke3 Bxg2 42. e6 Bd5 43. Qd3 Qf3+ 44. Kd4 Qxd3+ 45. Kxd3 fxe6 46. Kd4 Bb3 47. fxe6 Bxe6 48. Kc5 Kg6 49. Kb5 Kg5 50. Ka6 Kg4 51. Kxa7 Bd7 52. Kb6 Kh3 53. Kc7 Bb5 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Nhi 1.0"]
+[Black "Wahoo 4.0.0"]
+[Result "1-0"]
+[FEN "rnbqkbr1/ppppp2p/5np1/5p2/2P5/P5P1/1P1PPPBP/RNBQK1NR w KQq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. d4 Bg7 2. Nh3 c6 3. O-O d5 4. Nc3 dxc4 5. Re1 Rf8 6. Ng5 a5 7. Qc2 Na6 8. Bd2 Nc7 9. Rad1 Ne6 10. Qa4 h6 11. Nf3 b5 12. Qc2 Qb6 13. e3 b4 14. Na4 Qb5 15. Bf1 Ba6 16. Ne5 b3 17. Qxc4 Qxc4 18. Nxc4 Nd7 19. Rc1 Bb5 20. Ncb6 Rb8 21. Bxa5 Bxa4 22. Nxa4 Ra8 23. Bb4 Rxa4 24. Rxc6 Rf6 25. Bb5 Ra7 26. Rec1 Rb7 27. Ba4 Ra7 28. Rc8+ Nd8 29. Bc6 h5 30. h4 Bf8 31. d5 Ra6 32. Bb7 Ne5 33. Rb8 Kd7 34. f4 Nef7 35. Bc8+ Ke8 36. Rc7 Rad6 37. Bxd6 Rxd6 38. Bb7 Bg7 39. a4 Bxb2 40. a5 Be5 41. fxe5 Nxe5 42. Bc6+ Kf7 43. Ba4 b2 44. Rxb2 Kf8 45. Rb6 Rxb6 46. axb6 Nef7 47. Rc8 Kg7 48. Be8 Nb7 49. Bxf7 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1-0"]
+[FEN "rnbqk2r/pp1p1pbp/2p1pnp1/6N1/2PP4/6P1/PP2PP1P/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bg2 d5 2. O-O O-O 3. a4 Qe7 4. Nf3 Na6 5. a5 Ne4 6. Nc3 Rd8 7. Qb3 Nd6 8. c5 Nf5 9. Rd1 e5 10. dxe5 Nxc5 11. Qa3 Ne6 12. b3 Bf8 13. Qb2 Bg7 14. Qc2 Qc5 15. Qd2 Qe7 16. Bb2 Nh6 17. h3 Qc7 18. g4 Rb8 19. b4 b5 20. e3 Qe7 21. Ne2 Bf8 22. Ned4 Bd7 23. Bc3 Rb7 24. Nxe6 Bxe6 25. a6 Rbb8 26. Nd4 Rbc8 27. f4 Re8 28. Nf3 Qc7 29. Bd4 Re7 30. Ng5 Rd8 31. Qf2 Red7 32. Qh4 Bg7 33. Rf1 Re7 34. Bc5 Rde8 35. Rac1 Qd7 36. Nf3 Bf5 37. Bxe7 Rxe7 38. g5 Bf8 39. gxh6 Bd3 40. Nd4 Bc4 41. Qf6 Qc7 42. Qxc6 Qxc6 43. Nxc6 Rc7 44. Nd4 Re7 45. Rfd1 g5 46. Nc6 Rc7 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1-0"]
+[FEN "r1bqk1nr/pp1ppp1p/2n2bp1/2p5/8/6P1/PPPPPPBP/RNBQNRK1 w kq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. c4 h5 2. h3 d6 3. Nc3 Be6 4. d3 Qd7 5. Kh2 g5 6. Nd5 Nh6 7. Nxf6+ exf6 8. Nc2 h4 9. g4 O-O-O 10. b3 Bxg4 11. hxg4 Nxg4+ 12. Kh1 Rde8 13. d4 Qe6 14. e3 f5 15. Bb2 Qg6 16. dxc5 dxc5 17. Bxh8 Rxh8 18. Bxc6 bxc6 19. f3 Ne5 20. f4 Rd8 21. Qe2 gxf4 22. exf4 Qg4 23. Qxg4 Nxg4 24. Rf3 Kb7 25. Ne3 Rd3 26. Re1 Ka8 27. Re2 a6 28. Kg2 Nh6 29. Rh3 Ka7 30. Rxh4 Ng8 31. Nxf5 Kb6 32. Rh8 Nf6 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "0-1"]
+[FEN "rnbqk2r/ppp2p1p/4pn2/3p2p1/1bPP4/2N2P2/PP2PKPP/R1BQ1BNR w kq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bxg5 dxc4 2. e3 Ng4+ 3. fxg4 Qxg5 4. Bxc4 Nc6 5. Qf3 Qg7 6. Nge2 Bd7 7. Rhf1 O-O-O 8. Kg1 e5 9. Qxf7 Qxg4 10. a3 Bd6 11. Nb5 Bf8 12. h3 Qg7 13. Qxg7 Bxg7 14. Bd5 Kb8 15. dxe5 Nb4 16. Nxc7 Nc2 17. Rac1 Nxe3 18. Rf7 Nxd5 19. Nxd5 Bxe5 20. Ndf4 Bc6 21. b4 Rd2 22. Rc5 Re8 23. Rxh7 a6 24. Rf7 Bb2 25. a4 Ba3 26. Rg7 Bxb4 27. Rc4 a5 28. Ng3 Bxa4 29. Nf5 Bb5 30. Rc1 a4 31. Rg5 a3 32. Ne7 Ba4 33. Neg6 a2 34. Nd5 Rd1+ 35. Rxd1 Bc5+ 0-1
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1-0"]
+[FEN "rnbqkb1r/p3pppp/1p1p1n2/8/3NP3/5P2/PPP3PP/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. Bb5+ Bd7 2. Nc3 e6 3. Bxd7+ Qxd7 4. Qe2 Nc6 5. Be3 Be7 6. O-O-O O-O 7. g4 Rfb8 8. g5 Nxd4 9. Rxd4 Ne8 10. Qb5 Qxb5 11. Nxb5 Rc8 12. h4 Rc6 13. Rd2 Nc7 14. Nd4 Rc5 15. Ne2 Rc4 16. b3 Rc6 17. Kb2 d5 18. Nd4 Rc5 19. c3 Rc8 20. a4 Kf8 21. e5 Ra5 22. h5 Ne8 23. Rg2 Kg8 24. Ra1 Rac5 25. Nb5 a6 26. Bxc5 bxc5 27. Na3 g6 28. h6 Rb8 29. Kc2 Kf8 30. Rgg1 Nc7 31. a5 Ke8 32. c4 Kd7 33. Nb1 Kc6 34. Nd2 Bf8 35. f4 Be7 36. Nf3 Kd7 37. Kc3 Kc6 38. Ne1 Kd7 39. Nd3 Ke8 40. Rab1 Kd7 41. Kc2 Kc6 42. Rgd1 Rb7 43. Rh1 Rb8 44. Ra1 Kd7 45. Kc3 Kc6 46. Rhd1 Rd8 47. Rd2 Rf8 48. Rad1 Rd8 49. Rb2 Rd7 50. Rh2 Rd8 51. Kc2 Rc8 52. Re2 Rb8 53. Kc3 Kb7 54. Rg1 Kc8 55. Kc2 Rb7 56. Ree1 Kd7 57. Ref1 Kc6 58. Rd1 Ne8 59. Rd2 Nc7 60. Kc3 Rb8 61. Ra2 Kb7 62. Raa1 Rd8 63. Rg2 Kc8 64. Rb1 Kb7 65. Rh2 Kc6 66. Re2 Rb8 67. Ra1 Rb7 68. Rb2 Rb8 69. Rbb1 Kd7 70. Kc2 Kc6 71. Rg1 Rd8 72. Kd2 Ra8 73. Rgc1 d4 74. Ke2 Rd8 75. Rcb1 Rb8 76. Ra2 Bf8 77. Rab2 Nb5 78. cxb5+ Kxb5 79. Rc1 Rd8 80. Ra2 Kc6 81. b4 Rb8 82. Nxc5 Kb5 83. Nb3 Rd8 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1-0"]
+[FEN "rnbqkbr1/ppppp2p/5np1/5p2/2P5/P5P1/1P1PPPBP/RNBQK1NR w KQq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_WIN"]
+
+1. d4 Bg7 2. Nf3 Rf8 3. O-O Kf7 4. Nc3 Kg8 5. Qb3 Kh8 6. Ng5 Nc6 7. Rd1 h6 8. Nf3 d6 9. d5 Nb8 10. Qc2 Qe8 11. b4 a5 12. Rb1 Na6 13. Nd4 Kh7 14. e3 Ng4 15. Qe2 Bd7 16. h3 Nf6 17. Bd2 Qc8 18. Be1 h5 19. Qc2 Qe8 20. Nf3 Bh6 21. Qe2 Qc8 22. h4 axb4 23. axb4 Re8 24. Ng5+ Kg8 25. e4 Ng4 26. Ne6 fxe4 27. Bxe4 Bxe6 28. dxe6 Kh7 29. Bg2 c6 30. Na4 Ra7 31. Nb6 Qd8 32. Bc3 Nc7 33. Nd7 Ra3 34. Bd4 Rf8 35. Bb6 Rxf2 36. Bxf2 Nxf2 37. Kxf2 Re3 38. Qf1 Rxe6 39. Kg1 Qxd7 40. Qf7+ Kh8 41. Bh3 d5 42. cxd5 cxd5 43. Bxe6 Be3+ 44. Kh2 Qxe6 45. Qxe6 Nxe6 46. Rxd5 Nd4 47. Rd7 Nf5 48. Rxb7 Kg7 49. b5 Bf2 50. Rb3 Kf6 51. b6 Ke6 52. Rc7 Nd6 53. b7 Ba7 1-0
+
+[Event "Nhi 1.0 rating match"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Wahoo 4.0.0"]
+[Black "Nhi 1.0"]
+[Result "1/2-1/2"]
+[FEN "rn1qkbnr/1p2pppp/p1p5/5b2/3PN3/4B3/PPP2PPP/R2QKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[TimeControl "60+0.5"]
+[Termination "ADJ_DRAW"]
+
+1. Bd3 Bxe4 2. Bxe4 Nf6 3. Bd3 Nbd7 4. Nf3 e6 5. O-O c5 6. c4 Be7 7. Re1 O-O 8. h3 Qc7 9. Qc2 Rfd8 10. a3 cxd4 11. Bxd4 Nc5 12. Bf1 a5 13. b4 axb4 14. axb4 Na6 15. b5 Nc5 16. Rxa8 Rxa8 17. Ng5 Ncd7 18. Rd1 Bc5 19. Bc3 h6 20. Nf3 Ra3 21. Bd3 Qb8 22. Bb2 Ra2 23. Qb3 Ra8 24. Qc3 Qg3 25. Qe1 Bb6 26. Bb1 Qc7 27. Qe2 Ra4 28. Rc1 Rb4 29. Ne1 e5 30. Bf5 e4 31. Ra1 Rxb2 32. Qxb2 Nf8 33. g4 e3 34. fxe3 Qg3+ 35. Qg2 Qxe3+ 36. Kh1 g6 37. Bc2 Qd4 38. Rd1 Qxc4 39. Bd3 Qc5 40. Nc2 Ne6 41. Qxb7 Ng5 42. Qg2 Qd6 43. Rf1 Kg7 44. Ne1 Bc7 45. h4 Nge4 46. Bxe4 Nxe4 47. Rf3 Qe7 48. Nd3 Qxh4+ 49. Rh3 Qf6 50. Re3 Qh4+ 51. Rh3 Qf6 52. Re3 Nc3 53. Qf2 Qd8 54. Ne5 Qa8+ 55. Qf3 Qa1+ 56. Kg2 Qa2+ 57. Kh3 Nxb5 58. Qf4 Qd5 59. Qe4 Nc3 60. Qxd5 Nxd5 61. Re4 Nf6 62. Re2 h5 63. gxh5 Nxh5 64. Nd3 Bd6 65. Ra2 f5 66. Ra7+ Kh6 67. Kg2 Kg5 68. Ra6 Nf4+ 69. Nxf4 Bxf4 70. Kf3 Bd2 71. Ra4 Bc3 72. Ra8 Bf6 73. Ra5 Bd4 74. Rd5 Bc3 75. Rb5 Bg7 76. Rc5 Bf8 77. Rc6 Be7 78. Ra6 Bf6 79. Rc6 Ba1 80. Rc4 Be5 81. Rc6 Bd4 82. Re6 Bc3 83. Ke2 Kh6 84. Rc6 Be5 85. Re6 Bh2 86. Kf3 Bc7 87. Re7 Bd6 88. Rd7 Be5 89. Ra7 Kg5 90. Ra6 Kh5 91. Ra5 Bd6 92. Rd5 Be7 93. Kf4 Bg5+ 94. Kf3 Bh6 95. Rb5 Bc1 96. Kg3 Be3 97. Kf3 Bh6 98. Kf2 Kg4 99. Rb6 Kg5 100. Kf3 Bg7 101. Re6 Ba1 102. Ke2 Bf6 103. Kf3 Bb2 104. Re2 Ba3 105. Re3 Bd6 106. Re6 Bc5 107. Kg2 Kh5 108. Rc6 Bd4 109. Rd6 Bg7 110. Rd7 Bb2 111. Kf3 g5 112. Rc7 Kg6 113. Rc6+ Kf7 114. Kg3 Be5+ 115. Kf3 g4+ 116. Ke3 Bb8 117. Ra6 Kg7 118. Ra8 Bh2 119. Ra2 Be5 120. Ra6 Bg3 121. Re6 Kf7 122. Rh6 Ke7 123. Rg6 Bb8 124. Rg8 Be5 125. Rg6 Bd6 126. Ke2 Bc5 127. Ra6 Bd6 128. Ke3 Ke6 129. Kd4 f4 130. Ke4 f3 131. Ra2 Bg3 132. Ra6+ Bd6 133. Ra2 Kf7 1/2-1/2
+
