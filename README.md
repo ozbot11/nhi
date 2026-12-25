@@ -115,7 +115,7 @@ python scripts/sprt.py --new /path/to/new --base /path/to/base --tc 8+0.08 --con
 
 It plays each opening in `scripts/openings.epd` twice with colours swapped. By default it tests Elo 0 against Elo 5 with 5% error rates, and stops at a verdict or after 20,000 games. Keep `--conc` within the number of physical cores.
 
-`scripts/night_tests.py` runs a queue of SPRTs over the `USE_*` switches in `src/search.cpp`, keeps the ones that pass, and resumes on the next run. `scripts/make_openings.py` rebuilds the opening set.
+`scripts/night_tests.py` runs a queue of SPRTs over the `USE_*` switches in `src/search.cpp`, keeps the ones that pass, and resumes on the next run. `scripts/make_openings.py` rebuilds the opening set. `scripts/spsa.py` tunes the search constants in `src/tune.h`, with an engine built with `-DTUNE=ON`.
 
 ## License
 

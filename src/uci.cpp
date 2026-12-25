@@ -5,6 +5,7 @@
 #include "movegen.h"
 #include "search.h"
 #include "tt.h"
+#include "tune.h"
 #include "perft.h"
 #include <algorithm>
 #include <atomic>
@@ -415,6 +416,9 @@ void uciLoop() {
             std::cout << "option name Threads type spin default 1 min 1 max 256\n";
             std::cout << "option name Hash type spin default 16 min 1 max 65536\n";
             std::cout << "option name Move Overhead type spin default 30 min 0 max 5000\n";
+#ifdef TUNE
+            tunePrintOptions();
+#endif
             std::cout << "uciok\n";
         } else if (cmd == "isready") {
             std::cout << "readyok\n";
@@ -449,6 +453,9 @@ void uciLoop() {
                 if (!TT::resize(std::max(1, std::min(65536, std::atoi(value.c_str())))))
                     std::cout << "info string not enough memory for Hash " << value << "\n";
             }
+#ifdef TUNE
+            else tuneSet(name, std::atoi(value.c_str()));
+#endif
         } else if (cmd == "eval") {
             std::cout << "eval " << evaluate(board)
                       << (nnueLoaded() ? " (nnue)" : " (handcrafted)") << "\n";

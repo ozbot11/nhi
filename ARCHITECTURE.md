@@ -32,6 +32,8 @@ The en passant square is set, and hashed, after every double pawn push, even whe
 
 `iterativeDeepening()` calls `searchRoot()`, which calls `alphaBetaSearch()` and, at depth 0, `quiescence()`. Scores are centipawns for the side to move. The search is fail-hard, except where a transposition table hit or reverse futility pruning returns its score directly.
 
+Names in `code` such as `RfpMargin` below are constants in `src/tune.h`. Their values come from self-play tuning (see Testing).
+
 ### Root
 
 From depth 4, each iteration starts with a window of ±25 cp around the previous score. After a fail low or fail high the window widens by a step that doubles each time, and opens fully once the step exceeds 1000. The deepening loop ends early when a forced mate is found.
@@ -43,9 +45,9 @@ Depth is in plies. "Improving" means that the static evaluation is higher than t
 1. **Check extension.** A node in check is searched one ply deeper. There is no budget: every such node is extended, and `MAX_PLY` (64) bounds the recursion. The `extLeft` parameter is left over from an earlier budget and has no effect.
 2. **Transposition table.** An entry of sufficient depth returns its score or narrows the window.
 3. **Internal iterative reduction.** One ply less at depth ≥ 4 without a TT move.
-4. **Reverse futility pruning.** Non-PV, not in check, depth ≤ 8: return the static evaluation if it is at least `80 * (depth - improving)` above beta.
-5. **Razoring.** Non-PV, not in check, depth ≤ 3, and static evaluation `+ 250 * depth + 100` ≤ alpha: run the quiescence search and return its score if it stays at or below alpha.
-6. **Null move.** Non-PV, not in check, depth ≥ 3, static evaluation ≥ beta, and a piece other than pawns and king on the board. The reduction is `R = 3 + depth / 3`, and the null move is searched to `depth - 1 - R`. Only two null moves in a row are forbidden.
+4. **Reverse futility pruning.** Non-PV, not in check, depth ≤ 8: return the static evaluation if it is at least `RfpMargin * (depth - improving)` above beta.
+5. **Razoring.** Non-PV, not in check, depth ≤ 3, and static evaluation `+ RazorMul * depth + RazorBase` ≤ alpha: run the quiescence search and return its score if it stays at or below alpha.
+6. **Null move.** Non-PV, not in check, depth ≥ 3, static evaluation ≥ beta, and a piece other than pawns and king on the board. The reduction is `R = (NmpBase + NmpDepth * depth) / 1024`, about 3 plus a third of the depth, and the null move is searched to `depth - 1 - R`. Only two null moves in a row are forbidden.
 7. **Move loop**, with the pruning, extensions and reductions below.
 
 ### Correction history
@@ -58,13 +60,13 @@ These apply at non-PV nodes that are not in check, after the first move, and nev
 
 | Rule | Depth | Skips |
 |------|-------|-------|
-| Late move pruning | ≤ 6 | Quiet moves from number `3 + depth²`, or half of that when not improving |
-| Futility pruning | ≤ 6 | Quiet moves when static evaluation `+ 100 + 100 * depth` ≤ alpha |
-| SEE pruning | ≤ 8 | Quiet moves losing more than `50 * depth`, captures losing more than `100 * depth` |
+| Late move pruning | ≤ 6 | Quiet moves from number `(LmpBase + LmpMul * depth²) / 100`, or half of that when not improving |
+| Futility pruning | ≤ 6 | Quiet moves when static evaluation `+ FutBase + FutMul * depth` ≤ alpha |
+| SEE pruning | ≤ 8 | Quiet moves losing more than `SeeQuiet * depth`, captures losing more than `SeeCapture * depth` |
 
 ### Singular extensions
 
-At depth ≥ 8, the TT move is tested if its entry is at most 3 plies shallower than the node and is not an upper bound or a mate score. The same node is searched again without that move, to depth `(depth - 1) / 2`, against `sBeta = ttScore - 2 * depth`:
+At depth ≥ 8, the TT move is tested if its entry is at most 3 plies shallower than the node and is not an upper bound or a mate score. The same node is searched again without that move, to depth `(depth - 1) / 2`, against `sBeta = ttScore - SingMargin * depth / 16`:
 
 - Every other move fails low: the TT move is singular and is extended by one ply.
 - Otherwise, if `sBeta >= beta`: a second move also beats beta, so the node returns beta (multi-cut).
@@ -74,11 +76,11 @@ The verification search skips the TT probe and store, null move, razoring, rever
 
 ### Late move reductions
 
-Quiet moves from the third onward are reduced at depth ≥ 3 when not in check. The base is `0.75 + ln(depth) * ln(moveIndex) / 2.25`, then:
+Quiet moves from the third onward are reduced at depth ≥ 3 when not in check. The base is `(LmrBase + 10000 * ln(depth) * ln(moveIndex) / LmrDiv) / 100`, then:
 
 - one ply less at PV nodes, for killers, and for moves that give check
 - one ply more when not improving
-- adjusted by `(history + continuation history) / 8192`
+- adjusted by `(history + continuation history) / LmrHist`
 
 A reduced move that beats alpha is searched again at full depth, and then with the full window if it lands inside it.
 
@@ -91,7 +93,7 @@ Quiet history is the sum of three values:
 - **Main history** by `[piece][to]`.
 - **Continuation history** by `[earlier piece][earlier to][piece][to]`, looked up for the move one ply ago and the move two plies ago. Both lookups share one table.
 
-A quiet cutoff adds `min(1500, 150 * depth)` to the move and subtracts it from the quiet moves tried before it. The gravity update `h += bonus - h * |bonus| / 16384` keeps values bounded. Between searches of a game, main history is halved, and continuation history and countermoves are kept. `ucinewgame` clears everything.
+A quiet cutoff adds `min(HistBonusMax, HistBonusMul * depth)` to the move and subtracts it from the quiet moves tried before it. The gravity update `h += bonus - h * |bonus| / 16384` keeps values bounded. Between searches of a game, main history is halved, and continuation history and countermoves are kept. `ucinewgame` clears everything.
 
 ### Quiescence
 
@@ -179,4 +181,5 @@ Validation loss is therefore slightly optimistic, and only a match decides wheth
 - **`perft`** checks move generation against known node counts for two positions.
 - **`bench`** searches 40 fixed positions from a cleared state. The node count identifies the search behaviour for a given evaluation.
 - **`evalcheck`** compares the incremental int16 evaluation with `nnueEvaluateFloat()` over random games that include take-backs.
+- **`spsa.py`** tunes the constants in `src/tune.h` by self-play, on a build with `-DTUNE=ON`. The result still has to pass `sprt.py`.
 - **`sprt.py`** plays game pairs with colours swapped and runs a pentanomial GSPRT on logistic Elo. It adjudicates wins when both engines report 1000 cp or more, and late draws when both stay within 10 cp.
