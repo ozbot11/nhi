@@ -45,6 +45,7 @@ class UCIEngine:
         )
         self._send("uci")
         self._wait_for("uciok")
+        self._send("setoption name OwnBook value false")   # book moves have no score
         self._send(f"setoption name UseNNUE value {'true' if use_nnue else 'false'}")
         self._send("isready")
         self._wait_for("readyok")

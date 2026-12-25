@@ -42,7 +42,7 @@ Two optional files are read from the **working directory**, which is not necessa
 | File | Contents |
 |------|----------|
 | `nn.bin` | NNUE network, format v2 or v3. Used instead of the built-in network, if there is one. Not in the repository; train one as below. |
-| `book.bin` | Opening book in Polyglot format. Build one as [below](#build-an-opening-book), or use any other Polyglot book. |
+| `book.bin` | Opening book in Polyglot format. The one in the repository comes from Nhi's own searches; [below](#build-an-opening-book) is how to rebuild it. Any other Polyglot book works too. |
 
 At startup the engine reports on stderr whether it found them.
 
