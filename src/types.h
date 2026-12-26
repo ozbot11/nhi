@@ -1,6 +1,7 @@
 #pragma once
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <string>
 #include <vector>
 
@@ -57,10 +58,11 @@ struct Move {
         : from((uint8_t)f), to((uint8_t)t), promotion(promo), isCastling(castling), isEnPassant(ep) {}
 
     bool operator==(const Move& o) const {
-        return from == o.from && to == o.to &&
-               promotion == o.promotion &&
-               isCastling == o.isCastling &&
-               isEnPassant == o.isEnPassant;
+        // The first four fields at once: this runs for every move ordered
+        uint32_t a, b;
+        std::memcpy(&a, &from, 4);
+        std::memcpy(&b, &o.from, 4);
+        return a == b && isEnPassant == o.isEnPassant;
     }
     bool isNull() const { return from == 0 && to == 0; }
 };

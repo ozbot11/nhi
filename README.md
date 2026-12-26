@@ -38,7 +38,7 @@ Both versions played the same five engines under the same conditions, described 
 
 ## Build
 
-Requires CMake 3.16+ and GCC or Clang. MSVC does not work: the code uses `__builtin_ctzll` and `std::aligned_alloc`.
+Requires CMake 3.16+ and GCC or Clang. MSVC does not work: the code uses `__builtin_ctzll`.
 
 ```bash
 cmake -S . -B build
@@ -103,7 +103,7 @@ python train/generate.py --engine build/chess_engine --workers 16 \
 
 Labels come from the handcrafted evaluation. With `--use-nnue` they come from `nn.bin` in the working directory.
 
-**2. Train.** `--hidden` is the width per perspective (a multiple of 16, at most 1024) and `--buckets` the number of king buckets (1, 4 or 8). Validation data is held out in blocks of 4096 rows, so the file needs many times that.
+**2. Train.** `--hidden` is the width per perspective (a multiple of 32, at most 1024) and `--buckets` the number of king buckets (1, 4 or 8). Validation data is held out in blocks of 4096 rows, so the file needs many times that.
 
 ```bash
 # 256 wide, no king buckets (format v2)
