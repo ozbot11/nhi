@@ -16,6 +16,21 @@ The [releases page](https://github.com/ozbot11/nhi/releases) has programs for 64
 
 Nhi has no board of its own. Add it as a UCI engine in a chess program such as Cute Chess, Arena or BanksiaGUI, and set `Threads` and `Hash` there. On Linux, make the file executable first: `chmod +x nhi-*`.
 
+## Strength
+
+Nhi 1.0 rates about **3296 ± 20** on the [CCRL Blitz](https://computerchess.org.uk/ccrl/404/) scale with one thread. This is our own estimate, not an official CCRL rating. It comes from 1,000 games on December 24, 2026, against five engines from that list:
+
+| Opponent | CCRL Blitz | Games | Wins | Draws | Losses | Score |
+|----------|-----------:|------:|-----:|------:|-------:|------:|
+| 4ku 3.0 | 2893 | 200 | 166 | 26 | 8 | 89.5% |
+| Inanis 1.5.0 | 2994 | 200 | 143 | 40 | 17 | 81.5% |
+| Wahoo 4.0.0 | 3095 | 200 | 132 | 46 | 22 | 77.5% |
+| Simbelmyne 1.10.0 | 3237 | 200 | 96 | 55 | 49 | 61.8% |
+| Weiss 2.0 | 3319 | 200 | 59 | 70 | 71 | 47.0% |
+| **Total** | | **1,000** | **596** | **237** | **167** | **71.5%** |
+
+All the games, the conditions and the calculation are in [matches/nhi-1.0-rating](matches/nhi-1.0-rating/README.md).
+
 ## Build
 
 Requires CMake 3.16+ and GCC or Clang. MSVC does not work: the code uses `__builtin_ctzll` and `std::aligned_alloc`.
