@@ -18,7 +18,7 @@ Nhi has no board of its own. Add it as a UCI engine in a chess program such as C
 
 ## Strength
 
-Nhi 1.1 rates about **3394 ± 21** on the [CCRL Blitz](https://computerchess.org.uk/ccrl/404/) scale with one thread. This is our own estimate, not an official CCRL rating. It comes from 1,000 games on December 26, 2026, against five engines from that list:
+Nhi 1.1 rates about **3394 ± 21** on the [CCRL Blitz](https://computerchess.org.uk/ccrl/404/) scale with one thread, **about 98 more than Nhi 1.0**. This is our own estimate, not an official CCRL rating. It comes from 1,000 games on December 26, 2026, against five engines from that list:
 
 | Opponent | CCRL Blitz | Games | Wins | Draws | Losses | Score |
 |----------|-----------:|------:|-----:|------:|-------:|------:|
@@ -29,7 +29,12 @@ Nhi 1.1 rates about **3394 ± 21** on the [CCRL Blitz](https://computerchess.org
 | Weiss 2.0 | 3319 | 200 | 87 | 70 | 43 | 61.0% |
 | **Total** | | **1,000** | **701** | **207** | **92** | **80.5%** |
 
-In the same match, Nhi 1.0 rated [3296 ± 20](matches/nhi-1.0-rating/README.md), which also describes the conditions. Playing each other, Nhi 1.1 beat 1.0 by 116 ± 11 Elo over 2,000 games.
+| Version | Rating | Change |
+|---------|-------:|-------:|
+| Nhi 1.1 | 3394 ± 21 | +98 |
+| Nhi 1.0 | 3296 ± 20 | |
+
+Both versions played the same five engines under the same conditions, described with the games of the [1.0 match](matches/nhi-1.0-rating/README.md). Playing each other, Nhi 1.1 beat 1.0 by 116 ± 11 Elo over 2,000 games.
 
 ## Build
 
