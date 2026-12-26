@@ -14,7 +14,8 @@ itself: every position is searched once at the given depth, the score becomes
 the label and the best move is played. Positions that are in check, or where
 the best move is a capture or promotion, are not recorded (they aren't quiet).
 Games stop at mate, a draw, or once one side is clearly winning.
-Output: CSV with columns  fen,score_cp  (score from White's perspective).
+Output: CSV with columns  fen,score_cp,result  (White's perspective; result is
+1, 0.5 or 0, or empty when the game was cut off undecided).
 
 Mate scores are not centipawns, so the game ends without a row when one appears.
 By default the engine is told not to use nn.bin, so labels come from the
@@ -102,8 +103,8 @@ WIN_PLIES          = 4     # ... for this many plies in a row
 MAX_PLIES          = 300
 
 
-def play_selfplay_game(engine: "UCIEngine", depth: int, random_plies: int) -> list[tuple[str, int]]:
-    """Play one engine-vs-itself game and return (fen, score White POV) rows."""
+def play_selfplay_game(engine: "UCIEngine", depth: int, random_plies: int) -> list[tuple[str, int, str]]:
+    """Play one engine-vs-itself game and return (fen, score, result) rows, White POV."""
     board = chess.Board()
     engine.new_game()
 
@@ -123,7 +124,7 @@ def play_selfplay_game(engine: "UCIEngine", depth: int, random_plies: int) -> li
     else:
         return []
 
-    rows, big = [], 0
+    rows, big, result = [], 0, ""
     while not board.is_game_over(claim_draw=True) and board.ply() < MAX_PLIES:
         fen = board.fen()
         score, best, is_mate = engine.search(fen, depth)
@@ -132,7 +133,9 @@ def play_selfplay_game(engine: "UCIEngine", depth: int, random_plies: int) -> li
         move = chess.Move.from_uci(best)
         if move not in board.legal_moves:
             break
+        white_ahead = (score is not None and score > 0) == (board.turn == chess.WHITE)
         if is_mate:
+            result = "1" if white_ahead else "0"
             break   # the game is decided; mate scores aren't centipawns anyway
 
         quiet = not board.is_check() and not board.is_capture(move) and move.promotion is None
@@ -141,9 +144,13 @@ def play_selfplay_game(engine: "UCIEngine", depth: int, random_plies: int) -> li
 
         big = big + 1 if score is not None and abs(score) >= WIN_ADJUDICATE else 0
         if big >= WIN_PLIES:
+            result = "1" if white_ahead else "0"
             break
         board.push(move)
-    return rows
+    outcome = board.outcome(claim_draw=True)
+    if outcome:
+        result = {"1-0": "1", "0-1": "0"}.get(outcome.result(), "0.5")
+    return [(fen, score, result) for fen, score in rows]
 
 
 def main():
@@ -167,6 +174,9 @@ def main():
     existing = 0
     if os.path.exists(args.out):
         with open(args.out, newline="") as rf:
+            if "result" not in rf.readline():
+                raise SystemExit(f"{args.out} has no result column; use a new --out")
+            rf.seek(0)
             existing = sum(1 for _ in rf) - 1  # subtract header
         existing = max(existing, 0)
         print(f"Resuming: {existing} positions already in {args.out}")
@@ -198,15 +208,15 @@ def main():
         with open(args.out, file_mode, newline="") as f:
             writer = csv.writer(f)
             if existing == 0:
-                writer.writerow(["fen", "score_cp"])
+                writer.writerow(["fen", "score_cp", "result"])
 
             # One task is one game, so each game's rows are written together.
             # train.py --val-split blocks relies on this.
             for rows in pool.imap_unordered(_worker_game, range(args.games)):
-                for fen, score in rows:
+                for row in rows:
                     if total >= args.max_pos:
                         break
-                    writer.writerow([fen, score])
+                    writer.writerow(row)
                     total += 1
                 f.flush()
                 done += 1
@@ -255,7 +265,7 @@ def _worker_init(engine_path: str, use_nnue: bool, depth: int):
     _depth = depth
 
 
-def _worker_game(_idx: int) -> list[tuple[str, int]]:
+def _worker_game(_idx: int) -> list[tuple[str, int, str]]:
     return play_selfplay_game(_engine, _depth, random_plies=random.randint(6, 10))
 
 

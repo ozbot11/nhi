@@ -159,11 +159,11 @@ The 32 → 1 layer stays in float. Output is clamped to ±20000 cp to keep it aw
 
 ## Training
 
-**Data** (`train/generate.py`). Each game opens with 6 to 10 random plies and is retried if a shallow search already sees one side more than 300 cp ahead. The engine then plays itself at fixed depth, and the search that picks the move also labels the position. Positions in check, or whose best move is a capture or promotion, are not recorded. A game ends at a mate score, a draw, 300 plies, or 4 plies in a row at 1500 cp or more. Labels are centipawns from White's view.
+**Data** (`train/generate.py`). Each game opens with 6 to 10 random plies and is retried if a shallow search already sees one side more than 300 cp ahead. The engine then plays itself at fixed depth, and the search that picks the move also labels the position. Positions in check, or whose best move is a capture or promotion, are not recorded. A game ends at a mate score, a draw, 300 plies, or 4 plies in a row at 1500 cp or more. Labels are centipawns from White's view, followed by the result of the game (1, 0.5 or 0), which is empty for games stopped at 300 plies.
 
 `train/data.csv` is an early sample that predates this generator.
 
-**Training** (`train/train.py`). Labels are clamped to ±2000 cp, and rows at ±20000 or beyond are dropped as mates. The loss is the squared error between `sigmoid(cp / 400)` of prediction and label, which weights errors near equality more than errors in decided positions. The optimizer is Adam, or AdamW with `--wd`, with a cosine schedule. The epoch with the lowest validation loss is exported.
+**Training** (`train/train.py`). Labels are clamped to ±2000 cp, and rows at ±20000 or beyond are dropped as mates. The loss is the squared error between `sigmoid(cp / 400)` of prediction and label, which weights errors near equality more than errors in decided positions. With `--result-weight W`, the target is `(1 - W) * sigmoid(cp / 400) + W * result` for rows that have a result. The optimizer is Adam, or AdamW with `--wd`, with a cosine schedule. The epoch with the lowest validation loss is exported.
 
 - **Initialization.** The output bias starts at the mean label and the second-layer biases at 0.5. Otherwise the first steps push every unit out of the clamp's range, where it has no gradient, and the network collapses to a constant.
 - **Factorizer** (`--factorizer`, with buckets). A set of 768 rows shared by all buckets is trained alongside the bucket rows and added into them at export. The engine never sees it.
