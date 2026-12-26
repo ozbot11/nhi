@@ -22,7 +22,7 @@
 #include <vector>
 
 static std::vector<std::pair<int,int>> g_gameMoves;
-static const char* const ENGINE_NAME   = "Nhi 1.0";
+static const char* const ENGINE_NAME   = "Nhi 1.1";
 static const char* const ENGINE_AUTHOR = "ozbot11";
 
 // EvalFile value that stands for the network built into the binary

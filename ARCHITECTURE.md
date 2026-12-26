@@ -7,7 +7,7 @@
 | `search.*`, `tt.*` | Search, move ordering, time checks, transposition table |
 | `eval.*`, `nnue.*` | Handcrafted evaluation, NNUE inference |
 | `uci.*`, `book.*` | UCI loop, time allocation, bench, Polyglot book |
-| `train/`, `scripts/` | Self-play data, training, network check, SPRT |
+| `train/`, `scripts/` | Self-play data, training, network check, opening book, SPRT |
 
 The search runs on one or more threads (Lazy SMP). Each thread's state is in a `Worker`; they share only the transposition table.
 
@@ -30,7 +30,7 @@ The en passant square is set, and hashed, after every double pawn push, even whe
 
 ## Search
 
-`iterativeDeepening()` calls `searchRoot()`, which calls `alphaBetaSearch()` and, at depth 0, `quiescence()`. Scores are centipawns for the side to move. The search is fail-hard, except where a transposition table hit or reverse futility pruning returns its score directly.
+`iterativeDeepening()` calls `searchRoot()`, which calls `alphaBetaSearch()` and, at depth 0, `quiescence()`. Scores are centipawns for the side to move. The search is fail-soft: a score outside the window is returned as found, as a bound on the true score.
 
 Names in `code` such as `RfpMargin` below are constants in `src/tune.h`. Their values come from self-play tuning (see Testing).
 
@@ -68,8 +68,8 @@ These apply at non-PV nodes that are not in check, after the first move, and nev
 
 At depth ≥ 8, the TT move is tested if its entry is at most 3 plies shallower than the node and is not an upper bound or a mate score. The same node is searched again without that move, to depth `(depth - 1) / 2`, against `sBeta = ttScore - SingMargin * depth / 16`:
 
-- Every other move fails low: the TT move is singular and is extended by one ply.
-- Otherwise, if `sBeta >= beta`: a second move also beats beta, so the node returns beta (multi-cut).
+- Every other move fails low: the TT move is singular and is extended by one ply. At non-PV nodes it gets two plies if they fail low by more than `DoubleMargin`, at most six times per path.
+- Otherwise, if `sBeta >= beta`: a second move also beats beta, so the node returns `sBeta` (multi-cut).
 - Otherwise, if `ttScore >= beta`: the TT move is reduced by one ply.
 
 The verification search skips the TT probe and store, null move, razoring, reverse futility pruning and internal iterative reduction. It also runs the check extension again, so the caller subtracts one ply when in check. Singular tests stop at ply `2 * rootDepth` to prevent runaway extensions.
@@ -159,11 +159,11 @@ The 32 → 1 layer stays in float. Output is clamped to ±20000 cp to keep it aw
 
 ## Training
 
-**Data** (`train/generate.py`). Each game opens with 6 to 10 random plies and is retried if a shallow search already sees one side more than 300 cp ahead. The engine then plays itself at fixed depth, and the search that picks the move also labels the position. Positions in check, or whose best move is a capture or promotion, are not recorded. A game ends at a mate score, a draw, 300 plies, or 4 plies in a row at 1500 cp or more. Labels are centipawns from White's view.
+**Data** (`train/generate.py`). Each game opens with 6 to 10 random plies and is retried if a shallow search already sees one side more than 300 cp ahead. The engine then plays itself at fixed depth, and the search that picks the move also labels the position. Positions in check, or whose best move is a capture or promotion, are not recorded. A game ends at a mate score, a draw, 300 plies, or 4 plies in a row at 1500 cp or more. Labels are centipawns from White's view, followed by the result of the game (1, 0.5 or 0), which is empty for games stopped at 300 plies.
 
 `train/data.csv` is an early sample that predates this generator.
 
-**Training** (`train/train.py`). Labels are clamped to ±2000 cp, and rows at ±20000 or beyond are dropped as mates. The loss is the squared error between `sigmoid(cp / 400)` of prediction and label, which weights errors near equality more than errors in decided positions. The optimizer is Adam, or AdamW with `--wd`, with a cosine schedule. The epoch with the lowest validation loss is exported.
+**Training** (`train/train.py`). Labels are clamped to ±2000 cp, and rows at ±20000 or beyond are dropped as mates. The loss is the squared error between `sigmoid(cp / 400)` of prediction and label, which weights errors near equality more than errors in decided positions. With `--result-weight W`, the target is `(1 - W) * sigmoid(cp / 400) + W * result` for rows that have a result. The optimizer is Adam, or AdamW with `--wd`, with a cosine schedule. The epoch with the lowest validation loss is exported.
 
 - **Initialization.** The output bias starts at the mean label and the second-layer biases at 0.5. Otherwise the first steps push every unit out of the clamp's range, where it has no gradient, and the network collapses to a constant.
 - **Factorizer** (`--factorizer`, with buckets). A set of 768 rows shared by all buckets is trained alongside the bucket rows and added into them at export. The engine never sees it.

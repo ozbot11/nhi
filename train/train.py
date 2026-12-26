@@ -13,7 +13,10 @@ Usage:
 
 Requires:  pip install torch numpy
 
-Input CSV:  fen,score_cp  (White's POV centipawns)
+Input CSV:  fen,score_cp[,result]  (White's POV; result is 1, 0.5, 0 or empty).
+            Files with and without results can be joined. With --result-weight W,
+            a row that has one is trained towards (1-W) * score + W * result,
+            both as win probabilities.
 Output:     nn.bin in the engine's binary format (magic "NNUE", version 2 for
             the plain 256 network, version 3 with king buckets)
 
@@ -151,11 +154,13 @@ def _parse_chunk(job):
     xs = np.full((n, MAX_PIECES), arch.PAD, dtype=np.int16)
     xn = np.full((n, MAX_PIECES), arch.PAD, dtype=np.int16)
     y = np.empty(n, dtype=np.float32)
+    res = np.empty(n, dtype=np.float32)     # NaN = unknown
     k = skipped = 0
     for line in lines:
-        fen, _, sc = line.rpartition(",")
+        fen, sc, r = (line.split(",") + ["", ""])[:3]
         try:
             s = float(sc)
+            r = float(r) if r else float("nan")
         except ValueError:
             skipped += 1
             continue
@@ -168,14 +173,15 @@ def _parse_chunk(job):
         xn[k, :len(b)] = b
         s = max(-SCORE_CLAMP, min(SCORE_CLAMP, s))
         y[k] = s if white else -s
+        res[k] = r if white else 1 - r
         k += 1
-    return xs[:k], xn[:k], y[:k], skipped
+    return xs[:k], xn[:k], y[:k], res[:k], skipped
 
 
 def load_dataset(path: str, arch: "Arch", max_rows: int = 0, workers: int = 0,
                  cache: str = ""):
-    """Return (stm int16 [N,32], nstm int16 [N,32], score float32 [N,1]),
-    with scores converted to the side to move's point of view.
+    """Return (stm int16 [N,32], nstm int16 [N,32], score float32 [N,1],
+    result float32 [N,1], NaN where unknown), with scores and results converted to the side to move's point of view.
 
     Parsing runs in parallel worker processes and goes straight into numpy
     arrays (a 30M-row file needs about 4 GB). With --cache, the parsed arrays
@@ -195,8 +201,11 @@ def load_dataset(path: str, arch: "Arch", max_rows: int = 0, workers: int = 0,
         xs = torch.from_numpy(d["xs"][:n])
         xn = torch.from_numpy(d["xn"][:n])
         y = torch.from_numpy(d["y"][:n]).unsqueeze(1)
+        # Caches from before the result column hold no results
+        res = (torch.from_numpy(d["res"][:n]).unsqueeze(1) if "res" in d.files
+               else torch.full_like(y, float("nan")))
         print(f"  {n:,} positions")
-        return xs, xn, y
+        return xs, xn, y, res
 
     print(f"Loading {path} ...")
     t0 = time.time()
@@ -225,8 +234,8 @@ def load_dataset(path: str, arch: "Arch", max_rows: int = 0, workers: int = 0,
 
     parts, skipped, done = [], 0, 0
     with mp.Pool(workers) as pool:
-        for xs_c, xn_c, y_c, sk in pool.imap(_parse_chunk, jobs()):
-            parts.append((xs_c, xn_c, y_c))
+        for xs_c, xn_c, y_c, res_c, sk in pool.imap(_parse_chunk, jobs()):
+            parts.append((xs_c, xn_c, y_c, res_c))
             skipped += sk
             done += len(y_c) + sk
             if done % 2_000_000 < CHUNK:
@@ -234,13 +243,15 @@ def load_dataset(path: str, arch: "Arch", max_rows: int = 0, workers: int = 0,
     xs = np.concatenate([p[0] for p in parts])
     xn = np.concatenate([p[1] for p in parts])
     y = np.concatenate([p[2] for p in parts])
+    res = np.concatenate([p[3] for p in parts])
     del parts
     print(f"  {len(y):,} positions loaded ({skipped} mate-like/bad rows skipped) "
           f"in {time.time() - t0:.1f}s")
     if cache:
-        np.savez(cache, xs=xs, xn=xn, y=y, arch=np.array(arch.tag()))
+        np.savez(cache, xs=xs, xn=xn, y=y, res=res, arch=np.array(arch.tag()))
         print(f"  saved feature cache to {cache}")
-    return torch.from_numpy(xs), torch.from_numpy(xn), torch.from_numpy(y).unsqueeze(1)
+    return (torch.from_numpy(xs), torch.from_numpy(xn), torch.from_numpy(y).unsqueeze(1),
+            torch.from_numpy(res).unsqueeze(1))
 
 
 class NNUE(nn.Module):
@@ -334,11 +345,19 @@ def train(args):
     arch = Arch(args.hidden, args.buckets, not args.no_mirror)
     print(f"Network: H={arch.H}, king buckets={arch.NB}, mirror={arch.mirror}, "
           f"format v{arch.version}")
-    xs_all, xn_all, y_all = load_dataset(args.data, arch, max_rows=args.max_rows,
+    xs_all, xn_all, y_all, res_all = load_dataset(args.data, arch, max_rows=args.max_rows,
                                          workers=args.workers, cache=args.cache)
     n = len(y_all)
     if n < 10:
         raise SystemExit("Not enough positions to train on.")
+    # The training target: a win probability from the score, mixed with the
+    # game's result where it is known
+    t_all = torch.sigmoid(y_all / SIGMOID_SCALE)
+    if args.result_weight > 0:
+        known = ~torch.isnan(res_all)
+        print(f"  {known.sum().item():,} positions have a game result, weight {args.result_weight}")
+        t_all = torch.where(known, torch.lerp(t_all, res_all, args.result_weight), t_all)
+    del res_all
 
     g = torch.Generator().manual_seed(0)
     if args.val_split == "blocks":
@@ -363,6 +382,7 @@ def train(args):
         va, tr = perm[:n_val], perm[n_val:]
     xs_tr, xn_tr, y_tr = xs_all[tr].to(device), xn_all[tr].to(device), y_all[tr].to(device)
     xs_va, xn_va, y_va = xs_all[va].to(device), xn_all[va].to(device), y_all[va].to(device)
+    t_tr, t_va = t_all[tr].to(device), t_all[va].to(device)
     n_tr = len(y_tr)
     print(f"  train={n_tr:,}  validation={n_val:,}")
 
@@ -383,8 +403,8 @@ def train(args):
     scheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs)
     mse = nn.MSELoss()
 
-    def loss_fn(pred_cp, y_cp):
-        return mse(torch.sigmoid(pred_cp / SIGMOID_SCALE), torch.sigmoid(y_cp / SIGMOID_SCALE))
+    def loss_fn(pred_cp, target):
+        return mse(torch.sigmoid(pred_cp / SIGMOID_SCALE), target)
 
     def evaluate_val():
         """Returns (loss, typical error in centipawns) on the held-out set."""
@@ -395,7 +415,7 @@ def train(args):
                 e = s + args.batch
                 pred = model(xs_va[s:e], xn_va[s:e]) * OUT_SCALE
                 yb = y_va[s:e]
-                total += loss_fn(pred, yb).item() * len(yb)
+                total += loss_fn(pred, t_va[s:e]).item() * len(yb)
                 total_cp += mse(pred, yb).item() * len(yb)
         return total / n_val, (total_cp / n_val) ** 0.5
 
@@ -408,7 +428,7 @@ def train(args):
         total_loss = 0.0
         for s in range(0, n_tr, args.batch):
             bi = order[s:s + args.batch]
-            loss = loss_fn(model(xs_tr[bi], xn_tr[bi]) * OUT_SCALE, y_tr[bi])
+            loss = loss_fn(model(xs_tr[bi], xn_tr[bi]) * OUT_SCALE, t_tr[bi])
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
             optimizer.step()
@@ -453,8 +473,11 @@ def main():
                         help="With buckets, also train rows shared by all buckets "
                              "(folded in at export)")
     parser.add_argument("--val-split", choices=["blocks", "random"], default="blocks",
-                        help="blocks: hold out runs of consecutive rows (whole games); "
+                        help="blocks: hold out runs of consecutive rows (most games whole); "
                              "random: individual rows (older behaviour)")
+    parser.add_argument("--result-weight", type=float, default=0.0,
+                        help="How much the game result counts against the score, 0 to 1 "
+                             "(validation losses compare only at the same weight)")
     parser.add_argument("--wd",       type=float, default=0.0,
                         help="AdamW weight decay (0 = plain Adam)")
     parser.add_argument("--save-pt",  action="store_true",
