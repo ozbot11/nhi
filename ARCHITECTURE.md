@@ -30,7 +30,7 @@ The en passant square is set, and hashed, after every double pawn push, even whe
 
 ## Search
 
-`iterativeDeepening()` calls `searchRoot()`, which calls `alphaBetaSearch()` and, at depth 0, `quiescence()`. Scores are centipawns for the side to move. The search is fail-hard, except where a transposition table hit or reverse futility pruning returns its score directly.
+`iterativeDeepening()` calls `searchRoot()`, which calls `alphaBetaSearch()` and, at depth 0, `quiescence()`. Scores are centipawns for the side to move. The search is fail-soft: a score outside the window is returned as found, as a bound on the true score.
 
 Names in `code` such as `RfpMargin` below are constants in `src/tune.h`. Their values come from self-play tuning (see Testing).
 
@@ -68,8 +68,8 @@ These apply at non-PV nodes that are not in check, after the first move, and nev
 
 At depth ≥ 8, the TT move is tested if its entry is at most 3 plies shallower than the node and is not an upper bound or a mate score. The same node is searched again without that move, to depth `(depth - 1) / 2`, against `sBeta = ttScore - SingMargin * depth / 16`:
 
-- Every other move fails low: the TT move is singular and is extended by one ply.
-- Otherwise, if `sBeta >= beta`: a second move also beats beta, so the node returns beta (multi-cut).
+- Every other move fails low: the TT move is singular and is extended by one ply. At non-PV nodes it gets two plies if they fail low by more than `DoubleMargin`, at most six times per path.
+- Otherwise, if `sBeta >= beta`: a second move also beats beta, so the node returns `sBeta` (multi-cut).
 - Otherwise, if `ttScore >= beta`: the TT move is reduced by one ply.
 
 The verification search skips the TT probe and store, null move, razoring, reverse futility pruning and internal iterative reduction. It also runs the check extension again, so the caller subtracts one ply when in check. Singular tests stop at ply `2 * rootDepth` to prevent runaway extensions.

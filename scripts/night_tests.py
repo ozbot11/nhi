@@ -25,7 +25,7 @@ import subprocess
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NEEDS = {"USE_CONT_HIST_LMR": "USE_CONT_HIST"}
+NEEDS = {"USE_CONT_HIST_LMR": "USE_CONT_HIST", "USE_DOUBLE_EXT": "USE_FAIL_SOFT"}
 
 p = argparse.ArgumentParser()
 p.add_argument("--work", required=True)

@@ -21,6 +21,7 @@
     X(SeeQuiet,     51,   10,   120,   8)    /* material a move may lose, per depth */ \
     X(SeeCapture,   91,   30,   200,   12)   \
     X(SingMargin,   31,   8,    80,    6)    /* singular extensions, 1/16 cp per depth */ \
+    X(DoubleMargin, 20,   0,    80,    6)    /* extra margin for two plies, in cp */ \
     X(CorrWeight,   16,   4,    40,    3)    /* correction history, highest weight */ \
     X(HistBonusMax, 1569, 500,  3500,  200)  \
     X(HistBonusMul, 174,  50,   350,   20)   /* per depth */

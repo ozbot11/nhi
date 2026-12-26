@@ -52,6 +52,13 @@ SEARCH_PARAMS(X)
 #define USE_RAZORING 1         // hopeless at low depth: only try captures
 #endif
 
+#ifndef USE_FAIL_SOFT
+#define USE_FAIL_SOFT 1        // return the best score found, also outside the window
+#endif
+#ifndef USE_DOUBLE_EXT
+#define USE_DOUBLE_EXT 1       // extend a very singular move by two plies
+#endif
+
 // History heuristic: quiet move scores by [piece][to], kept in
 // (-HISTORY_MAX, HISTORY_MAX) by a "gravity" update: big values move less, so
 // old information fades.
@@ -211,6 +218,7 @@ struct Worker {
     // Move made at each ply of the current path (EMPTY for a null move)
     struct { Piece piece; int to; } moveStack[MAX_PLY + 1];
     Move     excluded[MAX_PLY + 1];      // singular search: move left out at this ply
+    int      doubleExt[MAX_PLY + 1];     // double extensions on the path to this ply
     int      rootDepth = 0;
     bool     timesUp   = false;
 
@@ -396,8 +404,9 @@ int Worker::quiescence(Board& board, int alpha, int beta, int ply) {
     }
 
     int standPat = staticEvalOf(board);
-    if (standPat >= beta) return beta;
+    if (standPat >= beta) return USE_FAIL_SOFT ? standPat : beta;
     if (standPat > alpha) alpha = standPat;
+    int best = standPat;
 
     MoveList moves = generateMoves(board, true);  // captures + promotions
     // Without MVV-LVA ordering the quiescence tree explodes
@@ -413,15 +422,16 @@ int Worker::quiescence(Board& board, int alpha, int beta, int ply) {
         int score = -quiescence(board, -beta, -alpha, ply + 1);
         board.undoMove();
 
-        if (score >= beta) return beta;
+        if (score >= beta) return USE_FAIL_SOFT ? score : beta;
         if (score > alpha) alpha = score;
+        if (score > best)  best  = score;
     }
-    return alpha;
+    return USE_FAIL_SOFT ? best : alpha;
 }
 
-// Principal variation search, fail-hard except where the TT or reverse futility
-// pruning returns a score directly. extLeft is unused: it was once a budget
-// for check extensions, and is only passed on to the recursive calls.
+// Principal variation search, fail-soft: a score outside the window is a bound on
+// the true one, and as tight as the search could tell. extLeft is unused: it was
+// once a budget for check extensions, and is only passed on to the recursive calls.
 int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
                             bool inNullMove, int ply, int extLeft) {
     countNode();
@@ -448,7 +458,8 @@ int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
 
     if (depth <= 0) return quiescence(board, alpha, beta, ply);
 
-    searchStack[ply] = board.zobristHash;
+    searchStack[ply]   = board.zobristHash;
+    doubleExt[ply + 1] = doubleExt[ply];
 
     int origAlpha = alpha;
     const bool isPV = beta - alpha > 1;
@@ -526,7 +537,9 @@ int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
             if (oldEP >= 0)
                 board.zobristHash ^= Zobrist::epKeys[fileOf(oldEP)];
 
-            if (!timesUp && score >= beta) return beta;
+            // A mate found after passing is not proven
+            if (!timesUp && score >= beta)
+                return USE_FAIL_SOFT && score < MATE_BOUND ? score : beta;
         }
     }
 
@@ -553,6 +566,7 @@ int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
     int   nQuiets = 0;
 
     Move bestMove = NULL_MOVE;
+    int  bestScore = -INF_SCORE;
     int moveIdx = 0;
 
     for (size_t mi = 0; mi < moves.size(); ++mi) {
@@ -569,7 +583,11 @@ int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
             if (depth <= 6 &&
                 moveIdx >= (Tune::LmpBase + Tune::LmpMul * depth * depth) / (100 * (2 - improving))) continue;
             // Futility pruning: even a good quiet move won't reach alpha
-            if (depth <= 6 && staticEval + Tune::FutBase + Tune::FutMul * depth <= alpha) continue;
+            const int futility = staticEval + Tune::FutBase + Tune::FutMul * depth;
+            if (depth <= 6 && futility <= alpha) {
+                bestScore = std::max(bestScore, futility);
+                continue;
+            }
         }
         // SEE pruning: moves that lose too much material at shallow depth
         if (!isPV && !inCheck && moveIdx > 0 && alpha > -MATE_BOUND && depth <= 8 &&
@@ -590,11 +608,18 @@ int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
             excluded[ply] = NULL_MOVE;
             pvLen[ply] = 0;
             if (timesUp) return 0;
-            if (s < sBeta)            extension = 1;
-            else if (sBeta >= beta)   return beta;     // multi-cut: another move also beats beta
+            if (s < sBeta) {
+                extension = 1;
+                // Far below (needs USE_FAIL_SOFT to show): one ply more, a limited
+                // number of times per path
+                if (USE_DOUBLE_EXT && !isPV && s < sBeta - Tune::DoubleMargin && doubleExt[ply] < 6)
+                    extension = 2;
+            }
+            else if (sBeta >= beta)   return USE_FAIL_SOFT ? sBeta : beta;     // multi-cut: another move also beats beta
             else if (ttScore >= beta) extension = -1;  // not singular, likely cutoff anyway
         }
         const int newDepth = depth - 1 + extension;
+        doubleExt[ply + 1] = doubleExt[ply] + (extension == 2);
 
         moveStack[ply] = {movingPiece, m.to};
         board.makeMove(m);
@@ -610,7 +635,8 @@ int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
             if (reps >= 1) {
                 score = -10;
                 board.undoMove();
-                if (score >= beta) return beta;
+                if (score >= beta) return USE_FAIL_SOFT ? score : beta;
+                if (score > bestScore) bestScore = score;
                 if (score > alpha) {
                     alpha = score;
                     bestMove = m;
@@ -662,10 +688,11 @@ int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
         if (timesUp) return 0;
 
         if (score >= beta) {
+            const int result = USE_FAIL_SOFT ? score : beta;
             if (!singularSearch) {
-                TT::store(board.zobristHash, depth, scoreToTT(beta, ply), TT_LOWERBOUND, m);
-                if (USE_CORR_HIST && !inCheck && isQuiet && beta > staticEval && beta < MATE_BOUND)
-                    updateCorrection(board, depth, beta - staticEval);
+                TT::store(board.zobristHash, depth, scoreToTT(result, ply), TT_LOWERBOUND, m);
+                if (USE_CORR_HIST && !inCheck && isQuiet && beta > staticEval && result < MATE_BOUND)
+                    updateCorrection(board, depth, result - staticEval);
             }
             if (isQuiet && ply < MAX_PLY) {
                 if (!(m == killers[ply][0])) {
@@ -685,12 +712,13 @@ int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
                 }
                 if (prevPiece != EMPTY) counter[prevPiece][prevTo] = m;
             }
-            return beta;
+            return result;
         }
         if (isQuiet && nQuiets < 64) {
             quietsTried[nQuiets]   = m;
             quietPieces[nQuiets++] = movingPiece;
         }
+        if (score > bestScore) bestScore = score;
         if (score > alpha) {
             alpha    = score;
             bestMove = m;
@@ -699,17 +727,20 @@ int Worker::alphaBetaSearch(Board& board, int depth, int alpha, int beta,
         ++moveIdx;
     }
 
-    if (singularSearch) return alpha;
+    // Alpha may also come from the TT, as a proven lower bound. No move searched
+    // at all is only possible in a singular search.
+    if (!USE_FAIL_SOFT || alpha > origAlpha || bestScore == -INF_SCORE) bestScore = alpha;
+    if (singularSearch) return bestScore;
 
     uint8_t flag = (alpha > origAlpha) ? TT_EXACT : TT_UPPERBOUND;
     // The result says how wrong the static eval was, unless it is only a bound on
     // the wrong side or came from a capture the eval can't foresee.
-    if (USE_CORR_HIST && !inCheck && std::abs(alpha) < MATE_BOUND &&
-        (flag == TT_EXACT ? board.squares[bestMove.to] == EMPTY : alpha < staticEval))
-        updateCorrection(board, depth, alpha - staticEval);
+    if (USE_CORR_HIST && !inCheck && std::abs(bestScore) < MATE_BOUND &&
+        (flag == TT_EXACT ? board.squares[bestMove.to] == EMPTY : bestScore < staticEval))
+        updateCorrection(board, depth, bestScore - staticEval);
     if (USE_TT_KEEP_MOVE && bestMove.isNull()) bestMove = ttMove;
-    TT::store(board.zobristHash, depth, scoreToTT(alpha, ply), flag, bestMove);
-    return alpha;
+    TT::store(board.zobristHash, depth, scoreToTT(bestScore, ply), flag, bestMove);
+    return bestScore;
 }
 
 void Worker::clear() {
@@ -826,6 +857,7 @@ void Worker::run(Board& board, int maxDepth, int softLimitMs) {
     bestScore      = -INF_SCORE;
     completedDepth = 0;
     for (int i = 0; i <= MAX_PLY; ++i) {
+        doubleExt[i] = 0;
         evalStack[i] = -INF_SCORE;
         excluded[i]  = NULL_MOVE;
     }
