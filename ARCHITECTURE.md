@@ -159,7 +159,7 @@ The 32 → 1 layer stays in float. Output is clamped to ±20000 cp to keep it aw
 
 ## Training
 
-**Data** (`train/generate.py`). Each game opens with 6 to 10 random plies and is retried if a shallow search already sees one side more than 300 cp ahead. The engine then plays itself at fixed depth, and the search that picks the move also labels the position. Positions in check, or whose best move is a capture or promotion, are not recorded. A game ends at a mate score, a draw, 300 plies, or 4 plies in a row at 1500 cp or more. Labels are centipawns from White's view, followed by the result of the game (1, 0.5 or 0), which is empty for games stopped at 300 plies.
+**Data** (`train/generate.py`). Each game opens with 6 to 10 random plies and is retried if a shallow search already sees one side more than 300 cp ahead. The engine then plays itself at fixed depth, and the search that picks the move also labels the position. Positions in check, or whose best move is a capture or promotion, are not recorded. A game ends at a mate score, a draw, 300 plies, or 4 plies in a row at 1500 cp or more. Labels are centipawns from White's view, followed by the result of the game (1, 0.5 or 0), which is empty for games stopped at 300 plies, and the move the search picked.
 
 `train/data.csv` is an early sample that predates this generator.
 

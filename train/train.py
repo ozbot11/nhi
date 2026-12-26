@@ -13,7 +13,8 @@ Usage:
 
 Requires:  pip install torch numpy
 
-Input CSV:  fen,score_cp[,result]  (White's POV; result is 1, 0.5, 0 or empty).
+Input CSV:  fen,score_cp[,result[,move]]  (White's POV; result is 1, 0.5, 0 or empty;
+            move is ignored).
             Files with and without results can be joined. With --result-weight W,
             a row that has one is trained towards (1-W) * score + W * result,
             both as win probabilities.

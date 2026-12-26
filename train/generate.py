@@ -14,8 +14,9 @@ itself: every position is searched once at the given depth, the score becomes
 the label and the best move is played. Positions that are in check, or where
 the best move is a capture or promotion, are not recorded (they aren't quiet).
 Games stop at mate, a draw, or once one side is clearly winning.
-Output: CSV with columns  fen,score_cp,result  (White's perspective; result is
-1, 0.5 or 0, or empty when the game was cut off undecided).
+Output: CSV with columns  fen,score_cp,result,move  (White's perspective; result
+is 1, 0.5 or 0, or empty when the game was cut off undecided; move is the one the
+search picked, which train.py does not use).
 
 Mate scores are not centipawns, so the game ends without a row when one appears.
 By default the engine is told not to use nn.bin, so labels come from the
@@ -104,8 +105,8 @@ WIN_PLIES          = 4     # ... for this many plies in a row
 MAX_PLIES          = 300
 
 
-def play_selfplay_game(engine: "UCIEngine", depth: int, random_plies: int) -> list[tuple[str, int, str]]:
-    """Play one engine-vs-itself game and return (fen, score, result) rows, White POV."""
+def play_selfplay_game(engine: "UCIEngine", depth: int, random_plies: int) -> list[tuple[str, int, str, str]]:
+    """Play one engine-vs-itself game and return (fen, score, result, move) rows, White POV."""
     board = chess.Board()
     engine.new_game()
 
@@ -141,7 +142,7 @@ def play_selfplay_game(engine: "UCIEngine", depth: int, random_plies: int) -> li
 
         quiet = not board.is_check() and not board.is_capture(move) and move.promotion is None
         if quiet and score is not None:
-            rows.append((fen, score if board.turn == chess.WHITE else -score))
+            rows.append((fen, score if board.turn == chess.WHITE else -score, best))
 
         big = big + 1 if score is not None and abs(score) >= WIN_ADJUDICATE else 0
         if big >= WIN_PLIES:
@@ -151,7 +152,7 @@ def play_selfplay_game(engine: "UCIEngine", depth: int, random_plies: int) -> li
     outcome = board.outcome(claim_draw=True)
     if outcome:
         result = {"1-0": "1", "0-1": "0"}.get(outcome.result(), "0.5")
-    return [(fen, score, result) for fen, score in rows]
+    return [(fen, score, result, best) for fen, score, best in rows]
 
 
 def main():
@@ -175,8 +176,8 @@ def main():
     existing = 0
     if os.path.exists(args.out):
         with open(args.out, newline="") as rf:
-            if "result" not in rf.readline():
-                raise SystemExit(f"{args.out} has no result column; use a new --out")
+            if "move" not in rf.readline():
+                raise SystemExit(f"{args.out} has no move column; use a new --out")
             rf.seek(0)
             existing = sum(1 for _ in rf) - 1  # subtract header
         existing = max(existing, 0)
@@ -209,7 +210,7 @@ def main():
         with open(args.out, file_mode, newline="") as f:
             writer = csv.writer(f)
             if existing == 0:
-                writer.writerow(["fen", "score_cp", "result"])
+                writer.writerow(["fen", "score_cp", "result", "move"])
 
             # One task is one game, so each game's rows are written together.
             # train.py --val-split blocks relies on this.
@@ -266,7 +267,7 @@ def _worker_init(engine_path: str, use_nnue: bool, depth: int):
     _depth = depth
 
 
-def _worker_game(_idx: int) -> list[tuple[str, int, str]]:
+def _worker_game(_idx: int) -> list[tuple[str, int, str, str]]:
     return play_selfplay_game(_engine, _depth, random_plies=random.randint(6, 10))
 
 
