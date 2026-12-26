@@ -9,6 +9,7 @@
 #include <algorithm>
 #include <atomic>
 #include <chrono>
+#include <climits>
 #include <cmath>
 #include <cstring>
 #include <iostream>
@@ -360,9 +361,13 @@ void Worker::scoreMoves(const MoveList& moves, int* scores,
 }
 
 static void pickNext(MoveList& moves, int* scores, size_t i) {
-    size_t best = i;
-    for (size_t j = i + 1; j < moves.size(); ++j)
-        if (scores[j] > scores[best]) best = j;
+    // Score and place in one number, so that this is a plain maximum, which the
+    // compiler can vectorize. Of equal scores the first wins. Scores stay far
+    // below 2^23, so nothing overflows.
+    const int n = (int)moves.size();
+    int top = INT_MIN;
+    for (int j = (int)i; j < n; ++j) top = std::max(top, scores[j] * 256 + (255 - j));
+    const size_t best = 255 - (top & 255);
     if (best != i) {
         std::swap(moves[i], moves[best]);
         std::swap(scores[i], scores[best]);
@@ -415,7 +420,8 @@ int Worker::quiescence(Board& board, int alpha, int beta, int ply) {
     for (size_t i = 0; i < moves.size(); ++i) {
         pickNext(moves, scores, i);
         const Move m = moves[i];
-        if (m.promotion == EMPTY && !seeGE(board, m, 0)) continue;
+        // A capture's score is negative when it loses material (SEE < 0)
+        if (m.promotion == EMPTY && scores[i] < 0) continue;
 
         board.makeMove(m);
         TT::prefetch(board.zobristHash);
