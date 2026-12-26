@@ -10,7 +10,7 @@
 #include <new>
 #include <streambuf>
 #include <vector>
-#if defined(__AVX2__)
+#if defined(__AVX2__) || defined(__SSE2__)
 #include <immintrin.h>
 #endif
 
@@ -60,7 +60,7 @@ static int   g_QA = 255;
 static float g_QB = 64.0f;
 static std::vector<int16_t> q_W1;     // [NB*768][H]
 static std::vector<int16_t> q_B1;     // [H]
-static std::vector<int16_t> q_W2t;    // [32][2H] transposed: one row per L2 unit
+static std::vector<int16_t> q_W2;     // [2H][32], units in the order of l2Slot()
 
 static bool g_loaded  = false;
 static bool g_enabled = true;
@@ -242,6 +242,87 @@ static void updatePerspective(const Board& board, int c) {
         applyDeltaT<HT>(k - 1, k, board.history[k - 1], c);
 }
 
+// L2 is a sum over the inputs: each non-zero input adds its row of 32 weights.
+// Only about a third of the inputs are non-zero, so the zero ones are skipped.
+// The rest are taken two at a time: interleaving their two rows lets one
+// multiply-add instruction (pmaddwd) do both products and the sum.
+// The interleaving works inside 128-bit lanes, so the weights are stored in an
+// order that makes the sums come out as units 0, 1, 2, ...
+#if defined(__AVX512BW__)
+#define NNUE_SIMD 1
+using Vec = __m512i;
+static inline Vec  vload(const void* p)          { return _mm512_loadu_si512(p); }
+static inline void vstore(void* p, Vec v)        { _mm512_storeu_si512(p, v); }
+static inline Vec  vset16(int16_t x)             { return _mm512_set1_epi16(x); }
+static inline Vec  vset32(int32_t x)             { return _mm512_set1_epi32(x); }
+static inline Vec  vadd32(Vec a, Vec b)          { return _mm512_add_epi32(a, b); }
+static inline Vec  vmadd(Vec a, Vec b)           { return _mm512_madd_epi16(a, b); }
+static inline Vec  vclamp(Vec v, Vec hi)         { return _mm512_min_epi16(_mm512_max_epi16(v, _mm512_setzero_si512()), hi); }
+static inline Vec  vunpacklo(Vec a, Vec b)       { return _mm512_unpacklo_epi16(a, b); }
+static inline Vec  vunpackhi(Vec a, Vec b)       { return _mm512_unpackhi_epi16(a, b); }
+static inline uint32_t vpositive(Vec v)          { return _mm512_test_epi16_mask(v, v); }
+#elif defined(__AVX2__)
+#define NNUE_SIMD 1
+using Vec = __m256i;
+static inline Vec  vload(const void* p)          { return _mm256_loadu_si256((const Vec*)p); }
+static inline void vstore(void* p, Vec v)        { _mm256_storeu_si256((Vec*)p, v); }
+static inline Vec  vset16(int16_t x)             { return _mm256_set1_epi16(x); }
+static inline Vec  vset32(int32_t x)             { return _mm256_set1_epi32(x); }
+static inline Vec  vadd32(Vec a, Vec b)          { return _mm256_add_epi32(a, b); }
+static inline Vec  vmadd(Vec a, Vec b)           { return _mm256_madd_epi16(a, b); }
+static inline Vec  vclamp(Vec v, Vec hi)         { return _mm256_min_epi16(_mm256_max_epi16(v, _mm256_setzero_si256()), hi); }
+static inline Vec  vunpacklo(Vec a, Vec b)       { return _mm256_unpacklo_epi16(a, b); }
+static inline Vec  vunpackhi(Vec a, Vec b)       { return _mm256_unpackhi_epi16(a, b); }
+static inline uint32_t vpositive(Vec v) {
+    Vec m = _mm256_cmpgt_epi16(v, _mm256_setzero_si256());
+    __m128i b = _mm_packs_epi16(_mm256_castsi256_si128(m), _mm256_extracti128_si256(m, 1));
+    return (uint32_t)_mm_movemask_epi8(b);
+}
+#elif defined(__SSE2__)
+#define NNUE_SIMD 1
+using Vec = __m128i;
+static inline Vec  vload(const void* p)          { return _mm_loadu_si128((const Vec*)p); }
+static inline void vstore(void* p, Vec v)        { _mm_storeu_si128((Vec*)p, v); }
+static inline Vec  vset16(int16_t x)             { return _mm_set1_epi16(x); }
+static inline Vec  vset32(int32_t x)             { return _mm_set1_epi32(x); }
+static inline Vec  vadd32(Vec a, Vec b)          { return _mm_add_epi32(a, b); }
+static inline Vec  vmadd(Vec a, Vec b)           { return _mm_madd_epi16(a, b); }
+static inline Vec  vclamp(Vec v, Vec hi)         { return _mm_min_epi16(_mm_max_epi16(v, _mm_setzero_si128()), hi); }
+static inline Vec  vunpacklo(Vec a, Vec b)       { return _mm_unpacklo_epi16(a, b); }
+static inline Vec  vunpackhi(Vec a, Vec b)       { return _mm_unpackhi_epi16(a, b); }
+static inline uint32_t vpositive(Vec v) {
+    return (uint32_t)_mm_movemask_epi8(_mm_packs_epi16(_mm_cmpgt_epi16(v, _mm_setzero_si128()), _mm_setzero_si128()));
+}
+#endif
+
+#ifdef NNUE_SIMD
+// For each byte, the positions of its set bits. Listing the non-zero inputs
+// eight at a time from here needs no hard-to-predict branches.
+struct BitList {
+    alignas(16) uint16_t at[256][8];
+    BitList() {
+        for (int b = 0; b < 256; ++b) {
+            int n = 0;
+            for (int i = 0; i < 8; ++i) at[b][i] = 0;
+            for (int i = 0; i < 8; ++i)
+                if (b >> i & 1) at[b][n++] = (uint16_t)i;
+        }
+    }
+};
+static const BitList g_bits;
+#endif
+
+// Where unit j's weight is stored in its row.
+static inline int l2Slot(int j) {
+#ifdef NNUE_SIMD
+    const int half = sizeof(Vec) / 4;          // int32 sums per register
+    const int reg = j / half, k = j % half;    // register and place in it
+    return (reg / 2) * 2 * half + (k / 4) * 8 + (reg % 2) * 4 + k % 4;
+#else
+    return j;
+#endif
+}
+
 static inline int16_t q16(float x) {
     float r = std::nearbyint(x);
     return (int16_t)std::max(-32767.0f, std::min(32767.0f, r));
@@ -281,10 +362,10 @@ static bool quantize() {
         maxRow = std::max(maxRow, row);
     }
     g_QB = std::min(32767.0f / maxW, 2.0e9f / (QA * maxRow));
-    q_W2t.resize((size_t)L2_SIZE * 2 * H);
-    for (int j = 0; j < L2_SIZE; ++j)
-        for (int i = 0; i < 2 * H; ++i)
-            q_W2t[(size_t)j * 2 * H + i] = q16(g_W2[(size_t)i * L2_SIZE + j] * g_QB);
+    q_W2.resize((size_t)2 * H * L2_SIZE);
+    for (int i = 0; i < 2 * H; ++i)
+        for (int j = 0; j < L2_SIZE; ++j)
+            q_W2[(size_t)i * L2_SIZE + l2Slot(j)] = q16(g_W2[(size_t)i * L2_SIZE + j] * g_QB);
     return true;
 }
 
@@ -390,80 +471,62 @@ bool nnueLoadEmbedded() { return false; }
 bool nnueLoaded() { return g_loaded && g_enabled; }
 void nnueSetEnabled(bool on) { g_enabled = on; }
 
-// L2 is most of the evaluation cost: 32 dot products of 2H int16 values. For
-// wide networks, with AVX2/AVX-512 they are done 4 rows at a time with
-// multiply-add instructions (vpmaddwd), sharing each input load. H is a
-// multiple of 16 (checked at load), so 2H is a multiple of 32: no tail.
-
-#if defined(__AVX512BW__)
-static inline int32_t hsum512(__m512i v) { return _mm512_reduce_add_epi32(v); }
-#endif
-#if defined(__AVX2__)
-static inline int32_t hsum256(__m256i v) {
-    __m128i s = _mm_add_epi32(_mm256_castsi256_si128(v), _mm256_extracti128_si256(v, 1));
-    s = _mm_add_epi32(s, _mm_shuffle_epi32(s, 0x4E));
-    s = _mm_add_epi32(s, _mm_shuffle_epi32(s, 0xB1));
-    return _mm_cvtsi128_si32(s);
-}
-#endif
-
-// Measured on a Ryzen 9950X3D: for the 256 network (n = 512) the compiler's
-// own vectorization of the plain loop is 3-6% faster overall than the
-// explicit code below, while for the 512 network (n = 1024) the explicit
-// code is 1-2% faster. So the explicit path is used from n = 1024 up.
-static constexpr int L2_EXPLICIT_MIN = 1024;
-
-template <int N>
-static void l2Sums(const int16_t* in, int n, int32_t* sums) {
-    if (N) n = N;
-#if defined(__AVX512BW__) && !defined(NNUE_AUTOVEC_L2)
-    if (n >= L2_EXPLICIT_MIN && n % 32 == 0) {
-        for (int j = 0; j < L2_SIZE; j += 4) {
-            const int16_t* w0 = &q_W2t[(size_t)(j + 0) * n];
-            const int16_t* w1 = &q_W2t[(size_t)(j + 1) * n];
-            const int16_t* w2 = &q_W2t[(size_t)(j + 2) * n];
-            const int16_t* w3 = &q_W2t[(size_t)(j + 3) * n];
-            __m512i a0 = _mm512_setzero_si512(), a1 = a0, a2 = a0, a3 = a0;
-            for (int i = 0; i < n; i += 32) {
-                __m512i x = _mm512_load_si512((const void*)(in + i));
-                a0 = _mm512_add_epi32(a0, _mm512_madd_epi16(x, _mm512_loadu_si512((const void*)(w0 + i))));
-                a1 = _mm512_add_epi32(a1, _mm512_madd_epi16(x, _mm512_loadu_si512((const void*)(w1 + i))));
-                a2 = _mm512_add_epi32(a2, _mm512_madd_epi16(x, _mm512_loadu_si512((const void*)(w2 + i))));
-                a3 = _mm512_add_epi32(a3, _mm512_madd_epi16(x, _mm512_loadu_si512((const void*)(w3 + i))));
+// Clamps the two accumulators to [0, QA] and multiplies them by the L2 weights
+// (see l2Slot): sums[j] = sum of in[i] * W2[i][j], side to move first.
+template <int HT>
+static void l2Sums(const int16_t* us, const int16_t* them, int32_t* sums) {
+    const int H = width<HT>();
+    const int16_t* W2 = q_W2.data();
+#ifdef NNUE_SIMD
+    constexpr int LANES = sizeof(Vec) / 2;     // int16 values per register
+    constexpr int ROW   = L2_SIZE / LANES;     // registers per row of weights
+    alignas(64) int16_t in[2 * MAX_H];
+    uint16_t active[2 * MAX_H + 8];    // room for a full store at the end
+    int n = 0;
+    const Vec hi = vset16((int16_t)g_QA);
+    for (int side = 0; side < 2; ++side) {
+        const int16_t* acc = side ? them : us;
+        for (int i = 0; i < H; i += LANES) {
+            const int at = side * H + i;
+            Vec v = vclamp(vload(acc + i), hi);
+            vstore(in + at, v);
+            const uint32_t mask = vpositive(v);
+            for (int b = 0; b < LANES; b += 8) {
+                const uint32_t bits = mask >> b & 0xFF;
+                const __m128i list = _mm_load_si128((const __m128i*)g_bits.at[bits]);
+                _mm_storeu_si128((__m128i*)(active + n), _mm_add_epi16(list, _mm_set1_epi16((int16_t)(at + b))));
+                n += __builtin_popcount(bits);
             }
-            sums[j] = hsum512(a0); sums[j + 1] = hsum512(a1);
-            sums[j + 2] = hsum512(a2); sums[j + 3] = hsum512(a3);
         }
-        return;
+    }
+    // An odd one out is paired with itself times zero.
+    const bool odd = n & 1;
+    if (odd) active[n] = active[n - 1];
+
+    Vec sum[2 * ROW];
+    for (int r = 0; r < 2 * ROW; ++r) sum[r] = vset32(0);
+    for (int k = 0; k < n; k += 2) {
+        const int a = active[k], b = active[k + 1];
+        const uint32_t second = (odd && k + 1 == n) ? 0 : (uint32_t)in[b];
+        const Vec x = vset32((int32_t)((uint32_t)in[a] | second << 16));
+        const int16_t* wa = W2 + (size_t)a * L2_SIZE;
+        const int16_t* wb = W2 + (size_t)b * L2_SIZE;
+        for (int r = 0; r < ROW; ++r) {
+            const Vec va = vload(wa + r * LANES), vb = vload(wb + r * LANES);
+            sum[2 * r]     = vadd32(sum[2 * r],     vmadd(x, vunpacklo(va, vb)));
+            sum[2 * r + 1] = vadd32(sum[2 * r + 1], vmadd(x, vunpackhi(va, vb)));
+        }
+    }
+    for (int r = 0; r < 2 * ROW; ++r) vstore(sums + r * (LANES / 2), sum[r]);
+#else
+    for (int j = 0; j < L2_SIZE; ++j) sums[j] = 0;
+    for (int i = 0; i < 2 * H; ++i) {
+        const int32_t x = std::min(std::max<int>(i < H ? us[i] : them[i - H], 0), g_QA);
+        if (!x) continue;
+        const int16_t* w = W2 + (size_t)i * L2_SIZE;
+        for (int j = 0; j < L2_SIZE; ++j) sums[j] += x * w[j];
     }
 #endif
-#if defined(__AVX2__) && !defined(NNUE_AUTOVEC_L2)
-    if (n >= L2_EXPLICIT_MIN && n % 16 == 0) {
-        for (int j = 0; j < L2_SIZE; j += 4) {
-            const int16_t* w0 = &q_W2t[(size_t)(j + 0) * n];
-            const int16_t* w1 = &q_W2t[(size_t)(j + 1) * n];
-            const int16_t* w2 = &q_W2t[(size_t)(j + 2) * n];
-            const int16_t* w3 = &q_W2t[(size_t)(j + 3) * n];
-            __m256i a0 = _mm256_setzero_si256(), a1 = a0, a2 = a0, a3 = a0;
-            for (int i = 0; i < n; i += 16) {
-                __m256i x = _mm256_load_si256((const __m256i*)(in + i));
-                a0 = _mm256_add_epi32(a0, _mm256_madd_epi16(x, _mm256_loadu_si256((const __m256i*)(w0 + i))));
-                a1 = _mm256_add_epi32(a1, _mm256_madd_epi16(x, _mm256_loadu_si256((const __m256i*)(w1 + i))));
-                a2 = _mm256_add_epi32(a2, _mm256_madd_epi16(x, _mm256_loadu_si256((const __m256i*)(w2 + i))));
-                a3 = _mm256_add_epi32(a3, _mm256_madd_epi16(x, _mm256_loadu_si256((const __m256i*)(w3 + i))));
-            }
-            sums[j] = hsum256(a0); sums[j + 1] = hsum256(a1);
-            sums[j + 2] = hsum256(a2); sums[j + 3] = hsum256(a3);
-        }
-        return;
-    }
-#endif
-    for (int j = 0; j < L2_SIZE; ++j) {
-        const int16_t* w = &q_W2t[(size_t)j * n];
-        int32_t sum = 0;
-        for (int i = 0; i < n; ++i) sum += (int32_t)in[i] * (int32_t)w[i];
-        sums[j] = sum;
-    }
 }
 
 template <int HT>
@@ -474,22 +537,10 @@ static int evaluateT(const Board& board) {
     updatePerspective<HT>(board, BLACK);
 
     const int stm = board.whiteToMove ? WHITE : BLACK;
-    const int H = width<HT>();
-    const int16_t* us   = accPtr(idx, stm);
-    const int16_t* them = accPtr(idx, stm ^ 1);
-
-    // Clamp to [0, QA]; side to move first.
-    const int16_t QA = (int16_t)g_QA;
-    alignas(64) int16_t in[2 * MAX_H];
-    for (int j = 0; j < H; ++j) {
-        in[j]     = std::min<int16_t>(std::max<int16_t>(us[j],   0), QA);
-        in[H + j] = std::min<int16_t>(std::max<int16_t>(them[j], 0), QA);
-    }
-
     alignas(64) int32_t sums[L2_SIZE];
-    l2Sums<2 * HT>(in, 2 * H, sums);
+    l2Sums<HT>(accPtr(idx, stm), accPtr(idx, stm ^ 1), sums);
 
-    const float inv = 1.0f / (QA * g_QB);
+    const float inv = 1.0f / (g_QA * g_QB);
     float out = g_B3;
     for (int j = 0; j < L2_SIZE; ++j) {
         float h = sums[j] * inv + g_B2[j];
