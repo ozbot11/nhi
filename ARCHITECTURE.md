@@ -142,7 +142,7 @@ Material, piece-square tables, bishop pair, doubled, isolated and passed pawns, 
 
 **Features.** Each perspective has 768 inputs: piece type × own/their × square, with the board flipped vertically for Black. King buckets repeat the 768 inputs per bucket, and the perspective's own king square picks the bucket. With mirroring, a king on files e-h flips the board left to right first, so bucket maps need only files a-d. `featureIndex()` in `nnue.cpp` must match `fen_to_features()` in `train.py`; `scripts/check_net.py` tests that.
 
-**File format.** Little-endian float32. Version 3 stores the width, bucket count, mirroring flag and the bucket map itself, so bucket layouts can change without touching the engine. Version 2 has 1 bucket and no mirroring. H must be a multiple of 16 and at most 1024, with at most 32 buckets.
+**File format.** Little-endian float32. Version 3 stores the width, bucket count, mirroring flag and the bucket map itself, so bucket layouts can change without touching the engine. Version 2 has 1 bucket and no mirroring. H must be a multiple of 32 and at most 1024, with at most 32 buckets.
 
 **Built-in network.** With `EMBED_NET`, the assembler copies the network file into the binary (`.incbin` in `nnue.cpp`). It is loaded at startup unless the working directory has an `nn.bin`.
 
@@ -155,7 +155,7 @@ Material, piece-square tables, bishop pair, doubled, isolated and passed pawns, 
 
 The 32 → 1 layer stays in float. Output is clamped to ±20000 cp to keep it away from mate scores.
 
-**Speed.** The hot loops are templates on H for 256, 384, 512 and 768, with a generic version for other widths. The second layer has explicit AVX-512 and AVX2 code, used only for H ≥ 512. On a Ryzen 9950X3D it was 1-2% faster than compiler vectorization for H = 512, but 3-6% slower for H = 256. `-DNNUE_AUTOVEC_L2` disables it.
+**Speed.** The hot loops are templates on H for 256, 384, 512 and 768, with a generic version for other widths. Only about a third of the second layer's inputs are non-zero, so `l2Sums()` lists those and adds up their rows of weights, two rows at a time with one multiply-add instruction. It has SSE2, AVX2 and AVX-512 versions that give exactly the same sums as the plain loop used elsewhere.
 
 ## Training
 

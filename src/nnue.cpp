@@ -387,7 +387,7 @@ static bool loadNet(std::istream& f) {
     if (!f.read(reinterpret_cast<char*>(&version), 4)) return false;
     if (version != 2 && version != 3) return false;   // v1 nets must be retrained
     if (!f.read(reinterpret_cast<char*>(&hidden), 4)) return false;
-    if (hidden == 0 || hidden > (uint32_t)MAX_H || hidden % 16 != 0) return false;
+    if (hidden == 0 || hidden > (uint32_t)MAX_H || hidden % 32 != 0) return false;   // whole AVX-512 registers
 
     int nb = 1;
     bool mirror = false;
