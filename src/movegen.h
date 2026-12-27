@@ -6,6 +6,10 @@
 // captures (en passant included) and promotions.
 MoveList generateMoves(Board& board, bool capturesOnly = false);
 
+// Every square each colour attacks, occupied by its own pieces or not. Pins are
+// ignored.
+void attackMaps(const Board& board, uint64_t att[2]);
+
 bool isSquareAttacked(const Board& board, int square, Color byColor);
 
 bool isInCheck(Board& board, Color color);

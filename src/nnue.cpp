@@ -1,4 +1,5 @@
 #include "nnue.h"
+#include "movegen.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -27,6 +28,10 @@
 //   L2:  2H → 32, clamp to [0,1]
 //   out: 32 → 1, centipawns from the side to move's point of view
 //
+//             Version 4 has the attack inputs instead: the 768 features are
+//             repeated for the four combinations of "an enemy piece attacks
+//             it" (+1) and "a piece of its own side defends it" (+2).
+//
 // Version 2 files (H = 256, no buckets, no mirroring) still load.
 //
 // The accumulator is updated incrementally: a move changes only the 2 to 4
@@ -42,6 +47,7 @@ static constexpr int MAX_NB  = 32;
 static int  g_H      = 256;
 static int  g_NB     = 1;
 static bool g_mirror = false;
+static bool g_attacks = false;        // version 4: the "buckets" are attack states
 static int  g_bucketMap[64];          // own-king square (oriented) → bucket
 
 static std::vector<float> g_W1;       // [NB*768][H]
@@ -109,8 +115,15 @@ struct AccMeta {
     PerspKey key[2];
     bool ok[2] = { false, false };
 };
+// With attack inputs: the position an accumulator was computed for
+struct AttackState {
+    Piece    squares[64];
+    uint64_t occ;
+    uint64_t att[2];
+};
 struct NnueStack {
     std::vector<AccMeta> meta = std::vector<AccMeta>(1024);
+    std::vector<AttackState> attacks;   // sized like meta, if the net needs it
     int16_t* accData = nullptr;
     size_t   accCap  = 0;      // entries allocated
     int      accH    = 0;      // width the buffer was allocated for
@@ -145,6 +158,12 @@ static void ensureSize(size_t i) {
     while (cap <= i) cap *= 2;
     allocAcc(cap);
     if (t_stack->meta.size() < cap) t_stack->meta.resize(cap);
+}
+
+static inline int attackFeature(int persp, Piece p, int sq, const uint64_t att[2]) {
+    const int c = pieceColor(p);
+    const int state = (int)(att[c ^ 1] >> sq & 1) | (int)(att[c] >> sq & 1) << 1;
+    return featureIndex(persp, PerspKey{ persp == WHITE ? 0 : 56, state }, p, sq);
 }
 
 void nnueResetAccumulators() {
@@ -256,6 +275,8 @@ static inline void vstore(void* p, Vec v)        { _mm512_storeu_si512(p, v); }
 static inline Vec  vset16(int16_t x)             { return _mm512_set1_epi16(x); }
 static inline Vec  vset32(int32_t x)             { return _mm512_set1_epi32(x); }
 static inline Vec  vadd32(Vec a, Vec b)          { return _mm512_add_epi32(a, b); }
+static inline Vec  vadd16(Vec a, Vec b)          { return _mm512_add_epi16(a, b); }
+static inline Vec  vsub16(Vec a, Vec b)          { return _mm512_sub_epi16(a, b); }
 static inline Vec  vmadd(Vec a, Vec b)           { return _mm512_madd_epi16(a, b); }
 static inline Vec  vclamp(Vec v, Vec hi)         { return _mm512_min_epi16(_mm512_max_epi16(v, _mm512_setzero_si512()), hi); }
 static inline Vec  vunpacklo(Vec a, Vec b)       { return _mm512_unpacklo_epi16(a, b); }
@@ -269,6 +290,8 @@ static inline void vstore(void* p, Vec v)        { _mm256_storeu_si256((Vec*)p, 
 static inline Vec  vset16(int16_t x)             { return _mm256_set1_epi16(x); }
 static inline Vec  vset32(int32_t x)             { return _mm256_set1_epi32(x); }
 static inline Vec  vadd32(Vec a, Vec b)          { return _mm256_add_epi32(a, b); }
+static inline Vec  vadd16(Vec a, Vec b)          { return _mm256_add_epi16(a, b); }
+static inline Vec  vsub16(Vec a, Vec b)          { return _mm256_sub_epi16(a, b); }
 static inline Vec  vmadd(Vec a, Vec b)           { return _mm256_madd_epi16(a, b); }
 static inline Vec  vclamp(Vec v, Vec hi)         { return _mm256_min_epi16(_mm256_max_epi16(v, _mm256_setzero_si256()), hi); }
 static inline Vec  vunpacklo(Vec a, Vec b)       { return _mm256_unpacklo_epi16(a, b); }
@@ -286,6 +309,8 @@ static inline void vstore(void* p, Vec v)        { _mm_storeu_si128((Vec*)p, v);
 static inline Vec  vset16(int16_t x)             { return _mm_set1_epi16(x); }
 static inline Vec  vset32(int32_t x)             { return _mm_set1_epi32(x); }
 static inline Vec  vadd32(Vec a, Vec b)          { return _mm_add_epi32(a, b); }
+static inline Vec  vadd16(Vec a, Vec b)          { return _mm_add_epi16(a, b); }
+static inline Vec  vsub16(Vec a, Vec b)          { return _mm_sub_epi16(a, b); }
 static inline Vec  vmadd(Vec a, Vec b)           { return _mm_madd_epi16(a, b); }
 static inline Vec  vclamp(Vec v, Vec hi)         { return _mm_min_epi16(_mm_max_epi16(v, _mm_setzero_si128()), hi); }
 static inline Vec  vunpacklo(Vec a, Vec b)       { return _mm_unpacklo_epi16(a, b); }
@@ -323,6 +348,87 @@ static inline int l2Slot(int j) {
 #endif
 }
 
+// Attack inputs. A move can change what is attacked far from its own squares, so
+// the pieces to update are found by comparing this position with the last one
+// that has an accumulator. Both perspectives always go together.
+template <int HT>
+static void addRows(int16_t* dst, const int16_t* src, const int* rem, int nRem, const int* add, int nAdd) {
+    const int H = width<HT>();
+#ifdef NNUE_SIMD
+    // A strip of registers at a time, so that each value is loaded and stored once
+    constexpr int LANES = sizeof(Vec) / 2, REGS = 8;   // 8 fit beside the operands
+    constexpr int STRIP = LANES * REGS;
+    for (int at = 0; at < H; at += STRIP) {
+        const int regs = std::min(REGS, (H - at) / LANES);
+        Vec v[REGS];
+        for (int r = 0; r < regs; ++r) v[r] = vload(src + at + r * LANES);
+        for (int k = 0; k < nRem; ++k) {
+            const int16_t* w = row<HT>(rem[k]) + at;
+            for (int r = 0; r < regs; ++r) v[r] = vsub16(v[r], vload(w + r * LANES));
+        }
+        for (int k = 0; k < nAdd; ++k) {
+            const int16_t* w = row<HT>(add[k]) + at;
+            for (int r = 0; r < regs; ++r) v[r] = vadd16(v[r], vload(w + r * LANES));
+        }
+        for (int r = 0; r < regs; ++r) vstore(dst + at + r * LANES, v[r]);
+    }
+#else
+    if (dst != src) std::memcpy(dst, src, sizeof(int16_t) * H);
+    for (int k = 0; k < nRem; ++k) { const int16_t* w = row<HT>(rem[k]); for (int j = 0; j < H; ++j) dst[j] -= w[j]; }
+    for (int k = 0; k < nAdd; ++k) { const int16_t* w = row<HT>(add[k]); for (int j = 0; j < H; ++j) dst[j] += w[j]; }
+#endif
+}
+
+template <int HT>
+static void updateAttacks(const Board& board) {
+    const size_t i = board.history.size();
+    auto& meta = t_stack->meta;
+    if (meta[i].ok[0]) return;
+    if (t_stack->attacks.size() < meta.size()) t_stack->attacks.resize(meta.size());
+
+    AttackState& now = t_stack->attacks[i];
+    std::memcpy(now.squares, board.squares, sizeof(now.squares));
+    now.occ = board.occ[2];
+    attackMaps(board, now.att);
+
+    size_t j = i;
+    while (j > 0 && !meta[j].ok[0] && i - j < 8) --j;
+
+    int rem[2][32], add[2][32], nRem = 0, nAdd = 0;
+    bool refresh = !meta[j].ok[0];
+    if (!refresh) {
+        const AttackState& old = t_stack->attacks[j];
+        uint64_t changed = (now.occ | old.occ) & ((now.att[0] ^ old.att[0]) | (now.att[1] ^ old.att[1]));
+        for (size_t k = j; k < i; ++k) {
+            const UndoInfo& u = board.history[k];
+            for (int a = 0; a < u.nnRemoved; ++a) changed |= 1ULL << u.nnRemSq[a];
+            for (int a = 0; a < u.nnAdded; ++a)   changed |= 1ULL << u.nnAddSq[a];
+        }
+        // Adding every piece anew is cheaper than this many changes
+        refresh = 2 * __builtin_popcountll(changed) > __builtin_popcountll(now.occ);
+        for (; changed && !refresh; changed &= changed - 1) {
+            const int sq = __builtin_ctzll(changed);
+            const Piece was = old.squares[sq], is = now.squares[sq];
+            const int fWas = was == EMPTY ? -1 : attackFeature(WHITE, was, sq, old.att);
+            const int fIs  = is  == EMPTY ? -1 : attackFeature(WHITE, is, sq, now.att);
+            if (fWas == fIs) continue;
+            if (fWas >= 0) { rem[WHITE][nRem] = fWas; rem[BLACK][nRem++] = attackFeature(BLACK, was, sq, old.att); }
+            if (fIs  >= 0) { add[WHITE][nAdd] = fIs;  add[BLACK][nAdd++] = attackFeature(BLACK, is, sq, now.att); }
+        }
+    }
+    if (refresh) {
+        nRem = nAdd = 0;
+        for (uint64_t occ = now.occ; occ && nAdd < 32; occ &= occ - 1) {
+            const int sq = __builtin_ctzll(occ);
+            add[WHITE][nAdd]   = attackFeature(WHITE, now.squares[sq], sq, now.att);
+            add[BLACK][nAdd++] = attackFeature(BLACK, now.squares[sq], sq, now.att);
+        }
+    }
+    for (int c = WHITE; c <= BLACK; ++c)
+        addRows<HT>(accPtr(i, c), refresh ? q_B1.data() : accPtr(j, c), rem[c], nRem, add[c], nAdd);
+    meta[i].ok[0] = meta[i].ok[1] = true;
+}
+
 static inline int16_t q16(float x) {
     float r = std::nearbyint(x);
     return (int16_t)std::max(-32767.0f, std::min(32767.0f, r));
@@ -332,10 +438,17 @@ static bool quantize() {
     const int H = g_H, rows = g_NB * FEATS;
     // L1: an accumulator value is B1 plus at most 32 piece rows, all from one
     // bucket. Taking the 32 largest rows over every bucket is a safe bound.
+    // With attack inputs a square holds one piece in one state, which gives a
+    // tighter bound: the 32 squares with the largest rows.
     float worstAll = 1e-9f;
-    std::vector<float> col(rows);
+    std::vector<float> col(g_attacks ? 64 : rows);
     for (int j = 0; j < H; ++j) {
-        for (int i = 0; i < rows; ++i) col[i] = std::fabs(g_W1[(size_t)i * H + j]);
+        if (g_attacks) std::fill(col.begin(), col.end(), 0.0f);
+        for (int i = 0; i < rows; ++i) {
+            const float w = std::fabs(g_W1[(size_t)i * H + j]);
+            if (g_attacks) col[i % 64] = std::max(col[i % 64], w);
+            else col[i] = w;
+        }
         std::partial_sort(col.begin(), col.begin() + 32, col.end(), std::greater<float>());
         float worst = std::fabs(g_B1[j]);
         for (int k = 0; k < 32; ++k) worst += col[k];
@@ -371,6 +484,7 @@ static bool quantize() {
 
 // File layout (little-endian):
 //   "NNUE", u32 version, u32 H
+//   version 4 only: u32 4 (attack states)
 //   version 3 only: u32 NB, u32 mirror, i32 bucketMap[64]
 //   f32 W1[NB*768][H], B1[H], W2[2H][32], B2[32], W3[32], B3
 template <typename T>
@@ -385,7 +499,7 @@ static bool loadNet(std::istream& f) {
 
     uint32_t version = 0, hidden = 0;
     if (!f.read(reinterpret_cast<char*>(&version), 4)) return false;
-    if (version != 2 && version != 3) return false;   // v1 nets must be retrained
+    if (version < 2 || version > 4) return false;   // v1 nets must be retrained
     if (!f.read(reinterpret_cast<char*>(&hidden), 4)) return false;
     if (hidden == 0 || hidden > (uint32_t)MAX_H || hidden % 32 != 0) return false;   // whole AVX-512 registers
 
@@ -404,6 +518,12 @@ static bool loadNet(std::istream& f) {
             if (bucketMap[s] < 0 || bucketMap[s] >= nb) return false;
     }
 
+    if (version == 4) {
+        uint32_t states = 0;
+        if (!f.read(reinterpret_cast<char*>(&states), 4) || states != 4) return false;
+        nb = 4;
+    }
+
     const int H = (int)hidden;
     std::vector<float> W1, B1, W2;
     float B2[L2_SIZE], W3[L2_SIZE], B3;
@@ -414,7 +534,7 @@ static bool loadNet(std::istream& f) {
     if (!f.read(reinterpret_cast<char*>(W3), sizeof(W3))) return false;
     if (!f.read(reinterpret_cast<char*>(&B3), sizeof(B3))) return false;
 
-    g_H = H; g_NB = nb; g_mirror = mirror;
+    g_H = H; g_NB = nb; g_mirror = mirror; g_attacks = version == 4;
     std::memcpy(g_bucketMap, bucketMap, sizeof(bucketMap));
     g_W1.swap(W1); g_B1.swap(B1); g_W2.swap(W2);
     std::memcpy(g_B2, B2, sizeof(B2));
@@ -533,8 +653,12 @@ template <int HT>
 static int evaluateT(const Board& board) {
     const size_t idx = board.history.size();
     ensureSize(idx);
-    updatePerspective<HT>(board, WHITE);
-    updatePerspective<HT>(board, BLACK);
+    if (g_attacks) {
+        updateAttacks<HT>(board);
+    } else {
+        updatePerspective<HT>(board, WHITE);
+        updatePerspective<HT>(board, BLACK);
+    }
 
     const int stm = board.whiteToMove ? WHITE : BLACK;
     alignas(64) int32_t sums[L2_SIZE];
@@ -566,12 +690,16 @@ int nnueEvaluate(const Board& board) {
 int nnueEvaluateFloat(const Board& board) {
     const int H = g_H;
     std::vector<float> acc[2];
+    uint64_t att[2] = { 0, 0 };
+    if (g_attacks) attackMaps(board, att);
     for (int c = 0; c < 2; ++c) {
         const PerspKey key = perspKey(c, kingSquare(board, c));
         acc[c].assign(g_B1.begin(), g_B1.end());
         for (uint64_t occ = board.occ[2]; occ; occ &= occ - 1) {
             int sq = __builtin_ctzll(occ);
-            const float* w = &g_W1[(size_t)featureIndex(c, key, board.squares[sq], sq) * H];
+            const Piece p = board.squares[sq];
+            const float* w = &g_W1[(size_t)(g_attacks ? attackFeature(c, p, sq, att)
+                                                      : featureIndex(c, key, p, sq)) * H];
             for (int j = 0; j < H; ++j) acc[c][j] += w[j];
         }
     }
