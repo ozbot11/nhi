@@ -142,7 +142,9 @@ Material, piece-square tables, bishop pair, doubled, isolated and passed pawns, 
 
 **Features.** Each perspective has 768 inputs: piece type × own/their × square, with the board flipped vertically for Black. King buckets repeat the 768 inputs per bucket, and the perspective's own king square picks the bucket. With mirroring, a king on files e-h flips the board left to right first, so bucket maps need only files a-d. `featureIndex()` in `nnue.cpp` must match `fen_to_features()` in `train.py`; `scripts/check_net.py` tests that.
 
-**File format.** Little-endian float32. Version 3 stores the width, bucket count, mirroring flag and the bucket map itself, so bucket layouts can change without touching the engine. Version 2 has 1 bucket and no mirroring. H must be a multiple of 32 and at most 1024, with at most 32 buckets.
+**Attack inputs.** A version 4 network has 3072 inputs instead: the 768 are repeated for whether an enemy piece attacks the piece and whether its own side defends it. `attackMaps()` works both out, ignoring pins. A move can change them anywhere on the board, so `updateAttacks()` finds the pieces to update by comparing the position with the last one evaluated. Train with `--attacks`; this does not combine with king buckets.
+
+**File format.** Little-endian float32. Version 3 stores the width, bucket count, mirroring flag and the bucket map itself, so bucket layouts can change without touching the engine. Version 2 has 1 bucket and no mirroring. Version 4 has the attack inputs. H must be a multiple of 32 and at most 1024, with at most 32 buckets.
 
 **Built-in network.** With `EMBED_NET`, the assembler copies the network file into the binary (`.incbin` in `nnue.cpp`). It is loaded at startup unless the working directory has an `nn.bin`.
 

@@ -6,7 +6,7 @@ Positions come from random games with extra king moves.
 
     python scripts/check_net.py --engine build/chess_engine --net nn.bin [--n 400]
 
-Needs numpy and python-chess. Prints mean/max |engine - python| in cp; expect
+Needs numpy, torch and python-chess. Prints mean/max |engine - python| in cp; expect
 about 1 cp mean (int16 rounding), a few cp max.
 """
 import argparse
@@ -18,6 +18,7 @@ import sys
 
 import numpy as np
 import chess
+import torch
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "train"))
 import train as T  # noqa: E402
@@ -34,7 +35,9 @@ def load_net(path):
         bmap = list(struct.unpack_from("<64i", data, off)); off += 256
     else:
         NB, mirror, bmap = 1, 0, [0] * 64
-    arch = T.Arch(H, NB, bool(mirror))
+    if version == 4:
+        off += 4
+    arch = T.Arch(H, NB, bool(mirror), version == 4)
     if arch.bucket_map != bmap:
         print("WARNING: bucket map in the file differs from train.py's map for "
               f"{NB} buckets: the file's map is used by the engine")
@@ -45,7 +48,7 @@ def load_net(path):
         a = np.frombuffer(data, dtype="<f4", count=count, offset=off)
         off += 4 * count
         return a
-    W1 = take(NB * 768 * H).reshape(NB * 768, H)
+    W1 = take(arch.PAD * H).reshape(arch.PAD, H)
     B1 = take(H)
     W2 = take(2 * H * 32).reshape(2 * H, 32)
     B2 = take(32)
@@ -57,6 +60,11 @@ def load_net(path):
 def ref_eval(arch, w, fen):
     W1, B1, W2, B2, W3, B3 = w
     a, b, _ = T.fen_to_features(fen, arch)
+    if arch.attacks:
+        xs = torch.full((1, 32), 768, dtype=torch.int16)
+        xs[0, :len(a)] = torch.tensor(a, dtype=torch.int16)
+        state = T.attack_states(xs)[0, :len(a)].numpy() * 768
+        a, b = np.array(a) + state, np.array(b) + state
     x = np.clip(np.concatenate([B1 + W1[a].sum(0), B1 + W1[b].sum(0)]), 0, 1)
     h = np.clip(x @ W2 + B2, 0, 1)
     return float(h @ W3 + B3)
