@@ -356,10 +356,14 @@ static void addRows(int16_t* dst, const int16_t* src, const int* rem, int nRem, 
     const int H = width<HT>();
 #ifdef NNUE_SIMD
     // A strip of registers at a time, so that each value is loaded and stored once
-    constexpr int LANES = sizeof(Vec) / 2, REGS = 8;   // 8 fit beside the operands
+    // The strip divides the width if possible (384 and 768 are multiples of 12
+    // registers), so that the compiler knows every trip count.
+    constexpr int LANES = sizeof(Vec) / 2;
+    constexpr int REGS  = HT && HT / LANES % 12 == 0 ? 12 : 8;
     constexpr int STRIP = LANES * REGS;
+    constexpr bool EVEN = HT && HT % STRIP == 0;
     for (int at = 0; at < H; at += STRIP) {
-        const int regs = std::min(REGS, (H - at) / LANES);
+        const int regs = EVEN ? REGS : std::min(REGS, (H - at) / LANES);
         Vec v[REGS];
         for (int r = 0; r < regs; ++r) v[r] = vload(src + at + r * LANES);
         for (int k = 0; k < nRem; ++k) {
