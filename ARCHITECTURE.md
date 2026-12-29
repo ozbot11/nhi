@@ -169,6 +169,7 @@ The 32 → 1 layer stays in float. Output is clamped to ±20000 cp to keep it aw
 
 - **Initialization.** The output bias starts at the mean label and the second-layer biases at 0.5. Otherwise the first steps push every unit out of the clamp's range, where it has no gradient, and the network collapses to a constant.
 - **Factorizer** (`--factorizer`, with buckets). A set of 768 rows shared by all buckets is trained alongside the bucket rows and added into them at export. The engine never sees it.
+- **Weight decay** (`--wd`). Networks with king buckets or attack inputs have several weights for every weight of a plain one, and memorise positions more easily. In trials with attack inputs, 0.1 gave the lowest validation loss of the values between 0 and 0.3. Without it, that network lost to a plain one; with it, it won.
 
 **Validation split.** By default, 2% of the data is held out in blocks of 4096 consecutive rows. The generator writes each game's rows together, so this keeps most validation games out of training. It reduces same-game leakage but does not eliminate it:
 
