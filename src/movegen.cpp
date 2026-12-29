@@ -180,6 +180,22 @@ inline void addPromos(MoveList& mv, int from, int to, Color us) {
 
 } // namespace
 
+void attackMaps(const Board& b, uint64_t att[2]) {
+    constexpr uint64_t NOT_A = 0xFEFEFEFEFEFEFEFEULL, NOT_H = 0x7F7F7F7F7F7F7F7FULL;
+    const uint64_t all = b.occ[2];
+    att[WHITE] = (b.bb[WP] & NOT_A) << 7 | (b.bb[WP] & NOT_H) << 9;
+    att[BLACK] = (b.bb[BP] & NOT_A) >> 9 | (b.bb[BP] & NOT_H) >> 7;
+    for (int c = WHITE; c <= BLACK; ++c) {
+        const int base = (c == WHITE) ? WP : BP;
+        uint64_t a = att[c];
+        for (uint64_t p = b.bb[base + 1]; p;) a |= KNIGHT_ATT[popLsb(p)];
+        for (uint64_t p = b.bb[base + 2] | b.bb[base + 4]; p;) a |= bishopAtt(popLsb(p), all);
+        for (uint64_t p = b.bb[base + 3] | b.bb[base + 4]; p;) a |= rookAtt(popLsb(p), all);
+        for (uint64_t p = b.bb[base + 5]; p;) a |= KING_ATT[popLsb(p)];
+        att[c] = a;
+    }
+}
+
 bool isSquareAttacked(const Board& board, int square, Color byColor) {
     return attackersBy(board, square, byColor, board.occ[2], ~0ULL) != 0;
 }

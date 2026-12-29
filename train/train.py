@@ -13,19 +13,26 @@ Usage:
 
 Requires:  pip install torch numpy
 
+    # 384 wide, with attack inputs (format v4)
+    python train/train.py --data train/data_sp4.csv --out nn_att.bin \
+                          --hidden 384 --attacks --factorizer
+
 Input CSV:  fen,score_cp[,result]  (White's POV; result is 1, 0.5, 0 or empty).
             Files with and without results can be joined. With --result-weight W,
             a row that has one is trained towards (1-W) * score + W * result,
             both as win probabilities.
 Output:     nn.bin in the engine's binary format (magic "NNUE", version 2 for
-            the plain 256 network, version 3 with king buckets)
+            the plain 256 network, version 3 with king buckets, version 4
+            with attack inputs)
 
 Architecture (perspective network, matches src/nnue.cpp):
     features   768 per side: piece type x own/their x square, with the board
                flipped vertically when seen from Black's side. With king
                buckets (v3) the 768 are repeated per bucket, picked by where
                that side's own king stands; with mirroring, a king on files
-               e-h flips the board left-right first.
+               e-h flips the board left-right first. With attack inputs (v4)
+               the 768 are repeated for the four combinations of "an enemy
+               piece attacks it" and "a piece of its own side defends it".
     L1         768*buckets -> H, shared by both sides ("feature transformer")
     input      [L1(side to move), L1(other side)], clamped to [0, 1] -> 2H
     L2         2H -> 32, clamped to [0, 1]
@@ -90,13 +97,16 @@ def _bucket_map(n: int):
 
 
 class Arch:
-    def __init__(self, hidden: int, buckets: int, mirror: bool):
+    def __init__(self, hidden: int, buckets: int, mirror: bool, attacks: bool = False):
+        if attacks and buckets != 1:
+            raise SystemExit("--attacks works only without king buckets")
         self.H = hidden
+        self.attacks = attacks
         self.NB = buckets
         self.mirror = mirror and buckets > 1
         self.bucket_map = _bucket_map(buckets)
-        self.PAD = 768 * buckets          # dummy feature index for padding
-        self.version = 2 if (buckets == 1 and not self.mirror and hidden == 256) else 3
+        self.PAD = 768 * (4 if attacks else buckets)   # dummy feature index for padding
+        self.version = 4 if attacks else 2 if (buckets == 1 and not self.mirror and hidden == 256) else 3
 
     def tag(self):
         return (self.H, self.NB, int(self.mirror))
@@ -144,6 +154,67 @@ def fen_to_features(fen: str, arch: "Arch"):
     if stm_white:
         return fw, fb, True
     return fb, fw, False
+
+
+def _signed(x: int):
+    return x - (1 << 64) if x >> 63 else x
+
+
+def _shift(x, n: int):
+    """Bitboards (int64) shifted by n bits up (n > 0) or down, dropping what
+    wraps around the a/h files."""
+    dfile = (n + 9) % 8 - 1                      # -1, 0 or +1 files
+    keep = {0: 2**64 - 1, 1: 0xFEFEFEFEFEFEFEFE, -1: 0x7F7F7F7F7F7F7F7F}[dfile]
+    if n > 0:
+        return (x << n) & _signed(keep)
+    return (x >> -n) & _signed(keep & ((1 << (64 + n)) - 1))     # >> keeps the sign
+
+
+def _slide(x, empty, n: int):
+    """Squares attacked from x along one direction, up to the first piece."""
+    g = x
+    for _ in range(6):
+        g = g | (_shift(g, n) & empty)
+    return _shift(g, n)
+
+
+def attack_states(idx):
+    """For stm features [N,32] (plain 768 indices, 768 = padding): the state of
+    each piece, 1 if an enemy piece attacks it + 2 if its own side defends it.
+    It is the same from both sides. Pins are ignored, as in attackMaps() in
+    src/movegen.cpp."""
+    idx = idx.long()
+    sq, piece = idx % 64, idx // 64              # piece = type*2 + (0 own, 1 their)
+    bits = torch.ones_like(idx) << sq
+    bb = torch.zeros(len(idx), 13, dtype=torch.long, device=idx.device)
+    bb.scatter_add_(1, piece, bits)              # padding goes to column 12
+    empty = ~bb[:, :12].sum(1)
+    att = []
+    for side in (0, 1):
+        pawn, knight, bishop, rook, queen, king = (bb[:, 2 * t + side] for t in range(6))
+        up = 8 if side == 0 else -8
+        a = _shift(pawn, up - 1) | _shift(pawn, up + 1)
+        for n in (8, -8):
+            for s in (1, -1):
+                a = a | _shift(_shift(_shift(knight, n), n), s) | _shift(_shift(_shift(knight, n), s), s)
+        for n in (1, -1, 8, -8):
+            a = a | _shift(king, n) | _slide(rook | queen, empty, n)
+        for n in (7, 9, -7, -9):
+            a = a | _shift(king, n) | _slide(bishop | queen, empty, n)
+        att.append(a)
+    own, their = att[0][:, None], att[1][:, None]
+    is_their = piece % 2 == 1
+    attacker, defender = torch.where(is_their, own, their), torch.where(is_their, their, own)
+    return ((attacker >> sq) & 1) + 2 * ((defender >> sq) & 1)
+
+
+def add_attack_states(xs, xn, device, batch: int = 1 << 20):
+    """Turn plain features (int16 [N,32]) into attack inputs, in place."""
+    for s in range(0, len(xs), batch):
+        a, b = xs[s:s + batch].to(device).long(), xn[s:s + batch].to(device).long()
+        st, pad = attack_states(a) * 768, a == 768
+        xs[s:s + batch] = torch.where(pad, 3072, a + st).to(torch.int16).cpu()
+        xn[s:s + batch] = torch.where(pad, 3072, b + st).to(torch.int16).cpu()
 
 
 def _parse_chunk(job):
@@ -264,12 +335,12 @@ class NNUE(nn.Module):
         self.ft_bias = nn.Parameter(torch.zeros(H))
         self.l2 = nn.Linear(2 * H, L2)
         self.out = nn.Linear(L2, 1)
-        # Factorizer (training only): with king buckets, every feature also
-        # gets a weight row shared by all buckets, so what a piece on a square
+        # Factorizer (training only): with king buckets or attack states (called
+        # buckets below), every feature also gets a weight row shared by all buckets, so what a piece on a square
         # means in general is learned from all positions, and the bucket rows
         # only learn the king-dependent corrections. At export the shared row
         # is added into each bucket's row, so the engine never sees it.
-        self.factorize = factorize and arch.NB > 1
+        self.factorize = factorize and arch.PAD > 768
         nn.init.normal_(self.ft.weight, std=0.01 if self.factorize else 0.05)
         if self.factorize:
             self.ft_f = nn.EmbeddingBag(769, H, mode="sum", padding_idx=768)
@@ -307,8 +378,9 @@ def export_nnue(state: dict, path: str, arch: "Arch"):
     """
     Binary layout (little-endian):
       magic[4]  'N','N','U','E'
-      u32       version (2, or 3 with buckets/mirroring/other widths)
+      u32       version (2, 3 with buckets/mirroring/other widths, 4 with attacks)
       u32       H
+      v4 only:  u32 4 (attack states, the NB below)
       v3 only:  u32 NB, u32 mirror, i32 bucket_map[64]
       f32       W1[NB*768][H]   feature transformer rows
       f32       B1[H]
@@ -331,6 +403,8 @@ def export_nnue(state: dict, path: str, arch: "Arch"):
         if arch.version == 3:
             f.write(struct.pack("<II", arch.NB, int(arch.mirror)))
             f.write(struct.pack("<64i", *arch.bucket_map))
+        if arch.version == 4:
+            f.write(struct.pack("<I", 4))
         for t in (W1, B1, W2, B2, W3):
             f.write(f32(t))
         f.write(struct.pack("<f", B3.item()))
@@ -342,11 +416,15 @@ def train(args):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Device: {device}" + (f" ({torch.cuda.get_device_name(0)})" if device.type == "cuda" else ""))
 
-    arch = Arch(args.hidden, args.buckets, not args.no_mirror)
+    arch = Arch(args.hidden, args.buckets, not args.no_mirror, args.attacks)
     print(f"Network: H={arch.H}, king buckets={arch.NB}, mirror={arch.mirror}, "
-          f"format v{arch.version}")
+          f"attack inputs={arch.attacks}, format v{arch.version}")
     xs_all, xn_all, y_all, res_all = load_dataset(args.data, arch, max_rows=args.max_rows,
                                          workers=args.workers, cache=args.cache)
+    if arch.attacks:
+        t0 = time.time()
+        add_attack_states(xs_all, xn_all, device)
+        print(f"  attack states added in {time.time() - t0:.1f}s")
     n = len(y_all)
     if n < 10:
         raise SystemExit("Not enough positions to train on.")
@@ -464,13 +542,16 @@ def main():
     parser.add_argument("--max-rows", type=int,   default=0,
                         help="Limit dataset size (0 = no limit)")
     parser.add_argument("--hidden",   type=int,   default=256,
-                        help="L1 width per perspective (multiple of 16, at most 1024)")
+                        help="L1 width per perspective (multiple of 32, at most 1024)")
     parser.add_argument("--buckets",  type=int,   default=1, choices=[1, 4, 8],
                         help="King buckets (1 = none)")
     parser.add_argument("--no-mirror", action="store_true",
                         help="With buckets, don't mirror kings on files e-h")
+    parser.add_argument("--attacks", action="store_true",
+                        help="Also tell the network which pieces are attacked and defended "
+                             "(format v4, no king buckets)")
     parser.add_argument("--factorizer", action="store_true",
-                        help="With buckets, also train rows shared by all buckets "
+                        help="With buckets or --attacks, also train rows shared by all of them "
                              "(folded in at export)")
     parser.add_argument("--val-split", choices=["blocks", "random"], default="blocks",
                         help="blocks: hold out runs of consecutive rows (most games whole); "

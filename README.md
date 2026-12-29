@@ -18,23 +18,24 @@ Nhi has no board of its own. Add it as a UCI engine in a chess program such as C
 
 ## Strength
 
-Nhi 1.1 rates about **3394 ± 21** on the [CCRL Blitz](https://computerchess.org.uk/ccrl/404/) scale with one thread, **about 98 more than Nhi 1.0**. This is our own estimate, not an official CCRL rating. It comes from 1,000 games on December 26, 2026, against five engines from that list:
+Nhi 1.2 rates about **3479 ± 23** on the [CCRL Blitz](https://computerchess.org.uk/ccrl/404/) scale with one thread, **about 85 more than Nhi 1.1**. This is our own estimate, not an official CCRL rating. It comes from 1,000 games on December 28, 2026, against five engines from that list:
 
 | Opponent | CCRL Blitz | Games | Wins | Draws | Losses | Score |
 |----------|-----------:|------:|-----:|------:|-------:|------:|
-| 4ku 3.0 | 2893 | 200 | 178 | 20 | 2 | 94.0% |
-| Inanis 1.5.0 | 2994 | 200 | 171 | 23 | 6 | 91.3% |
-| Wahoo 4.0.0 | 3095 | 200 | 147 | 43 | 10 | 84.3% |
-| Simbelmyne 1.10.0 | 3237 | 200 | 118 | 51 | 31 | 71.8% |
-| Weiss 2.0 | 3319 | 200 | 87 | 70 | 43 | 61.0% |
-| **Total** | | **1,000** | **701** | **207** | **92** | **80.5%** |
+| 4ku 3.0 | 2893 | 200 | 186 | 14 | 0 | 96.5% |
+| Inanis 1.5.0 | 2994 | 200 | 185 | 13 | 2 | 95.8% |
+| Wahoo 4.0.0 | 3095 | 200 | 167 | 25 | 8 | 89.8% |
+| Simbelmyne 1.10.0 | 3237 | 200 | 134 | 53 | 13 | 80.3% |
+| Weiss 2.0 | 3319 | 200 | 107 | 68 | 25 | 70.5% |
+| **Total** | | **1,000** | **779** | **173** | **48** | **86.6%** |
 
 | Version | Rating | Change |
 |---------|-------:|-------:|
+| Nhi 1.2 | 3479 ± 23 | +85 |
 | Nhi 1.1 | 3394 ± 21 | +98 |
 | Nhi 1.0 | 3296 ± 20 | |
 
-Both versions played the same five engines under the same conditions, described with the games of the [1.0 match](matches/nhi-1.0-rating/README.md). Playing each other, Nhi 1.1 beat 1.0 by 116 ± 11 Elo over 2,000 games.
+All versions played the same five engines under the same conditions, described with the games of the [1.0 match](matches/nhi-1.0-rating/README.md).
 
 ## Build
 
@@ -61,7 +62,7 @@ Two optional files are read from the **working directory**, which is not necessa
 
 | File | Contents |
 |------|----------|
-| `nn.bin` | NNUE network, format v2 or v3. Used instead of the built-in network, if there is one. Not in the repository; train one as below. |
+| `nn.bin` | NNUE network, format v2, v3 or v4. Used instead of the built-in network, if there is one. Not in the repository; train one as below. |
 | `book.bin` | Opening book in Polyglot format. The one in the repository comes from Nhi's own searches; [below](#build-an-opening-book) is how to rebuild it. Any other Polyglot book works too. |
 
 At startup the engine reports on stderr whether it found them.
@@ -103,7 +104,7 @@ python train/generate.py --engine build/chess_engine --workers 16 \
 
 Labels come from the handcrafted evaluation. With `--use-nnue` they come from `nn.bin` in the working directory.
 
-**2. Train.** `--hidden` is the width per perspective (a multiple of 32, at most 1024) and `--buckets` the number of king buckets (1, 4 or 8). Validation data is held out in blocks of 4096 rows, so the file needs many times that.
+**2. Train.** `--hidden` is the width per perspective (a multiple of 32, at most 1024) and `--buckets` the number of king buckets (1, 4 or 8). `--attacks` adds inputs for which pieces are attacked and defended. Validation data is held out in blocks of 4096 rows, so the file needs many times that.
 
 ```bash
 # 256 wide, no king buckets (format v2)
@@ -113,6 +114,8 @@ python train/train.py --data train/selfplay.csv --out nn.bin
 python train/train.py --data train/selfplay.csv --out nn_512b8.bin \
     --hidden 512 --buckets 8 --factorizer --cache train/selfplay_b8.npz
 ```
+
+The network of Nhi 1.2 was trained with `--hidden 512 --buckets 4 --factorizer --wd 0.1 --result-weight 0.4 --epochs 60`. The larger a network's input, the more it needs weight decay (`--wd`) to keep it from memorising the positions.
 
 **3. Check** that the engine and the trainer evaluate the network the same way. Expect a mean difference of about 1 cp.
 
