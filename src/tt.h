@@ -17,6 +17,10 @@ struct TTEntry {
 // Shared by all search threads without locks. Entries are 16 bytes: the data
 // word, and the key XOR the data. If two threads write one entry at the same
 // time, the halves don't match and the entry reads as a miss.
+#ifndef USE_TT_CLUSTER
+#define USE_TT_CLUSTER 0       // four places for each position, the least useful is replaced
+#endif
+
 namespace TT {
     // Copies the entry to `out` and returns true if this position is stored.
     bool probe(uint64_t key, TTEntry& out);
@@ -24,6 +28,9 @@ namespace TT {
     // Replaces a different position, an entry of the same or lower depth, or
     // anything if the new score is exact.
     void store(uint64_t key, int depth, int score, uint8_t flag, const Move& best);
+
+    // Entries of earlier searches are replaced first (with USE_TT_CLUSTER).
+    void newSearch();
 
     // Start loading the entry for `key` into the cache.
     void prefetch(uint64_t key);

@@ -42,7 +42,7 @@ From depth 4, each iteration starts with a window of ±25 cp around the previous
 
 Depth is in plies. "Improving" means that the static evaluation is higher than two plies earlier. The static evaluation used by the search includes the correction history below.
 
-1. **Check extension.** A node in check is searched one ply deeper. There is no budget: every such node is extended, and `MAX_PLY` (64) bounds the recursion. The `extLeft` parameter is left over from an earlier budget and has no effect.
+1. **Check extension.** A node in check is searched one ply deeper. There is no budget: every such node is extended, and `MAX_PLY` (64) bounds the recursion.
 2. **Transposition table.** An entry of sufficient depth returns its score or narrows the window.
 3. **Internal iterative reduction.** One ply less at depth ≥ 4 without a TT move.
 4. **Reverse futility pruning.** Non-PV, not in check, depth ≤ 8: return the static evaluation if it is at least `RfpMargin * (depth - improving)` above beta.

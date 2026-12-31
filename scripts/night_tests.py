@@ -3,7 +3,7 @@
 Usage:
   night_tests.py --work DIR --net nn.bin --features USE_A,USE_B [--until 07:00] [--conc 28] [--tc 8+0.08]
 
-Each feature is a compile-time switch in src/search.cpp; switches not listed keep
+Each feature is a compile-time switch in src/; switches not listed keep
 their defaults. A feature
 is tested against the build with every feature accepted so far, and stays on
 only if its SPRT accepts it. A last match compares the result with all listed
@@ -25,7 +25,8 @@ import subprocess
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NEEDS = {"USE_CONT_HIST_LMR": "USE_CONT_HIST", "USE_DOUBLE_EXT": "USE_FAIL_SOFT"}
+NEEDS = {"USE_CONT_HIST_LMR": "USE_CONT_HIST", "USE_DOUBLE_EXT": "USE_FAIL_SOFT",
+         "USE_QS_TT": "USE_TT_CLUSTER"}
 
 p = argparse.ArgumentParser()
 p.add_argument("--work", required=True)
@@ -47,10 +48,10 @@ deadline = now.replace(hour=h, minute=m, second=0, microsecond=0)
 if deadline <= now:
     deadline += datetime.timedelta(days=1)
 
-search_src = open(os.path.join(REPO, "src", "search.cpp")).read()
+all_src = "".join(open(f).read() for f in glob.glob(os.path.join(REPO, "src", "*")))
 for f in FEATURES:
-    if f"#ifndef {f}\n" not in search_src:
-        sys.exit(f"no switch {f} in src/search.cpp")
+    if f"#ifndef {f}\n" not in all_src:
+        sys.exit(f"no switch {f} in src/")
 
 sources = sorted(glob.glob(os.path.join(REPO, "src", "*")))
 digest = hashlib.sha256(b"".join(open(f, "rb").read() for f in sources)).hexdigest()
